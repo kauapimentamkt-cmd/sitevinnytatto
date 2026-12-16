@@ -603,7 +603,6 @@
 
   @media (max-width:900px){
     .jr-stage-wrap{z-index:2}
-    .jr-hero{z-index:3}
     .jr-word{top:35%}
     .jr-word .wr{flex-direction:column;align-items:center;gap:0;font-size:25vw}
     .jr-word .w1,.jr-word .w2{transform:none}
@@ -613,7 +612,7 @@
     .jr-txt > p{font-size:15px}
     .jr-steps{margin-top:22px}.jr-steps li{padding:10px 0}.jr-steps span{display:none}.jr-steps li::before{grid-row:auto;padding-top:2px}
     .jr-tall{min-height:125vh}
-    .jr-hero{padding-bottom:84px}
+    .jr-hero{padding-bottom:84px;padding-top:300px}
     .jr-hero-bot{flex-direction:column;align-items:stretch;gap:22px}
     .jr-hero .stats .stat{width:auto;flex:1;height:92px}
     .jr-hint{bottom:22px;padding:6px 14px 6px 6px;font-size:11.5px;gap:10px;white-space:nowrap}
@@ -1218,7 +1217,12 @@
     for(const c of [cv,pc]){c.width=Math.round(W*D);c.height=Math.round(H*D)}
     const T=mob?SM:S,mid=e=>absTop(e)+e.offsetHeight/2-H/2;
     const eq=sec('equip'),en=sec('end');
-    A=[[0,T.hero],[mid(sec('proc')),T.proc],[mid(eq)-H*.32,T.equip],[mid(eq)+H*.32,T.equip2],[mid(sec('seg')),T.seg],[absTop(en)-H*.15,T.end]];
+    let hero=T.hero;word.style.top='';
+    if(mob){/* abertura no celular: máquina no espaço entre o menu e o título */
+      const hb=Math.max(0,...[...document.querySelectorAll('#topo > *')].map(e=>e.getBoundingClientRect().bottom)),
+        t1=absTop(jr.querySelector('.jr-hero h1')),cy=(hb+t1)/2,av=t1-hb-36;
+      hero={...T.hero,y:cy/H,s:Math.max(.62,Math.min(T.hero.s,av/(.374*W)))};word.style.top=cy+'px'}
+    A=[[0,hero],[mid(sec('proc')),T.proc],[mid(eq)-H*.32,T.equip],[mid(eq)+H*.32,T.equip2],[mid(sec('seg')),T.seg],[absTop(en)-H*.15,T.end]];
     qa=absTop(en)-H*.05;qb=qa+H*.62;endY=absTop(jr)+jr.offsetHeight-H;
     if(P.length)P.forEach(p=>p.y1=null);dirty=true};
   const stateAt=y=>{if(y<=A[0][0])return A[0][1];for(let k=1;k<A.length;k++){if(y<=A[k][0]){const [ya,a]=A[k-1],[yb,b]=A[k];const t=sm(cl((y-ya)/(yb-ya)));
