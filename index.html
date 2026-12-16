@@ -565,7 +565,7 @@
     padding:8px 18px 8px 8px;border-radius:99px;border:1px solid rgba(245,245,245,.3);background:rgba(255,255,255,.07);
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#f5f5f5;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
     opacity:var(--ho,1);transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease);
-    animation:hint-in .8s var(--ease) 3.4s both}
+    animation:hint-in .7s var(--ease) 3.85s both}
   .jr-hint:hover{background:rgba(255,255,255,.14);border-color:#f5f5f5;transform:translateX(-50%) translateY(-2px)}
   .jr-hint:active{transform:translateX(-50%) scale(.97)}
   .jr-hint:focus-visible{outline:2px solid #f5f5f5;outline-offset:3px}
@@ -711,6 +711,35 @@
     .site-foot .foot-logo{padding-top:40px}
     .site-foot .foot-logo svg{height:96px}
   }
+
+  /* =============== Movimento: uma entrada por elemento, em onda =============== */
+  :root{--out:cubic-bezier(.16,1,.3,1)}
+  /* abertura: depois do logo, o texto do hero chega junto com as letras */
+  @media (prefers-reduced-motion:no-preference){
+    .jr-hero-copy > *,.jr-hero .stats > *{animation:hero-in .9s var(--out) both}
+    .jr-hero-copy > h1{animation-delay:3.3s;--hy:20px;--hb:6px}
+    .jr-hero-copy > p{animation-delay:3.4s}
+    .jr-hero-copy > .btns{animation-delay:3.47s}
+    .jr-hero .stats > :first-child{animation-delay:3.52s}
+    .jr-hero .stats > :last-child{animation-delay:3.56s}
+  }
+  @keyframes hero-in{from{opacity:0;transform:translateY(var(--hy,12px));filter:blur(var(--hb,0px))}}
+  /* seções: cada bloco entra uma vez, quando chega na tela */
+  html.rv [data-rv]{opacity:0;transform:translateY(var(--y,14px));filter:blur(var(--b,0px))}
+  html.rv [data-rv="lead"]{--y:22px;--b:6px}
+  html.rv [data-rv="deco"]{--y:0px}
+  html.rv [data-rv].in{opacity:1;transform:none;filter:none;
+    transition:opacity .7s var(--out) var(--d,0ms),transform .9s var(--out) var(--d,0ms),filter .7s var(--out) var(--d,0ms)}
+  @media (prefers-reduced-motion:reduce){html.rv [data-rv]{transform:none;filter:none}}
+  /* toque e hover: só onde existe mouse */
+  a.svc,.pf-item{transition:transform .35s var(--out),border-color .25s,box-shadow .35s var(--out)}
+  @media (hover:hover) and (pointer:fine){
+    a.svc:hover{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(0,0,0,.8)}
+    .pf-item:hover{transform:translateY(-3px)}
+  }
+  @media (hover:none){a.svc:hover,.pf-item:hover{transform:none}}
+  a.svc:active,.pf-item:active{transform:scale(.985);transition-duration:.12s}
+  .pill,.chip,.sc-wa,.opt span{-webkit-tap-highlight-color:transparent}
   @media (prefers-reduced-motion:reduce){
     .jr-word i{animation:none}
     .jr-hint,.jr-hint .ms::before,.jr-hint .ms i::after,.jr-hint .chev svg{animation:none}
@@ -1261,6 +1290,24 @@
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+{ /* revela blocos das seções em onda; respeita movimento reduzido */
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window){
+    const R=document.documentElement;R.classList.add('rv');
+    const pick=(sel,role)=>document.querySelectorAll(sel).forEach(e=>{if(!e.hasAttribute('data-rv'))e.setAttribute('data-rv',role)});
+    pick('main .badge','deco');pick('main h2.big','lead');
+    pick('.strip > *, .about-photo, .about-r .lead, .about-mid, .acard, .pf-item, .pf-foot, .svc, .svc-note, .q-steps > *, .q-sum, .cta','sup');
+    const gaps=[0,80,70,60,50,45,40,35];
+    const io=new IntersectionObserver(es=>{
+      const vis=es.filter(e=>e.isIntersecting).map(e=>e.target).sort((a,b)=>a.compareDocumentPosition(b)&4?-1:1);
+      let d=0;vis.forEach((el,i)=>{d=Math.min(320,d+(gaps[i]??30));el.style.setProperty('--d',(rm?0:d)+'ms');el.classList.add('in');io.unobserve(el);
+        setTimeout(()=>{el.removeAttribute('data-rv');el.classList.remove('in');el.style.removeProperty('--d')},d+1000)});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.12});
+    document.querySelectorAll('[data-rv]').forEach(e=>io.observe(e));
+  }
+}
+</script>
 <script>
 {
   const L=document.getElementById('loader');
