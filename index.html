@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vinny Tatoo — Estúdio de Tatuagem (mockup)</title>
-<meta name="claude:search" content="Mockup de site para um estúdio de tatuagem, em preto, branco e cinza, sem fotos. Página única com hero de título grande, cards de números, faixa de estilos de tatuagem, seção sobre o estúdio, serviços e chamada para agendamento. Áreas tracejadas marcam onde entram as fotos. Lembra uma landing page de agência moderna.">
-<meta name="description" content="Mockup do site do estúdio de tatuagem Vinny Tatoo. Fotos a serem inseridas.">
+<title>Vinny Silva Tattoo — Estúdio de tatuagem autoral</title>
+<meta name="claude:search" content="Site de um estúdio de tatuagem autoral, em preto, branco e cinza. Uma máquina de tatuagem acompanha a rolagem e se abre em peças. Tem portfólio, serviços, dúvidas frequentes, orçamento que monta o pedido para o WhatsApp, horários e contato. Lembra uma landing page de agência moderna.">
+<meta name="description" content="Vinny Silva Tattoo: tatuagem autoral em blackwork, realismo, aquarela e oriental. Atendimento exclusivo, só com hora marcada. Arte pra quem ama arte.">
 <meta name="theme-color" content="#0c0c0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -712,6 +712,33 @@
     .site-foot .foot-logo svg{height:96px}
   }
 
+
+  /* =============== Dúvidas, informações e assinatura =============== */
+  .sig{display:block;margin-top:8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .faq{border-top:1px solid var(--line)}
+  .faq-i{border-bottom:1px solid var(--line)}
+  .faq-i summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 2px;
+    font-size:clamp(17px,1.45vw,20px);letter-spacing:-.015em;color:rgba(245,245,245,.9);transition:color .2s}
+  .faq-i summary::-webkit-details-marker{display:none}
+  .faq-i summary:hover{color:#fff}
+  .faq-i .pm{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
+    transition:transform .35s var(--out),background .25s,color .25s,border-color .25s}
+  .faq-i .pm svg{width:15px;height:15px}
+  .faq-i summary:hover .pm{border-color:rgba(245,245,245,.45)}
+  .faq-i[open] .pm{transform:rotate(45deg);background:#f5f5f5;color:#111;border-color:#f5f5f5}
+  .faq-a{padding:0 64px 28px 2px;max-width:820px;color:var(--muted);font-size:15.5px;line-height:1.65}
+  .faq-a ul{padding-left:18px;display:grid;gap:6px}
+  .faq-i[open] .faq-a{animation:faq-in .4s var(--out)}
+  @keyframes faq-in{from{opacity:0;transform:translateY(-6px)}}
+  .info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+  .info > div{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;background:rgba(255,255,255,.025);display:grid;align-content:start;gap:8px}
+  .info h3{font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--muted)}
+  .info p{font-size:16px;line-height:1.45;color:#f5f5f5;overflow-wrap:anywhere}
+  .info p a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(245,245,245,.35);transition:text-decoration-color .2s}
+  .info p a:hover{text-decoration-color:#f5f5f5}
+  .info small{font-size:13px;color:rgba(245,245,245,.55)}
+  @media (max-width:1024px){ .info{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:600px){ .info{grid-template-columns:1fr;gap:12px} .info > div{padding:20px} .faq-a{padding-right:8px} .faq-i summary{padding:20px 2px} }
   /* =============== Movimento: uma entrada por elemento, em onda =============== */
   :root{--out:cubic-bezier(.16,1,.3,1)}
   /* abertura: depois do logo, o texto do hero chega junto com as letras */
@@ -910,8 +937,8 @@
     <div class="mq-co" id="mq-co">
       <div class="co" data-u="150" data-v="600" data-dir="down"><i></i><b>Cartucho</b><span>Agulhas descartáveis</span></div>
       <div class="co" data-u="355" data-v="560" data-dir="down"><i></i><b>Grip</b><span>Pegada antiderrapante</span></div>
-      <div class="co" data-u="535" data-v="415" data-dir="up"><i></i><b>Motor</b><span>Rotativo de alta precisão</span></div>
-      <div class="co" data-u="850" data-v="380" data-dir="down"><i></i><b>Corpo</b><span>Alumínio usinado</span></div>
+      <div class="co" data-u="535" data-v="415" data-dir="up"><i></i><b>Motor</b><span>Rotativo e silencioso</span></div>
+      <div class="co" data-u="850" data-v="380" data-dir="down"><i></i><b>Corpo</b><span>Sem fio</span></div>
     </div>
   </div></div>
 
@@ -919,14 +946,14 @@
     <div class="wrap jr-hero-bot">
       <div class="jr-hero-copy">
         <h1 class="jr-h1">Tatuagem autoral,<br>traço preciso.</h1>
-        <p>Estúdio de tatuagem do Vinny: fine line, blackwork, realismo e old school, com projetos criados do zero para a sua história.</p>
+        <p>Blackwork, realismo, aquarela e oriental, em projetos exclusivos criados do zero para a sua história. Arte pra quem ama arte.</p>
         <div class="btns">
           <a href="#orcamento" class="pill pill-orange">Fazer orçamento<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
           <a href="#portfolio" class="pill pill-ghost">Portfólio<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
         </div>
       </div>
       <div class="stats">
-        <div class="stat c"><strong>4.000+</strong><small>Tatuagens feitas<br>no estúdio</small></div>
+        <div class="stat c"><strong>3.000+</strong><small>Tatuagens feitas<br>pelo Vinny Silva</small></div>
         <div class="stat g"><strong>98%</strong><small>Clientes que voltam</small></div>
       </div>
     </div>
@@ -936,12 +963,12 @@
   <section class="jr-sec jr-l" id="processo" data-m="proc">
     <div class="wrap"><div class="jr-txt">
       <h2 class="jr-t">Quem desenha<br>é quem tatua.</h2>
-      <p>Do primeiro rabisco à cicatrização, você fala direto com o Vinny. Sem intermediário, sem desenho de catálogo.</p>
+      <p>Do primeiro rabisco à cicatrização, você fala direto com o Vinny Silva. Atendimento exclusivo, sem intermediário.</p>
       <ol class="jr-steps">
-        <li><b>Criação</b><span>Desenho exclusivo a partir da sua ideia.</span></li>
-        <li><b>Posicionamento</b><span>Teste do decalque no corpo antes de começar.</span></li>
+        <li><b>Criação</b><span>Conversa, referências e fotos do local no corpo.</span></li>
+        <li><b>Posicionamento</b><span>Arte aprovada com você e testada na pele.</span></li>
         <li><b>Sessão</b><span>Ambiente esterilizado e no seu ritmo.</span></li>
-        <li><b>Cicatrização</b><span>Acompanhamento depois da tattoo.</span></li>
+        <li><b>Cicatrização</b><span>Acompanhamento e retoque sem custo em até 20 dias.</span></li>
       </ol>
     </div></div>
   </section>
@@ -949,7 +976,7 @@
   <section class="jr-sec jr-r jr-tall" id="equipamento" data-m="equip">
     <div class="wrap"><div class="jr-txt">
       <h2 class="jr-t">Por dentro<br>de cada traço.</h2>
-      <p>Máquina rotativa de alta precisão: menos vibração, menos trauma na pele e um traço mais limpo, que cicatriza melhor.</p>
+      <p>Pen Pop Deluxe 2, da Electric Ink: sem fio, silenciosa e premium, da maior fabricante da América Latina. Menos trauma na pele e um traço mais limpo.</p>
     </div></div>
   </section>
 
@@ -957,16 +984,17 @@
     <div class="wrap"><div class="jr-txt">
       <h2 class="jr-t">Feita para durar.<br>Segura para você.</h2>
       <ul class="jr-list">
-        <li>Cartuchos e agulhas descartáveis, abertos na sua frente</li>
+        <li>Cartuchos descartáveis, abertos na sua frente</li>
         <li>Instrumentos esterilizados em autoclave</li>
-        <li>Tintas veganas certificadas</li>
+        <li>Materiais com registro na Anvisa</li>
+        <li>Tintas veganas Electric Ink</li>
       </ul>
     </div></div>
   </section>
 
   <section class="jr-sec jr-end" id="assinatura" data-m="end">
     <div class="wrap jr-end-in">
-      <h2 class="jr-end-t">Sua história, no traço do Vinny.</h2>
+      <h2 class="jr-end-t">Sua história, no traço do Vinny Silva.</h2>
       <a href="https://wa.me/5524981760209?text=Ol%C3%A1%2C%20Vinny%21%20Quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem." target="_blank" rel="noopener" class="pill pill-orange">Agendar avaliação<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
     </div>
   </section>
@@ -975,13 +1003,13 @@
 <main>
   <!-- =============== FAIXA DE ESTILOS =============== -->
   <div class="wrap strip">
-    <p>Mais de 4 mil peles marcadas<br>com a arte do Vinny Tatoo</p>
-    <span>fine line</span>
+    <p>Mais de 3 mil peles marcadas<br>com a arte do Vinny Silva</p>
     <span>blackwork</span>
     <span>realismo</span>
-    <span>old school</span>
     <span>aquarela</span>
-    <span>pontilhismo</span>
+    <span>oriental</span>
+    <span>geek</span>
+    <span>fine line</span>
   </div>
 
 
@@ -996,21 +1024,21 @@
       <div class="about">
         <div class="about-photo ph">
           <span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · interior do estúdio</span>
-          <span class="years"><b>10</b> anos de estúdio</span>
+          <span class="years"><b>Desde 2003</b> na tatuagem</span>
         </div>
 
         <div class="about-r">
           <div>
-            <p class="lead">Do primeiro rabisco à cicatrização, cuidamos de cada etapa: criação do desenho, teste de posicionamento, sessão em ambiente esterilizado e acompanhamento depois da tattoo.</p>
+            <p class="lead">Cresceu entre desenho, pintura e escultura e encontrou a tatuagem acompanhando a mãe numa sessão. Desde 2003, o Vinny Silva leva para a pele o mundo que vive: geek, anime, museus, fotografia, games e esportes radicais.</p>
             <div class="about-mid">
-              <p>Atendimento individual: quem desenha é quem tatua. Material descartável e tintas veganas certificadas.</p>
-              <a href="#sobre" class="pill pill-ghost">Conheça o Vinny<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+              <p>Mais de 30 cursos e workshops, mais de 50 prêmios em convenções e passagens por Brasília, São Paulo, Rio de Janeiro, Rio Grande do Sul, Nova York e Califórnia.</p>
+              <a href="#portfolio" class="pill pill-ghost">Ver trabalhos<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
             </div>
           </div>
 
           <div class="about-cards">
             <div class="acard c">
-              <div><strong>1:1</strong><small>Do primeiro esboço à última sessão, você fala direto com o Vinny</small></div>
+              <div><strong>1:1</strong><small>Atendimento exclusivo: do primeiro esboço à última sessão, você fala direto com o Vinny Silva</small></div>
               <div class="foot">
                 <div class="mini"><span>fine line</span><span>realismo</span><span>blackwork</span></div>
                 <a href="https://wa.me/5524981760209?text=Ol%C3%A1%2C%20Vinny%21%20Quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem." target="_blank" rel="noopener" class="pill pill-orange">Agendar<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
@@ -1018,7 +1046,7 @@
             </div>
             <div class="acard p ph">
               <span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto</span>
-              <div style="align-self:stretch;margin-top:auto"><strong>1.200+</strong><small>Coberturas e reformas — do antigo ao novo</small></div>
+              <div style="align-self:stretch;margin-top:auto"><strong>1.000+</strong><small>Coberturas e reformas — do antigo ao novo</small></div>
             </div>
           </div>
         </div>
@@ -1032,14 +1060,14 @@
     <div class="wrap">
       <div class="head right">
         <span class="badge" style="align-self:start;justify-self:start">Portfólio</span>
-        <h2 class="big">Trabalhos <span class="o">feitos pelo Vinny</span><br>na pele de quem confiou</h2>
+        <h2 class="big">Trabalhos <span class="o">feitos pelo Vinny Silva</span><br>na pele de quem confiou</h2>
       </div>
       <div class="pf-grid">
-        <a href="#contato" class="pf-item pf-a ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Fine line</b><span>Antebraço</span></span></a>
+        <a href="#contato" class="pf-item pf-a ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Realismo preto e cinza</b><span>Braço</span></span></a>
         <a href="#contato" class="pf-item pf-b ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Blackwork</b><span>Costas</span></span></a>
-        <a href="#contato" class="pf-item pf-c ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Realismo</b><span>Braço</span></span></a>
-        <a href="#contato" class="pf-item pf-d ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Old school</b><span>Panturrilha</span></span></a>
-        <a href="#contato" class="pf-item pf-e ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Pontilhismo</b><span>Ombro</span></span></a>
+        <a href="#contato" class="pf-item pf-c ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Realismo colorido</b><span>Perna</span></span></a>
+        <a href="#contato" class="pf-item pf-d ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Aquarela</b><span>Ombro</span></span></a>
+        <a href="#contato" class="pf-item pf-e ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Oriental</b><span>Costas</span></span></a>
       </div>
       <div class="pf-foot">
         <p>Mais trabalhos e bastidores no Instagram do estúdio.</p>
@@ -1059,22 +1087,48 @@
         <a href="#contato" class="svc c">
           <div class="t"><h3>Projeto<br>autoral</h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
           <div class="ph light"><span class="ph-tag">Foto · sketch</span></div>
-          <p>Desenho exclusivo criado a partir da sua ideia, em conversa direta com o Vinny.</p>
+          <p>Desenho exclusivo criado a partir da sua ideia, ou um flash pronto para tatuar.</p>
         </a>
         <a href="#contato" class="svc o">
           <div class="t"><h3>Sessão de<br>tatuagem</h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
           <div class="ph"><span class="ph-tag">Foto · sessão</span></div>
-          <p>Ambiente esterilizado, material descartável e conforto do início ao fim.</p>
+          <p>Ambiente esterilizado, materiais com registro na Anvisa e sessões de até 6 horas.</p>
         </a>
         <a href="#contato" class="svc c">
           <div class="t"><h3>Cobertura<br>e reforma</h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
           <div class="ph light"><span class="ph-tag">Foto · antes/depois</span></div>
-          <p>Transformamos tatuagens antigas em peças novas, com estudo de cobertura.</p>
+          <p>Tatuagens antigas viram peças novas, a partir de uma avaliação pessoalmente.</p>
         </a>
       </div>
       <div class="svc-note">
-        <p>Você não precisa de mil ideias, só de uma que seja sua.</p>
+        <p>“Trabalho com atenção única e exclusiva, que só se encontra com quem ama arte.” <span class="sig">Vinny Silva</span></p>
         <a href="#orcamento" class="pill pill-ghost">Fazer orçamento<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== DÚVIDAS =============== -->
+  <section id="duvidas">
+    <div class="wrap">
+      <div class="head right">
+        <span class="badge" style="align-self:start;justify-self:start">Dúvidas frequentes</span>
+        <h2 class="big">Tudo o que você <span class="o">precisa saber</span><br>antes da sessão</h2>
+      </div>
+      <div class="faq">
+        <details class="faq-i"><summary><span>Dói muito?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>Com as técnicas que uso, a tatuagem incomoda mais do que dói. Os lugares mais sensíveis costumam ser os pés, a costela, a região da clavícula e os dedos.</p></div></details>
+        <details class="faq-i"><summary><span>Vocês usam anestesia?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>Não. Anestesia só pode ser aplicada por profissional de saúde, em ambiente hospitalar, e o uso em tatuagem é proibido pela Anvisa.</p></div></details>
+        <details class="faq-i"><summary><span>Como me preparar para a sessão?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><ul><li>Coma antes e, em sessões longas, leve um lanche.</li><li>Beba bastante água no dia anterior.</li><li>Hidrate a pele com o creme que você já usa nos 3 dias antes.</li><li>Durma bem e não beba álcool no dia anterior nem no dia da sessão.</li><li>Vá com roupa confortável, que deixe o local livre.</li></ul></div></details>
+        <details class="faq-i"><summary><span>Como cuidar da tatuagem depois?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><ul><li>Mantenha o filme protetor nas primeiras 4 a 6 horas.</li><li>Lave com sabonete neutro desde o primeiro dia e mantenha o local fresco e limpo.</li><li>Use Cicaplast a partir do 7º dia.</li><li>Não coce nem arranque as casquinhas.</li><li>Evite frituras e comidas remosas nos primeiros 7 dias.</li><li>Sol, piscina, mar, rio e cachoeira: evite por 10 a 15 dias. Academia, por 3 dias. Sauna, por 20 dias. Bronzeamento, até cicatrizar por completo.</li></ul></div></details>
+        <details class="faq-i"><summary><span>Quanto tempo leva para cicatrizar?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>De 15 a 25 dias. Se precisar de retoque, ele não é cobrado dentro de 15 a 20 dias.</p></div></details>
+        <details class="faq-i"><summary><span>Posso tatuar gripado, grávida ou tomando remédio?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>Gripado não é recomendado. Grávida não é permitido. Tomando remédio, só com autorização médica.</p></div></details>
+        <details class="faq-i"><summary><span>Vocês fazem desenho a partir de uma foto da internet?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>Sim, a foto entra como referência para criar a sua arte. Artes feitas por inteligência artificial precisam de ajustes para funcionar bem na pele.</p></div></details>
+        <details class="faq-i"><summary><span>Cobrem tatuagem antiga ou mal feita?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>Sim, a partir de uma avaliação pessoalmente.</p></div></details>
+        <details class="faq-i"><summary><span>Fazem tatuagem pequena?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>Fazemos de todos os tamanhos, dentro do limite que a arte escolhida permite.</p></div></details>
+        <details class="faq-i"><summary><span>Dá para dividir uma tatuagem grande em várias sessões?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>É o mais recomendado. Para fazer tudo em um único dia, é cobrado um valor extra pela extensão do trabalho.</p></div></details>
+        <details class="faq-i"><summary><span>Como funcionam o sinal e a remarcação?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>O sinal de R$ 100 reserva a data e é descontado do valor final. Ele não é devolvido em caso de desistência, mas dá para remarcar sem perder o sinal até 1 dia antes. A tolerância de atraso é de 20 minutos. Se faltar sem avisar, entre em contato depois explicando o motivo.</p></div></details>
+        <details class="faq-i"><summary><span>Quando recebo o desenho?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>No dia anterior à sessão, com quantas alterações forem necessárias.</p></div></details>
+        <details class="faq-i"><summary><span>Atende menor de idade? Posso levar acompanhante?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>Não atendemos menores de idade, mesmo com autorização dos pais. Você pode levar um acompanhante.</p></div></details>
+        <details class="faq-i"><summary><span>Tem vale-presente?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>Sim. Chame no WhatsApp para montar o seu.</p></div></details>
       </div>
     </div>
   </section>
@@ -1084,7 +1138,7 @@
     <div class="wrap">
       <div class="head right">
         <span class="badge" style="align-self:start;justify-self:start">Orçamento online</span>
-        <h2 class="big">Mande sua ideia e <span class="o">veja o valor</span><br>na hora</h2>
+        <h2 class="big">Mande sua ideia e <span class="o">receba</span><br>seu orçamento</h2>
       </div>
 
       <form class="quote" id="quote" novalidate>
@@ -1104,7 +1158,7 @@
 
           <fieldset class="q-step">
             <legend><i>2</i>Estilo</legend>
-            <div class="opts"><label class="opt"><input type="radio" name="estilo" id="estilo-0" value="Fine line" checked><span>Fine line</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-1" value="Blackwork"><span>Blackwork</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-2" value="Realismo"><span>Realismo</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-3" value="Old school"><span>Old school</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-4" value="Pontilhismo"><span>Pontilhismo</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-5" value="Aquarela"><span>Aquarela</span></label></div>
+            <div class="opts"><label class="opt"><input type="radio" name="estilo" id="estilo-0" value="Blackwork" checked><span>Blackwork</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-1" value="Realismo preto e cinza"><span>Realismo preto e cinza</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-2" value="Realismo colorido"><span>Realismo colorido</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-3" value="Aquarela"><span>Aquarela</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-4" value="Oriental"><span>Oriental</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-5" value="Fine line"><span>Fine line</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-6" value="Geek / anime"><span>Geek / anime</span></label></div>
           </fieldset>
 
           <fieldset class="q-step">
@@ -1136,7 +1190,7 @@
           <fieldset class="q-step">
             <legend><i>7</i>Sobre você</legend>
             <div class="fields">
-              <label class="f"><span>Seu nome</span><input type="text" id="q-nome" autocomplete="name" placeholder="Como o Vinny te chama"></label>
+              <label class="f"><span>Seu nome</span><input type="text" id="q-nome" autocomplete="name" placeholder="Como você quer ser chamado"></label>
               <label class="f"><span>Detalhes da ideia (opcional)</span><textarea id="q-desc" rows="3" placeholder="Significado, referências, se é a primeira tattoo…"></textarea></label>
             </div>
             <p class="err" id="q-err" role="alert"></p>
@@ -1145,20 +1199,17 @@
 
         <aside class="q-sum" aria-live="polite">
           <div class="q-sum-in">
-            <div class="q-head"><h3>Resumo do orçamento</h3><span class="q-status">Estimativa</span></div>
+            <div class="q-head"><h3>Resumo do pedido</h3><span class="q-status">Pelo WhatsApp</span></div>
             <div class="q-prev" id="q-prev"><span class="ph-tag">Sua referência aparece aqui</span></div>
-            <p class="q-label">Valor estimado</p>
-            <p class="q-price" id="q-price">R$ 0</p>
-            <p class="q-sub">Faixa calculada pela tabela do estúdio</p>
             <dl class="q-meta">
-              <div><dt>Sessões</dt><dd id="q-ses">1</dd></div>
-              <div><dt>Tempo total</dt><dd id="q-time">2h</dd></div>
-              <div><dt>Sinal</dt><dd id="q-sinal">R$ 0</dd></div>
+              <div><dt>Sinal</dt><dd>R$ 100</dd></div>
+              <div><dt>Parcelamento</dt><dd>Até 6x</dd></div>
+              <div><dt>Agenda</dt><dd>Janeiro</dd></div>
             </dl>
             <p class="q-dt">Detalhes</p>
             <ul class="q-list" id="q-list"></ul>
             <a id="q-send" href="#" target="_blank" rel="noopener" class="sc-wa q-send"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>Enviar orçamento e agendar<span class="q-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-            <p class="q-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>O valor final é confirmado pelo Vinny ao ver a sua referência. O sinal garante a data e é descontado do total.</span></p>
+            <p class="q-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>O valor é passado pelo Vinny Silva depois de ver a sua referência. O sinal reserva a data e é descontado do total.</span></p>
           </div>
         </aside>
       </form>
@@ -1177,11 +1228,17 @@
         <div>
           <h2 class="big">Sua próxima<br>tattoo começa aqui</h2>
           <div class="contact-chips">
-            <a href="https://wa.me/5524981760209?text=Ol%C3%A1%2C%20Vinny%21%20Quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem." target="_blank" rel="noopener" class="chip brand-wa" aria-label="Chamar o Vinny no WhatsApp"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span class="chip-t">WhatsApp</span></a>
-            <a href="https://www.instagram.com/vinny.silva.tattoo.art/" target="_blank" rel="noopener" class="chip brand-ig" aria-label="Abrir o Instagram do Vinny"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span class="chip-t">Instagram</span></a>
+            <a href="https://wa.me/5524981760209?text=Ol%C3%A1%2C%20Vinny%21%20Quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem." target="_blank" rel="noopener" class="chip brand-wa" aria-label="Chamar o Vinny Silva no WhatsApp"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span class="chip-t">WhatsApp</span></a>
+            <a href="https://www.instagram.com/vinny.silva.tattoo.art/" target="_blank" rel="noopener" class="chip brand-ig" aria-label="Abrir o Instagram do Vinny Silva"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span class="chip-t">Instagram</span></a>
           </div>
         </div>
         <a href="https://wa.me/5524981760209?text=Ol%C3%A1%2C%20Vinny%21%20Quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem." target="_blank" rel="noopener" class="pill pill-cream">Agendar avaliação<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      </div>
+      <div class="info">
+        <div><h3>Horários</h3><p>Segunda a sexta, 9h30 às 20h<br>Sábado, 8h às 11h30</p><small>Somente com hora marcada</small></div>
+        <div><h3>Onde fica</h3><p>Angra dos Reis, RJ</p><small>Estacionamento no comércio local</small></div>
+        <div><h3>Pagamento</h3><p>Pix, cartão de crédito,<br>débito e dinheiro</p><small>Em até 6x sem juros</small></div>
+        <div><h3>E-mail</h3><p><a href="mailto:vinny.ink.s23@gmail.com">vinny.ink.s23@gmail.com</a></p><small>Orçamentos pelo WhatsApp</small></div>
       </div>
     </div>
   </section>
@@ -1189,13 +1246,13 @@
 
 <footer class="wrap site-foot">
   <div class="ft-top">
-    <nav class="ft-nav" aria-label="Rodapé"><a href="#">Início</a><a href="#sobre">Estúdio</a><a href="#portfolio">Portfólio</a><a href="#servicos">Estilos</a><a href="#orcamento">Orçamento</a><a href="#contato">Contato</a></nav>
+    <nav class="ft-nav" aria-label="Rodapé"><a href="#">Início</a><a href="#sobre">Estúdio</a><a href="#portfolio">Portfólio</a><a href="#servicos">Estilos</a><a href="#duvidas">Dúvidas</a><a href="#orcamento">Orçamento</a><a href="#contato">Contato</a></nav>
     <div class="socials foot-soc">
-    <a href="https://www.instagram.com/vinny.silva.tattoo.art/" target="_blank" rel="noopener" class="brand-ig" aria-label="Instagram do Vinny"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
-    <a href="https://wa.me/5524981760209?text=Ol%C3%A1%2C%20Vinny%21%20Quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem." target="_blank" rel="noopener" class="brand-wa" aria-label="WhatsApp do Vinny"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+    <a href="https://www.instagram.com/vinny.silva.tattoo.art/" target="_blank" rel="noopener" class="brand-ig" aria-label="Instagram do Vinny Silva"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+    <a href="https://wa.me/5524981760209?text=Ol%C3%A1%2C%20Vinny%21%20Quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem." target="_blank" rel="noopener" class="brand-wa" aria-label="WhatsApp do Vinny Silva"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
     </div>
   </div>
-  <div class="ft-bot"><span>© 2026 Vinny Tatoo</span><a href="#" class="ft-up">Voltar ao topo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></div>
+  <div class="ft-bot"><span>© 2026 Vinny Silva Tattoo</span><a href="#" class="ft-up">Voltar ao topo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></div>
   <a href="#" class="logo brand-logo foot-logo" aria-label="Vinny Silva Tattoo, voltar ao topo"><svg viewBox="0 0 880 520" aria-hidden="true"><use href="#vs-logo" width="880" height="520"/></svg></a>
 </footer>
 <script>
@@ -1212,41 +1269,17 @@
 </script>
 <script>
 {
-  /* Tabela de preços (exemplo — o Vinny ajusta aqui) */
-  const T={
-    minimo:250, porCm:28, base:120, horaValor:220, sinal:.3, horasSessao:5,
-    estilo:{'Fine line':1,'Blackwork':1.15,'Realismo':1.55,'Old school':1.1,'Pontilhismo':1.3,'Aquarela':1.35},
-    local:{'Antebraço':1,'Braço':1,'Ombro':1.05,'Costas':1.05,'Peito':1.1,'Costela':1.2,'Perna':1,'Panturrilha':1,'Mão':1.2,'Pescoço':1.25,'Outro':1.1},
-    cor:{'Preto e cinza':1,'Colorida':1.25},
-    tipo:{'Nova':1,'Cobertura':1.35,'Reforma':.8}
-  };
+  /* O site não mostra valor: o pedido vai para o WhatsApp e o Vinny Silva responde com o orçamento. */
   const WA='5524981760209';
   const $=i=>document.getElementById(i);
   const val=n=>document.querySelector(`input[name="${n}"]:checked`)?.value;
-  const brl=n=>'R$ '+n.toLocaleString('pt-BR');
-  const r10=n=>Math.round(n/10)*10;
   let files=[];
-  const calc=()=>{
-    const cm=+$('q-size').value;
-    const raw=(T.base+cm*T.porCm*(1+cm/40))*T.estilo[val('estilo')]*T.local[val('local')]*T.cor[val('cor')]*T.tipo[val('tipo')];
-    const p=Math.max(T.minimo,r10(raw));
-    const lo=Math.max(T.minimo,r10(p*.9)), hi=r10(p*1.1);
-    const horas=Math.max(1,Math.round(p/T.horaValor*2)/2);
-    const ses=Math.max(1,Math.ceil(horas/T.horasSessao));
-    return {cm,lo,hi,horas,ses,sinal:r10(lo*T.sinal)};
-  };
+  const calc=()=>({cm:+$('q-size').value});
   const localTxt=()=>{const v=val('local');if(v!=='Outro')return v;const t=$('q-local-txt').value.trim();return t?t.charAt(0).toUpperCase()+t.slice(1):'Outro local'};
   const draw=()=>{
     $('q-other').hidden=val('local')!=='Outro';
     const q=calc();
     $('q-size-out').textContent=q.cm+' cm';
-    const pe=$('q-price');pe.textContent='';const mk=(c,t)=>{const e=document.createElement('span');if(c)e.className=c;e.textContent=t;return e};
-    const amt=n=>[mk('cur','R$'),mk('',n.toLocaleString('pt-BR'))];
-    pe.append(...amt(q.lo));if(q.hi!==q.lo)pe.append(mk('sep','–'),...amt(q.hi));
-    pe.dataset.txt=q.lo===q.hi?brl(q.lo):brl(q.lo)+' – '+brl(q.hi);
-    $('q-ses').textContent=q.ses;
-    $('q-time').textContent=(q.horas+'h').replace('.',',');
-    $('q-sinal').textContent=brl(q.sinal);
     const rows=[['Estilo',val('estilo')],['Local',localTxt()],['Tamanho',q.cm+' cm'],['Cor',val('cor')],['Tipo',val('tipo')]];
     const ul=$('q-list');ul.textContent='';
     for(const [k,v] of rows){const li=document.createElement('li');const a=document.createElement('span');a.textContent=k;const b=document.createElement('b');b.textContent=v;li.append(a,b);ul.append(li)}
@@ -1270,9 +1303,8 @@
   const build=()=>{
     const nome=$('q-nome').value.trim()||'(sem nome)';
     const q=calc();
-    const msg=['Olá, Vinny! Fiz meu orçamento pelo site.','',
+    const msg=['Olá, Vinny! Quero um orçamento pelo site.','',
       '*Nome:* '+nome,'*Estilo:* '+val('estilo'),'*Local:* '+localTxt(),'*Tamanho:* '+q.cm+' cm','*Cor:* '+val('cor'),'*Tipo:* '+val('tipo'),
-      '*Valor estimado:* '+$('q-price').dataset.txt,'*Sessões:* '+q.ses+' · *Tempo:* '+$('q-time').textContent,'*Sinal:* '+brl(q.sinal),
       $('q-desc').value.trim()?'*Ideia:* '+$('q-desc').value.trim():null,
       '',files.length?'Vou enviar '+files.length+(files.length>1?' fotos':' foto')+' de referência aqui na conversa.':'Quero agendar!'].filter(l=>l!==null).join('\n');
     const url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
@@ -1282,7 +1314,7 @@
   $('quote').addEventListener('change',build);
   $('quote').addEventListener('submit',e=>e.preventDefault());
   $('q-send').addEventListener('click',e=>{
-    if(!$('q-nome').value.trim()){e.preventDefault();$('q-err').textContent='Escreva seu nome para o Vinny saber quem é.';$('q-nome').setAttribute('aria-invalid','true');$('q-nome').focus();return}
+    if(!$('q-nome').value.trim()){e.preventDefault();$('q-err').textContent='Escreva seu nome para o Vinny Silva saber quem é.';$('q-nome').setAttribute('aria-invalid','true');$('q-nome').focus();return}
     $('q-err').textContent='';$('q-nome').removeAttribute('aria-invalid');build();$('q-done').hidden=false;
   });
   $('q-nome').addEventListener('input',()=>{if($('q-nome').value.trim()){$('q-err').textContent='';$('q-nome').removeAttribute('aria-invalid')}});
@@ -1297,7 +1329,7 @@
     const R=document.documentElement;R.classList.add('rv');
     const pick=(sel,role)=>document.querySelectorAll(sel).forEach(e=>{if(!e.hasAttribute('data-rv'))e.setAttribute('data-rv',role)});
     pick('main .badge','deco');pick('main h2.big','lead');
-    pick('.strip > *, .about-photo, .about-r .lead, .about-mid, .acard, .pf-item, .pf-foot, .svc, .svc-note, .q-steps > *, .q-sum, .cta','sup');
+    pick('.strip > *, .about-photo, .about-r .lead, .about-mid, .acard, .pf-item, .pf-foot, .svc, .svc-note, .faq-i, .q-steps > *, .q-sum, .cta, .info > div','sup');
     const gaps=[0,80,70,60,50,45,40,35];
     const io=new IntersectionObserver(es=>{
       const vis=es.filter(e=>e.isIntersecting).map(e=>e.target).sort((a,b)=>a.compareDocumentPosition(b)&4?-1:1);
