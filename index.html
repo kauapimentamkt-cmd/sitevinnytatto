@@ -599,7 +599,10 @@
   .co span{font-size:12.5px;color:rgba(245,245,245,.66)}
   .co[data-dir="up"] b{bottom:90px}.co[data-dir="up"] span{bottom:70px}
   .co[data-dir="down"] b{top:72px}.co[data-dir="down"] span{top:92px}
-  .co.on{opacity:1}.co.on::before{transform:scaleY(1)}
+  .co[data-dir="right"]::before{left:8px;top:-.5px;width:56px;height:1px;transform:scaleX(0);transform-origin:left}
+  .co[data-dir="right"] b,.co[data-dir="right"] span{left:74px}
+  .co[data-dir="right"] b{top:-19px}.co[data-dir="right"] span{top:2px}
+  .co.on{opacity:1}.co.on::before{transform:none}
 
   @media (max-width:900px){
     .jr-stage-wrap{z-index:2}
@@ -620,6 +623,8 @@
     .co b{font-size:12.5px}.co span{display:none}
     .co::before{height:34px}
     .co[data-dir="up"] b{bottom:48px}.co[data-dir="down"] b{top:48px}
+    .co[data-dir="right"]::before{width:24px}
+    .co[data-dir="right"] b{left:40px;top:-9px}
   }
 
   /* =============== Polimento: ritmo, tipografia e organização =============== */
@@ -935,10 +940,8 @@
     <canvas id="jr-cv"></canvas>
     <canvas id="jr-pt"></canvas>
     <div class="mq-co" id="mq-co">
-      <div class="co" data-u="150" data-v="600" data-dir="down"><i></i><b>Cartucho</b><span>Agulhas descartáveis</span></div>
-      <div class="co" data-u="355" data-v="560" data-dir="down"><i></i><b>Grip</b><span>Pegada antiderrapante</span></div>
-      <div class="co" data-u="535" data-v="415" data-dir="up"><i></i><b>Motor</b><span>Rotativo e silencioso</span></div>
-      <div class="co" data-u="850" data-v="380" data-dir="down"><i></i><b>Corpo</b><span>Sem fio</span></div>
+      <div class="co" data-u="236" data-v="120" data-dir="right"><i></i><b>Pen Pop 2 Deluxe</b><span>Sem fio e silenciosa</span></div>
+      <div class="co" data-u="250" data-v="398" data-dir="right"><i></i><b>Electric Ink</b><span>Maior fabricante da América Latina</span></div>
     </div>
   </div></div>
 
@@ -975,8 +978,8 @@
 
   <section class="jr-sec jr-r jr-tall" id="equipamento" data-m="equip">
     <div class="wrap"><div class="jr-txt">
-      <h2 class="jr-t">Por dentro<br>de cada traço.</h2>
-      <p>Pen Pop Deluxe 2, da Electric Ink: sem fio, silenciosa e premium, da maior fabricante da América Latina. Menos trauma na pele e um traço mais limpo.</p>
+      <h2 class="jr-t">Pen Pop 2 Deluxe,<br>da Electric Ink.</h2>
+      <p>A máquina que o Vinny Silva escolheu: sem fio, silenciosa e premium, da Electric Ink, a maior fabricante da América Latina. Menos trauma na pele e um traço mais limpo.</p>
     </div></div>
   </section>
 
@@ -1354,9 +1357,9 @@
   const jr=document.getElementById('jornada');
   if(jr){
   const cv=document.getElementById('jr-cv'),pc=document.getElementById('jr-pt'),cx=cv.getContext('2d'),px=pc.getContext('2d');
-  const N=131,FW=1112,FH=834,imgs=new Array(N);
+  const N=120,FW=390,FH=1005,imgs=new Array(N);
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const src=i=>'maq3/m'+String(i+1).padStart(3,'0')+'.webp';
+  const src=i=>'maq4/m'+String(i+1).padStart(3,'0')+'.webp';
   const load=i=>{if(i<0||i>=N||imgs[i])return;const im=new Image();im.decoding='async';im.src=src(i);im.onload=()=>{if(i===N-1)prep()};imgs[i]=im};
   load(0);load(N-1);for(let i=5;i<N;i+=10)load(i);
   setTimeout(()=>{for(let i=0;i<N;i++)load(i)},700);
@@ -1369,20 +1372,20 @@
   let W=0,H=0,D=1,mob=false,A=[],endY=0,qa=0,qb=1;
   /* estados da máquina: x,y (fração da tela), s (escala), r (graus), f (quadro) */
   const S={
-    hero:{x:.5,y:.43,s:.96,r:0,f:0},
-    proc:{x:.71,y:.5,s:.72,r:-12,f:30},
-    equip:{x:.32,y:.52,s:.8,r:0,f:66},
-    equip2:{x:.32,y:.52,s:.8,r:0,f:91},
-    seg:{x:.71,y:.5,s:.74,r:9,f:130},
-    end:{x:.5,y:.46,s:.82,r:0,f:130}
+    hero:{x:.5,y:.47,s:.8,r:0,f:0},
+    proc:{x:.71,y:.5,s:.8,r:-8,f:28},
+    equip:{x:.32,y:.52,s:.86,r:0,f:55},
+    equip2:{x:.32,y:.52,s:.86,r:0,f:80},
+    seg:{x:.71,y:.5,s:.8,r:7,f:104},
+    end:{x:.5,y:.46,s:.8,r:0,f:119}
   };
   const SM={
     hero:{x:.5,y:.36,s:.98,r:0,f:0},
-    proc:{x:.5,y:.31,s:.84,r:-12,f:30},
-    equip:{x:.5,y:.31,s:1.02,r:0,f:66},
-    equip2:{x:.5,y:.31,s:1.02,r:0,f:91},
-    seg:{x:.5,y:.31,s:.84,r:9,f:130},
-    end:{x:.5,y:.36,s:.9,r:0,f:130}
+    proc:{x:.5,y:.37,s:.62,r:-8,f:28},
+    equip:{x:.5,y:.4,s:.8,r:0,f:55},
+    equip2:{x:.5,y:.4,s:.8,r:0,f:80},
+    seg:{x:.5,y:.37,s:.62,r:7,f:104},
+    end:{x:.5,y:.36,s:.9,r:0,f:119}
   };
   const absTop=e=>e.getBoundingClientRect().top+scrollY;
   const layout=()=>{D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;mob=W<=900;
@@ -1393,7 +1396,7 @@
     if(mob){/* abertura no celular: máquina no espaço entre o menu e o título */
       const hb=Math.max(0,...[...document.querySelectorAll('#topo > *')].map(e=>e.getBoundingClientRect().bottom)),
         t1=absTop(jr.querySelector('.jr-hero h1')),cy=(hb+t1)/2,av=t1-hb-36;
-      hero={...T.hero,y:cy/H,s:Math.max(.62,Math.min(T.hero.s,av/(.374*W)))};word.style.top=cy+'px'}
+      hero={...T.hero,y:cy/H,s:Math.max(.45,Math.min(T.hero.s,av/(.96*Math.min(H*.56,W*1.25))))};word.style.top=cy+'px'}
     A=[[0,hero],[mid(sec('proc')),T.proc],[mid(eq)-H*.32,T.equip],[mid(eq)+H*.32,T.equip2],[mid(sec('seg')),T.seg],[absTop(en)-H*.15,T.end]];
     qa=absTop(en)-H*.05;qb=qa+H*.62;endY=absTop(jr)+jr.offsetHeight-H;
     if(P.length)P.forEach(p=>p.y1=null);dirty=true};
@@ -1419,7 +1422,7 @@
     mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;
     const t=(now-t0)/1000,idle=rm?0:1,heroK=1-seg(y,0,H*.8);
     const q=rm?0:seg(y,qa,qb);
-    const base=mob?W:Math.min(W*.95,H*1.42),fw=base*cur.s,fh=fw*FH/FW;
+    const base=mob?Math.min(H*.56,W*1.25):H*.84,fh=base*cur.s,fw=fh*FW/FH;
     const X=cur.x*W+mx*28+Math.sin(t*.9)*4*idle,Y=cur.y*H+my*18+Math.sin(t*1.25)*9*idle;
     const R=(cur.r+mx*3+Math.sin(t*.7)*1.1*idle)*Math.PI/180;
     cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
