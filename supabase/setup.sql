@@ -157,9 +157,23 @@ create policy "painel troca fotos do portfólio" on storage.objects for update t
 drop policy if exists "painel apaga fotos" on storage.objects;
 create policy "painel apaga fotos" on storage.objects for delete to authenticated
   using (bucket_id in ('portfolio','referencias') and (select public.e_admin()));
+drop policy if exists "painel vê fotos do portfólio" on storage.objects;
+create policy "painel vê fotos do portfólio" on storage.objects for select to authenticated
+  using (bucket_id = 'portfolio' and (select public.e_admin()));
 drop policy if exists "painel vê referências" on storage.objects;
 create policy "painel vê referências" on storage.objects for select to authenticated
   using (bucket_id = 'referencias' and (select public.e_admin()));
 drop policy if exists "site envia referência" on storage.objects;
 create policy "site envia referência" on storage.objects for insert to anon, authenticated
   with check (bucket_id = 'referencias' and public.pedido_recente((storage.foldername(name))[1]));
+
+-- ---------- permissões das tabelas (as regras acima decidem o que cada um vê) ----------
+grant usage on schema public to anon, authenticated;
+grant insert on public.orcamentos to anon;
+grant select on public.portfolio, public.conteudo to anon;
+grant select, insert, update, delete on public.orcamentos, public.agenda, public.portfolio, public.conteudo to authenticated;
+grant select on public.perfis to authenticated;
+revoke all on public.perfis from anon;
+revoke all on public.agenda from anon;
+revoke select, update, delete on public.orcamentos from anon;
+revoke insert, update, delete on public.portfolio, public.conteudo from anon;
