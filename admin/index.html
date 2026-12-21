@@ -682,7 +682,7 @@
   /* ---------- portfólio ---------- */
   const pub = path => sb.storage.from('portfolio').getPublicUrl(path).data.publicUrl;
   async function viewPortfolio(v) {
-    v.append(h('div', { class: 'head' }, h('div', {}, h('h2', {}, 'Portfólio'), h('p', {}, 'As fotos aparecem no site nesta ordem. As 5 primeiras vão para a vitrine do portfólio.'))));
+    v.append(h('div', { class: 'head' }, h('div', {}, h('h2', {}, 'Portfólio'), h('p', {}, 'As fotos que você enviar aqui aparecem primeiro no portfólio do site, nesta ordem, antes dos trabalhos que já estão lá.'))));
     const input = h('input', { type: 'file', accept: 'image/*', multiple: true });
     const drop = h('label', { class: 'drop' }, input, icon('img'), h('b', {}, 'Adicionar fotos'), h('span', {}, 'Toque para escolher ou arraste as fotos aqui. Elas entram no começo da lista.'));
     const grid = h('div', {}, skeleton(2));

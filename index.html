@@ -214,6 +214,9 @@
       repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 2px, transparent 2px 14px),
       linear-gradient(140deg, #7a7a7a, #4a4a4a 45%, #1c1c1c);}
   .acard.p .ph-tag{position:absolute;top:14px;right:14px}
+  .acard.foto{border:1px solid var(--line);background:#151515;overflow:hidden;isolation:isolate}
+  .acard.foto .pf-img{z-index:-1;object-position:50% 30%}
+  .acard.foto::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.78))}
   .acard.p small{font-size:11.5px;color:#fff;display:block;margin-top:6px;max-width:170px;line-height:1.35}
 
   /* ---------- Serviços ---------- */
@@ -235,6 +238,8 @@
   .svc.o p{color:#fff}
   .svc.mid{display:grid;place-items:center;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.45}
   .svc .ph{height:120px;border-radius:12px;margin:14px 0}
+  .svc-ft{height:120px;border-radius:12px;margin:14px 0;overflow:hidden;background:#151515}
+  .svc-ft img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
 
   /* ---------- CTA + footer ---------- */
   .cta{border-radius:var(--r-xl);padding:56px 40px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;
@@ -332,20 +337,23 @@
     .hero-mid{padding-top:136px}
   }
   /* Portfólio */
-  .pf-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
+  .pf-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:300px;grid-auto-flow:dense;gap:12px}
+  .pf-item[hidden]{display:none}
   .pf-item{border-radius:var(--r-lg);transition:transform .25s var(--ease),border-color .25s}
   .pf-item:hover{transform:translateY(-2px);border-color:rgba(245,245,245,.5)}
   .pf-a{grid-column:span 2;grid-row:span 2}
   .pf-item{position:relative;overflow:hidden;border:1px solid var(--line)}
-  .pf-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pf-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#151515;transition:transform .6s var(--out)}
+  @media (hover:hover){.pf-item:hover .pf-img{transform:scale(1.03)}}
+  .pf-item:focus-visible{outline:2px solid #fff;outline-offset:3px}
   .pf-meta{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;align-items:center;font-size:12px;
     padding:7px 14px;border-radius:99px;background:rgba(10,10,10,.55);border:1px solid var(--line);backdrop-filter:blur(8px)}
   .pf-meta b{font-weight:500}
   .pf-meta span{color:var(--muted)}
   .pf-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:24px;flex-wrap:wrap}
   .pf-foot p{font-size:14px;color:var(--muted)}
-  @media (max-width:1024px){ .pf-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px} }
-  @media (max-width:600px){ .pf-grid{grid-template-columns:1fr;grid-auto-rows:240px} .pf-a{grid-column:auto;grid-row:span 1} }
+  @media (max-width:1024px){ .pf-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:280px} }
+  @media (max-width:600px){ .pf-grid{grid-auto-rows:220px;gap:8px} .pf-meta{left:8px;right:8px;bottom:8px;padding:6px 10px;font-size:11px;max-width:max-content;overflow:hidden} .pf-meta b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .pf-meta span{display:none} .pf-a .pf-meta span{display:inline} }
   /* Redes: Instagram e WhatsApp */
   .socials a{width:46px;height:46px;transition:background .25s,border-color .25s,color .25s,transform .2s var(--ease)}
   .socials a svg{width:19px;height:19px}
@@ -659,7 +667,7 @@
   .svc h3{font-size:25px;line-height:1.05}
   .svc .ic{width:36px;height:36px}
   .svc .ic svg{width:13px;height:13px}
-  .svc .ph{height:170px;margin:0;border-radius:14px}
+  .svc .ph,.svc-ft{height:170px;margin:0;border-radius:14px}
   .svc p{font-size:14.5px;line-height:1.5}
   .svc-note{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
   .svc-note p{font-size:clamp(18px,1.6vw,22px);letter-spacing:-.02em;color:rgba(245,245,245,.86)}
@@ -709,7 +717,7 @@
     .acard{height:auto;min-height:176px;gap:20px}
     .services{grid-template-columns:1fr}
     .svc{min-height:0}
-    .svc .ph{height:160px}
+    .svc .ph,.svc-ft{height:160px}
     .svc-note{flex-direction:column;align-items:flex-start;gap:18px}
     .q-step{padding:18px}
     .cta{padding:44px 22px 28px}
@@ -780,6 +788,35 @@
     .jr-hint,.jr-hint .ms::before,.jr-hint .ms i::after,.jr-hint .chev svg{animation:none}
     .co{transition:none}
   }
+  /* ---------- Portfólio: ver todos + foto ampliada ---------- */
+  button.pill{font:inherit;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;background:transparent;cursor:pointer}
+  .pf-foot{justify-content:flex-start}
+  .pf-foot p{margin-left:auto}
+  .pf-foot p:first-child{margin-left:0}
+  @media (max-width:600px){ .pf-grid{gap:8px} .pf-foot{flex-direction:column;align-items:stretch} .pf-foot .pill{justify-content:space-between} .pf-foot p{margin-left:0} }
+  .lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(6,6,6,.97);color:var(--ink);
+    display:grid;grid-template-rows:1fr auto;opacity:0;transition:opacity .22s var(--ease)}
+  .lb:not([open]){display:none}
+  .lb.on{opacity:1}
+  .lb::backdrop{background:transparent}
+  .lb-fig{position:relative;margin:0;display:grid;place-items:center;min-height:0;padding:56px 72px 8px}
+  .lb-fig img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px;
+    transform:scale(.97);transition:transform .32s var(--ease),opacity .18s var(--ease)}
+  .lb.on .lb-fig img{transform:none}
+  .lb-fig img.troca{opacity:0}
+  .lb-bar{display:flex;align-items:center;justify-content:center;gap:14px;padding:14px 16px calc(18px + env(safe-area-inset-bottom));font-size:13px}
+  .lb-bar b{font-weight:500}
+  .lb-bar span{color:var(--muted)}
+  .lb-b{position:absolute;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(245,245,245,.28);
+    background:rgba(20,20,20,.6);color:#fff;cursor:pointer;transition:background .2s,transform .15s var(--ease)}
+  .lb-b:hover{background:rgba(60,60,60,.7)}
+  .lb-b:active{transform:scale(.94)}
+  .lb-b svg{width:18px;height:18px}
+  .lb-x{top:14px;right:14px}
+  .lb-p{left:14px;top:50%;margin-top:-23px}
+  .lb-n{right:14px;top:50%;margin-top:-23px}
+  @media (max-width:600px){ .lb-fig{padding:60px 10px 4px} .lb-p,.lb-n{top:auto;bottom:10px;margin:0} .lb-bar{padding-inline:70px;flex-direction:column;gap:2px;text-align:center} }
+  @media (prefers-reduced-motion:reduce){ .lb,.lb-fig img{transition:none} .lb-fig img{transform:none} .pf-img{transition:none} }
 </style>
 </head>
 <body class="is-loading">
@@ -1050,8 +1087,8 @@
                 <a href="https://wa.me/5524981760209?text=Ol%C3%A1%2C%20Vinny%21%20Quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem." target="_blank" rel="noopener" class="pill pill-orange">Agendar<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
               </div>
             </div>
-            <div class="acard p ph">
-              <span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto</span>
+            <div class="acard p foto">
+              <img class="pf-img" src="pf/08-m.webp" alt="Braço fechado em preto e cinza com dragão e navio viking" loading="lazy" decoding="async">
               <div style="align-self:stretch;margin-top:auto"><strong>1.000+</strong><small>Coberturas e reformas — do antigo ao novo</small></div>
             </div>
           </div>
@@ -1069,13 +1106,52 @@
         <h2 class="big">Trabalhos <span class="o">feitos pelo Vinny Silva</span><br>na pele de quem confiou</h2>
       </div>
       <div class="pf-grid">
-        <a href="#contato" class="pf-item pf-a ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Realismo preto e cinza</b><span>Braço</span></span></a>
-        <a href="#contato" class="pf-item pf-b ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Blackwork</b><span>Costas</span></span></a>
-        <a href="#contato" class="pf-item pf-c ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Realismo colorido</b><span>Perna</span></span></a>
-        <a href="#contato" class="pf-item pf-d ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Aquarela</b><span>Ombro</span></span></a>
-        <a href="#contato" class="pf-item pf-e ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Oriental</b><span>Costas</span></span></a>
+        <a href="pf/38-l.webp" class="pf-item pf-a"><img class="pf-img" src="pf/38-m.webp" srcset="pf/38-m.webp 640w, pf/38-l.webp 1400w" sizes="(max-width:1024px) 92vw, 46vw" width="640" height="853" alt="Samurais e tigre nas costas fechadas. Realismo, costas." loading="lazy" decoding="async"><span class="pf-meta"><b>Realismo</b><span>Costas</span></span></a>
+        <a href="pf/34-l.webp" class="pf-item"><img class="pf-img" src="pf/34-m.webp" srcset="pf/34-m.webp 640w, pf/34-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="853" alt="Tubarão-branco. Realismo preto e cinza, panturrilha." loading="lazy" decoding="async"><span class="pf-meta"><b>Realismo preto e cinza</b><span>Panturrilha</span></span></a>
+        <a href="pf/03-l.webp" class="pf-item"><img class="pf-img" src="pf/03-m.webp" srcset="pf/03-m.webp 640w, pf/03-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Boneco Chucky. Realismo colorido, panturrilha." loading="lazy" decoding="async"><span class="pf-meta"><b>Realismo colorido</b><span>Panturrilha</span></span></a>
+        <a href="pf/42-l.webp" class="pf-item"><img class="pf-img" src="pf/42-m.webp" srcset="pf/42-m.webp 640w, pf/42-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="853" alt="Lótus ornamental na coluna. Fine line, costas." loading="lazy" decoding="async"><span class="pf-meta"><b>Fine line</b><span>Costas</span></span></a>
+        <a href="pf/18-l.webp" class="pf-item"><img class="pf-img" src="pf/18-m.webp" srcset="pf/18-m.webp 640w, pf/18-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Braço fechado com savana, leão e elefante. Preto e cinza, braço." loading="lazy" decoding="async"><span class="pf-meta"><b>Preto e cinza</b><span>Braço</span></span></a>
+        <a href="pf/43-l.webp" class="pf-item"><img class="pf-img" src="pf/43-m.webp" srcset="pf/43-m.webp 640w, pf/43-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="853" alt="Vegeta e Oozaru. Anime colorido, perna." loading="lazy" decoding="async"><span class="pf-meta"><b>Anime colorido</b><span>Perna</span></span></a>
+        <a href="pf/32-l.webp" class="pf-item"><img class="pf-img" src="pf/32-m.webp" srcset="pf/32-m.webp 640w, pf/32-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Lírios-aranha vermelhos e olho. Red line, antebraço." loading="lazy" decoding="async"><span class="pf-meta"><b>Red line</b><span>Antebraço</span></span></a>
+        <a href="pf/16-l.webp" class="pf-item"><img class="pf-img" src="pf/16-m.webp" srcset="pf/16-m.webp 640w, pf/16-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Cavalo e casal a cavalo. Realismo preto e cinza, braço." loading="lazy" decoding="async"><span class="pf-meta"><b>Realismo preto e cinza</b><span>Braço</span></span></a>
+        <a href="pf/17-l.webp" class="pf-item"><img class="pf-img" src="pf/17-m.webp" srcset="pf/17-m.webp 640w, pf/17-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Charizard e Charmeleon. Colorido, costas." loading="lazy" decoding="async"><span class="pf-meta"><b>Colorido</b><span>Costas</span></span></a>
+        <a href="pf/11-l.webp" class="pf-item"><img class="pf-img" src="pf/11-m.webp" srcset="pf/11-m.webp 640w, pf/11-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Querubim com chifres. Realismo preto e cinza, antebraço." loading="lazy" decoding="async"><span class="pf-meta"><b>Realismo preto e cinza</b><span>Antebraço</span></span></a>
+        <a href="pf/39-l.webp" class="pf-item"><img class="pf-img" src="pf/39-m.webp" srcset="pf/39-m.webp 640w, pf/39-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="853" alt="Sol e lua. Fine line, coxa." loading="lazy" decoding="async"><span class="pf-meta"><b>Fine line</b><span>Coxa</span></span></a>
+        <a href="pf/25-l.webp" class="pf-item"><img class="pf-img" src="pf/25-m.webp" srcset="pf/25-m.webp 640w, pf/25-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Lanterna japonesa com flores de cerejeira. Oriental colorido, braço." loading="lazy" decoding="async"><span class="pf-meta"><b>Oriental colorido</b><span>Braço</span></span></a>
+        <a href="pf/08-l.webp" class="pf-item"><img class="pf-img" src="pf/08-m.webp" srcset="pf/08-m.webp 640w, pf/08-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Braço fechado com dragão e navio viking. Preto e cinza, braço." loading="lazy" decoding="async"><span class="pf-meta"><b>Preto e cinza</b><span>Braço</span></span></a>
+        <a href="pf/05-l.webp" class="pf-item pf-a"><img class="pf-img" src="pf/05-m.webp" srcset="pf/05-m.webp 640w, pf/05-l.webp 1400w" sizes="(max-width:1024px) 92vw, 46vw" width="640" height="1137" alt="Shenlong e esferas do dragão. Anime colorido, panturrilha." loading="lazy" decoding="async"><span class="pf-meta"><b>Anime colorido</b><span>Panturrilha</span></span></a>
+        <a href="pf/40-l.webp" class="pf-item"><img class="pf-img" src="pf/40-m.webp" srcset="pf/40-m.webp 640w, pf/40-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="853" alt="Rosto de ancião com barba. Realismo preto e cinza, braço." loading="lazy" decoding="async"><span class="pf-meta"><b>Realismo preto e cinza</b><span>Braço</span></span></a>
+        <a href="pf/36-l.webp" class="pf-item"><img class="pf-img" src="pf/36-m.webp" srcset="pf/36-m.webp 640w, pf/36-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Deusa egípcia e olho de Hórus. Pontilhismo, costas." loading="lazy" decoding="async"><span class="pf-meta"><b>Pontilhismo</b><span>Costas</span></span></a>
+        <a href="pf/24-l.webp" class="pf-item"><img class="pf-img" src="pf/24-m.webp" srcset="pf/24-m.webp 640w, pf/24-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Zoro. Anime preto e cinza, panturrilha." loading="lazy" decoding="async"><span class="pf-meta"><b>Anime preto e cinza</b><span>Panturrilha</span></span></a>
+        <a href="pf/14-l.webp" class="pf-item"><img class="pf-img" src="pf/14-m.webp" srcset="pf/14-m.webp 640w, pf/14-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Bruxa na lua. Blackwork, coxa." loading="lazy" decoding="async"><span class="pf-meta"><b>Blackwork</b><span>Coxa</span></span></a>
+        <a href="pf/31-l.webp" class="pf-item"><img class="pf-img" src="pf/31-m.webp" srcset="pf/31-m.webp 640w, pf/31-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="853" alt="Querubim com lettering One Life One Chance. Preto e cinza, antebraço." loading="lazy" decoding="async"><span class="pf-meta"><b>Preto e cinza</b><span>Antebraço</span></span></a>
+        <a href="pf/29-l.webp" class="pf-item"><img class="pf-img" src="pf/29-m.webp" srcset="pf/29-m.webp 640w, pf/29-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Águia e serpente. Tradicional, braço." loading="lazy" decoding="async"><span class="pf-meta"><b>Tradicional</b><span>Braço</span></span></a>
+        <a href="pf/26-l.webp" class="pf-item"><img class="pf-img" src="pf/26-m.webp" srcset="pf/26-m.webp 640w, pf/26-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Flores e borboletas. Fine line, braço." loading="lazy" decoding="async"><span class="pf-meta"><b>Fine line</b><span>Braço</span></span></a>
+        <a href="pf/13-l.webp" class="pf-item"><img class="pf-img" src="pf/13-m.webp" srcset="pf/13-m.webp 640w, pf/13-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Caveira com asas. Preto e cinza, antebraço." loading="lazy" decoding="async"><span class="pf-meta"><b>Preto e cinza</b><span>Antebraço</span></span></a>
+        <a href="pf/33-l.webp" class="pf-item"><img class="pf-img" src="pf/33-m.webp" srcset="pf/33-m.webp 640w, pf/33-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Homem-Aranha. Colorido, costas." loading="lazy" decoding="async"><span class="pf-meta"><b>Colorido</b><span>Costas</span></span></a>
+        <a href="pf/07-l.webp" class="pf-item"><img class="pf-img" src="pf/07-m.webp" srcset="pf/07-m.webp 640w, pf/07-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Leão, flores e borboleta. Preto e cinza, antebraço." loading="lazy" decoding="async"><span class="pf-meta"><b>Preto e cinza</b><span>Antebraço</span></span></a>
+        <a href="pf/41-l.webp" class="pf-item"><img class="pf-img" src="pf/41-m.webp" srcset="pf/41-m.webp 640w, pf/41-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="853" alt="Águia. Blackwork, pescoço." loading="lazy" decoding="async"><span class="pf-meta"><b>Blackwork</b><span>Pescoço</span></span></a>
+        <a href="pf/23-l.webp" class="pf-item"><img class="pf-img" src="pf/23-m.webp" srcset="pf/23-m.webp 640w, pf/23-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Leopardo com frase na coluna. Preto e cinza, costas." loading="lazy" decoding="async"><span class="pf-meta"><b>Preto e cinza</b><span>Costas</span></span></a>
+        <a href="pf/15-l.webp" class="pf-item pf-a"><img class="pf-img" src="pf/15-m.webp" srcset="pf/15-m.webp 640w, pf/15-l.webp 1400w" sizes="(max-width:1024px) 92vw, 46vw" width="640" height="853" alt="Pai e filho com camisa do Flamengo. Colorido, peito." loading="lazy" decoding="async"><span class="pf-meta"><b>Colorido</b><span>Peito</span></span></a>
+        <a href="pf/30-l.webp" class="pf-item"><img class="pf-img" src="pf/30-m.webp" srcset="pf/30-m.webp 640w, pf/30-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Jiraiya. Anime colorido, perna." loading="lazy" decoding="async"><span class="pf-meta"><b>Anime colorido</b><span>Perna</span></span></a>
+        <a href="pf/37-l.webp" class="pf-item"><img class="pf-img" src="pf/37-m.webp" srcset="pf/37-m.webp 640w, pf/37-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="854" alt="Braço fechado floral. Preto e cinza, braço." loading="lazy" decoding="async"><span class="pf-meta"><b>Preto e cinza</b><span>Braço</span></span></a>
+        <a href="pf/06-l.webp" class="pf-item"><img class="pf-img" src="pf/06-m.webp" srcset="pf/06-m.webp 640w, pf/06-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Lírios. Fine line, braço." loading="lazy" decoding="async"><span class="pf-meta"><b>Fine line</b><span>Braço</span></span></a>
+        <a href="pf/21-l.webp" class="pf-item"><img class="pf-img" src="pf/21-m.webp" srcset="pf/21-m.webp 640w, pf/21-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Jesus e figura em oração. Realismo preto e cinza, braço." loading="lazy" decoding="async"><span class="pf-meta"><b>Realismo preto e cinza</b><span>Braço</span></span></a>
+        <a href="pf/01-l.webp" class="pf-item"><img class="pf-img" src="pf/01-m.webp" srcset="pf/01-m.webp 640w, pf/01-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Peixe marlin. Preto e cinza, antebraço." loading="lazy" decoding="async"><span class="pf-meta"><b>Preto e cinza</b><span>Antebraço</span></span></a>
+        <a href="pf/19-l.webp" class="pf-item"><img class="pf-img" src="pf/19-m.webp" srcset="pf/19-m.webp 640w, pf/19-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="853" alt="Lírio-tigre. Preto e cinza, ombro." loading="lazy" decoding="async"><span class="pf-meta"><b>Preto e cinza</b><span>Ombro</span></span></a>
+        <a href="pf/28-l.webp" class="pf-item"><img class="pf-img" src="pf/28-m.webp" srcset="pf/28-m.webp 640w, pf/28-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="853" alt="Vegeta. Anime colorido, panturrilha." loading="lazy" decoding="async"><span class="pf-meta"><b>Anime colorido</b><span>Panturrilha</span></span></a>
+        <a href="pf/22-l.webp" class="pf-item"><img class="pf-img" src="pf/22-m.webp" srcset="pf/22-m.webp 640w, pf/22-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Fada. Fine line, costas." loading="lazy" decoding="async"><span class="pf-meta"><b>Fine line</b><span>Costas</span></span></a>
+        <a href="pf/35-l.webp" class="pf-item"><img class="pf-img" src="pf/35-m.webp" srcset="pf/35-m.webp 640w, pf/35-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="854" alt="Lettering com mãos em oração. Lettering, panturrilha." loading="lazy" decoding="async"><span class="pf-meta"><b>Lettering</b><span>Panturrilha</span></span></a>
+        <a href="pf/09-l.webp" class="pf-item"><img class="pf-img" src="pf/09-m.webp" srcset="pf/09-m.webp 640w, pf/09-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Borboleta. Preto e cinza, braço." loading="lazy" decoding="async"><span class="pf-meta"><b>Preto e cinza</b><span>Braço</span></span></a>
+        <a href="pf/27-l.webp" class="pf-item"><img class="pf-img" src="pf/27-m.webp" srcset="pf/27-m.webp 640w, pf/27-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="853" alt="Escorpião. Preto e cinza, peito." loading="lazy" decoding="async"><span class="pf-meta"><b>Preto e cinza</b><span>Peito</span></span></a>
+        <a href="pf/20-l.webp" class="pf-item"><img class="pf-img" src="pf/20-m.webp" srcset="pf/20-m.webp 640w, pf/20-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Pai e filho com peças de quebra-cabeça. Fine line, antebraço." loading="lazy" decoding="async"><span class="pf-meta"><b>Fine line</b><span>Antebraço</span></span></a>
+        <a href="pf/02-l.webp" class="pf-item"><img class="pf-img" src="pf/02-m.webp" srcset="pf/02-m.webp 640w, pf/02-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Coração GIRLS. Lettering, antebraço." loading="lazy" decoding="async"><span class="pf-meta"><b>Lettering</b><span>Antebraço</span></span></a>
+        <a href="pf/12-l.webp" class="pf-item"><img class="pf-img" src="pf/12-m.webp" srcset="pf/12-m.webp 640w, pf/12-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Lábios com cerejas. Fine line, braço." loading="lazy" decoding="async"><span class="pf-meta"><b>Fine line</b><span>Braço</span></span></a>
+        <a href="pf/04-l.webp" class="pf-item"><img class="pf-img" src="pf/04-m.webp" srcset="pf/04-m.webp 640w, pf/04-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Criança na lua com corações. Fine line, antebraço." loading="lazy" decoding="async"><span class="pf-meta"><b>Fine line</b><span>Antebraço</span></span></a>
+        <a href="pf/10-l.webp" class="pf-item"><img class="pf-img" src="pf/10-m.webp" srcset="pf/10-m.webp 640w, pf/10-l.webp 1400w" sizes="(max-width:1024px) 46vw, 23vw" width="640" height="1137" alt="Máscaras de teatro. Fine line, antebraço." loading="lazy" decoding="async"><span class="pf-meta"><b>Fine line</b><span>Antebraço</span></span></a>
       </div>
       <div class="pf-foot">
+        <button type="button" class="pill pill-ghost" id="pf-mais" hidden>Ver todos os trabalhos<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <p>Mais trabalhos e bastidores no Instagram do estúdio.</p>
         <a href="https://www.instagram.com/vinny.silva.tattoo.art/" target="_blank" rel="noopener" class="pill pill-ghost">Ver no Instagram<span class="ar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span></a>
       </div>
@@ -1092,12 +1168,12 @@
       <div class="services">
         <a href="#contato" class="svc c">
           <div class="t"><h3>Projeto<br>autoral</h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
-          <div class="ph light"><span class="ph-tag">Foto · sketch</span></div>
+          <div class="svc-ft"><img src="pf/22-m.webp" alt="Fada em traço fino nas costas" loading="lazy" decoding="async"></div>
           <p>Desenho exclusivo criado a partir da sua ideia, ou um flash pronto para tatuar.</p>
         </a>
         <a href="#contato" class="svc o">
           <div class="t"><h3>Sessão de<br>tatuagem</h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
-          <div class="ph"><span class="ph-tag">Foto · sessão</span></div>
+          <div class="svc-ft"><img src="pf/25-m.webp" alt="Lanterna japonesa colorida com flores de cerejeira no braço" loading="lazy" decoding="async"></div>
           <p>Ambiente esterilizado, materiais com registro na Anvisa e sessões de até 6 horas.</p>
         </a>
         <a href="#contato" class="svc c">
@@ -1251,6 +1327,13 @@
     </div>
   </section>
 </main>
+<dialog class="lb" id="lb" aria-label="Foto do portfólio">
+  <figure class="lb-fig"><img id="lb-img" alt=""></figure>
+  <div class="lb-bar" aria-live="polite"><b id="lb-e"></b><span id="lb-l"></span><span id="lb-c"></span></div>
+  <button type="button" class="lb-b lb-x" id="lb-x" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="lb-b lb-p" id="lb-p" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="lb-b lb-n" id="lb-n" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
 
 <footer class="wrap site-foot">
   <div class="ft-top">
@@ -1492,14 +1575,50 @@
       if(tpl&&c.faq&&c.faq.length){const pm=tpl.querySelector('.pm').outerHTML;faq.innerHTML=c.faq.map(x=>'<details class="faq-i"><summary><span>'+esc(x.q)+'</span>'+pm+'</summary><div class="faq-a">'+resp(x.a)+'</div></details>').join('')}
     },()=>{});
     sb.from('portfolio').select('id,foto,estilo,local').order('ordem').then(({data:list})=>{if(!list||!list.length)return;
-      const items=[...document.querySelectorAll('.pf-grid .pf-item')];
-      items.forEach((a,i)=>{const t=list[i];if(!t){a.hidden=true;return}
-        a.classList.remove('ph');a.querySelector('.ph-tag')?.remove();
-        const im=new Image();im.src=sb.storage.from('portfolio').getPublicUrl(t.foto).data.publicUrl;im.alt=[t.estilo,t.local].filter(Boolean).join(', ')||'Tatuagem do Vinny Silva';im.loading='lazy';im.decoding='async';im.className='pf-img';a.prepend(im);
-        const m=a.querySelector('.pf-meta');if(m){m.querySelector('b').textContent=t.estilo||'Tatuagem';m.querySelector('span').textContent=t.local||''; if(!t.estilo&&!t.local)m.hidden=true}});
+      const g=document.querySelector('.pf-grid');if(!g)return;const ref=g.firstElementChild;
+      list.forEach(t=>{const url=sb.storage.from('portfolio').getPublicUrl(t.foto).data.publicUrl,a=document.createElement('a');
+        a.href=url;a.className='pf-item';
+        const im=new Image();im.src=url;im.alt=[t.estilo,t.local].filter(Boolean).join(', ')||'Tatuagem do Vinny Silva';im.loading='lazy';im.decoding='async';im.className='pf-img';a.append(im);
+        if(t.estilo||t.local){const m=document.createElement('span'),b=document.createElement('b'),sp=document.createElement('span');m.className='pf-meta';b.textContent=t.estilo||'Tatuagem';sp.textContent=t.local||'';m.append(b,sp);a.append(m)}
+        g.insertBefore(a,ref)});
+      window.vsPf&&window.vsPf();
     },()=>{});
   };
   if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();
+}
+</script>
+<script>
+{ /* portfólio: mostra 12 células, "ver todos" abre o resto; clique amplia a foto */
+  const g=document.querySelector('.pf-grid'),mais=document.getElementById('pf-mais'),lb=document.getElementById('lb');
+  if(g){
+    let aberto=false;
+    const itens=()=>[...g.querySelectorAll('.pf-item')];
+    const mq=matchMedia('(max-width:600px)');
+    window.vsPf=()=>{const all=itens();let cel=0;const lim=mq.matches?8:12;
+      all.forEach(a=>{const c=a.classList.contains('pf-a')?4:1;a.hidden=!aberto&&cel+c>lim;if(!a.hidden||!aberto)cel+=c});
+      if(mais){mais.hidden=aberto||all.length<=all.filter(a=>!a.hidden).length;mais.firstChild.textContent='Ver todos os '+all.length+' trabalhos'}};
+    mq.addEventListener?.('change',vsPf);vsPf();
+    mais&&mais.addEventListener('click',()=>{const vis=itens().filter(a=>!a.hidden).length;aberto=true;vsPf();itens()[vis]?.focus({preventScroll:true})});
+    if(lb&&lb.showModal){
+      const img=document.getElementById('lb-img'),E=document.getElementById('lb-e'),Lc=document.getElementById('lb-l'),C=document.getElementById('lb-c');
+      let i=0,volta=null;
+      const mostra=n=>{const all=itens();i=(n+all.length)%all.length;const a=all[i],t=a.querySelector('img');
+        const src=a.getAttribute('href');if(img.getAttribute('src')!==src){img.classList.add('troca');const nv=new Image();nv.src=src;
+          const pr=()=>{img.src=src;img.alt=t?t.alt:'';requestAnimationFrame(()=>img.classList.remove('troca'))};nv.decode?nv.decode().then(pr,pr):(nv.onload=pr)}
+        E.textContent=a.querySelector('.pf-meta b')?.textContent||'';Lc.textContent=a.querySelector('.pf-meta span')?.textContent||'';C.textContent=(i+1)+' / '+all.length;
+        [all[i+1],all[i-1]].forEach(x=>{if(x){const p=new Image();p.src=x.getAttribute('href')}})};
+      const fecha=()=>{lb.classList.remove('on');const fim=()=>{lb.close();volta&&volta.focus({preventScroll:true})};
+        matchMedia('(prefers-reduced-motion: reduce)').matches?fim():setTimeout(fim,200)};
+      g.addEventListener('click',e=>{const a=e.target.closest('.pf-item');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();volta=a;
+        img.removeAttribute('src');mostra(itens().indexOf(a));lb.showModal();requestAnimationFrame(()=>requestAnimationFrame(()=>lb.classList.add('on')))});
+      document.getElementById('lb-x').onclick=fecha;document.getElementById('lb-p').onclick=()=>mostra(i-1);document.getElementById('lb-n').onclick=()=>mostra(i+1);
+      lb.addEventListener('cancel',e=>{e.preventDefault();fecha()});
+      lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-fig'))fecha()});
+      lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')mostra(i-1);if(e.key==='ArrowRight')mostra(i+1)});
+      let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+      lb.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)mostra(i+(dx<0?1:-1))});
+    }
+  }
 }
 </script>
 </body>
