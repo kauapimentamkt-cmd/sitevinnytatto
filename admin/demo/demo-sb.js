@@ -14,7 +14,16 @@
     agenda: [
       { id: 'a1', criado_em: ha(100), data: dia(1), hora: '10:00:00', duracao: 4, cliente: 'Bruno (exemplo)', telefone: '(24) 99999-0004', descricao: 'Costas: 2ª sessão, sombreamento do tigre', sinal_pago: true, valor: 'R$ 900', status: 'marcada', orcamento_id: 'p4' },
       { id: 'a2', criado_em: ha(90), data: dia(3), hora: '14:30:00', duracao: 2, cliente: 'Camila (exemplo)', telefone: '(24) 99999-0005', descricao: 'Sol e lua em fine line na coxa', sinal_pago: false, valor: 'R$ 450', status: 'marcada', orcamento_id: null },
-      { id: 'a3', criado_em: ha(300), data: dia(-4), hora: '09:30:00', duracao: 3, cliente: 'Diego (exemplo)', telefone: '(24) 99999-0006', descricao: 'Tubarão na panturrilha', sinal_pago: true, valor: 'R$ 700', status: 'concluida', orcamento_id: null }
+      { id: 'a3', criado_em: ha(300), data: dia(-4), hora: '09:30:00', duracao: 3, cliente: 'Diego (exemplo)', telefone: '(24) 99999-0006', descricao: 'Tubarão na panturrilha', sinal_pago: true, valor: 'R$ 700', status: 'concluida', orcamento_id: null },
+      { id: 'a4', criado_em: ha(80), data: dia(0), hora: '15:00:00', duracao: 2.5, cliente: 'Larissa (exemplo)', telefone: '(24) 99999-0007', descricao: 'Lótus ornamental na coluna', sinal_pago: true, valor: 'R$ 600', status: 'marcada', orcamento_id: null },
+      { id: 'a5', criado_em: ha(70), data: dia(2), hora: '09:30:00', duracao: 1.5, cliente: 'Pedro (exemplo)', telefone: '(24) 99999-0008', descricao: 'Águia no pescoço', sinal_pago: false, valor: 'R$ 350', status: 'marcada', orcamento_id: null },
+      { id: 'a6', criado_em: ha(70), data: dia(2), hora: '13:00:00', duracao: 5, cliente: 'Thiago (exemplo)', telefone: '(24) 99999-0009', descricao: 'Fechamento do braço: leão e savana, sessão 3 de 5', sinal_pago: true, valor: 'R$ 1.100', status: 'marcada', orcamento_id: null },
+      { id: 'a7', criado_em: ha(60), data: dia(2), hora: '16:00:00', duracao: 1, cliente: 'Ana (exemplo)', telefone: '(24) 99999-0010', descricao: 'Avaliação de cobertura', sinal_pago: false, valor: '', status: 'marcada', orcamento_id: null },
+      { id: 'a8', criado_em: ha(50), data: dia(4), hora: '10:00:00', duracao: 3, cliente: 'Lucas (exemplo)', telefone: '(24) 99999-0011', descricao: 'Vegeta colorido na perna', sinal_pago: true, valor: 'R$ 800', status: 'marcada', orcamento_id: null },
+      { id: 'a9', criado_em: ha(40), data: dia(5), hora: '08:00:00', duracao: 2, cliente: 'Fernanda (exemplo)', telefone: '(24) 99999-0012', descricao: 'Borboleta no braço', sinal_pago: false, valor: 'R$ 400', status: 'cancelada', orcamento_id: null },
+      { id: 'a10', criado_em: ha(30), data: dia(8), hora: '11:00:00', duracao: 4, cliente: 'Bruno (exemplo)', telefone: '(24) 99999-0004', descricao: 'Costas: 3ª sessão, samurais', sinal_pago: true, valor: 'R$ 900', status: 'marcada', orcamento_id: 'p4' },
+      { id: 'a11', criado_em: ha(30), data: dia(10), hora: '14:00:00', duracao: 3, cliente: 'Marcos (exemplo)', telefone: '(24) 99999-0013', descricao: 'Escorpião no peito', sinal_pago: false, valor: 'R$ 650', status: 'marcada', orcamento_id: null },
+      { id: 'a12', criado_em: ha(500), data: dia(-2), hora: '14:00:00', duracao: 2, cliente: 'Rita (exemplo)', telefone: '(24) 99999-0014', descricao: 'Lírios em fine line', sinal_pago: true, valor: 'R$ 500', status: 'concluida', orcamento_id: null }
     ],
     portfolio: [
       { id: 'f1', criado_em: ha(10), foto: '41-m.webp', estilo: 'Blackwork', local: 'Pescoço', ordem: 0 },

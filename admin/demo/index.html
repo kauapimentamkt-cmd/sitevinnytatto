@@ -142,6 +142,112 @@
   .ses .acts{flex-wrap:nowrap}
   .sticky{position:sticky;top:128px}
 
+  /* agenda: calendário */
+  .cal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .cal-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cal-tit{font-size:17px;font-weight:500;letter-spacing:-.01em;margin-left:6px}
+  .cal-tit::first-letter{text-transform:uppercase}
+  .btn.sm.pri{background:#f5f5f5;color:#111;border-color:#f5f5f5}
+  .cal{overflow:hidden}
+  .cal-cab{display:grid;border-bottom:1px solid var(--line)}
+  .cal-dia{display:grid;justify-items:center;gap:2px;padding:10px 0 8px;color:var(--faint);border-radius:0;transition:background .15s}
+  .cal-dia:hover{background:var(--panel-2)}
+  .cal-dia span{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+  .cal-dia b{font-size:20px;font-weight:500;color:var(--ink);width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
+  .cal-dia.hoje span{color:var(--ink)}
+  .cal-dia.hoje b{background:#f5f5f5;color:#111}
+  .cal-rolo{max-height:min(640px,calc(100dvh - 300px));overflow:auto;overscroll-behavior:contain}
+  .cal-grade{display:grid;position:relative}
+  .cal-horas{position:relative}
+  .cal-horas span{position:absolute;right:8px;transform:translateY(-50%);font-size:11px;color:var(--faint)}
+  .cal-col{position:relative;border-left:1px solid var(--line);cursor:copy;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 51px,var(--line) 51px,var(--line) 52px)}
+  .cal-col.hoje{background-color:rgba(245,245,245,.025)}
+  .cal-off{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.028) 0 2px,transparent 2px 9px);pointer-events:none}
+  .cal-agora{position:absolute;left:-1px;right:0;height:2px;background:var(--bad);z-index:3;pointer-events:none}
+  .cal-agora::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--bad)}
+  .cal-ev{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:5px 8px;border-radius:8px;text-align:left;overflow:hidden;font-size:12.5px;line-height:1.25;cursor:pointer;
+    transition:box-shadow .15s,transform .12s var(--ease)}
+  .cal-ev:hover{box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  .cal-ev:active{transform:scale(.98)}
+  .cal-ev b{font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cal-ev span{opacity:.75;font-size:11.5px}
+  .cal-ev small{opacity:.7;font-size:11.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+  .cal-ev.curto{flex-direction:row;align-items:center;gap:6px;padding:2px 8px}
+  .cal-ev.arrastando{z-index:5;opacity:.9;box-shadow:0 14px 30px rgba(0,0,0,.6);cursor:grabbing;transition:none}
+  .ev.pago{background:#f5f5f5;color:#111}
+  .ev.pend{background:#262626;color:var(--ink);box-shadow:inset 3px 0 0 var(--warn)}
+  .ev.pend:hover{box-shadow:inset 3px 0 0 var(--warn),0 6px 18px rgba(0,0,0,.45)}
+  .ev.concluida{background:#1c1c1c;color:var(--faint);border:1px solid var(--line)}
+  .ev.cancelada{background:transparent;color:var(--faint);border:1px dashed var(--line-2);text-decoration:line-through}
+  .cal-leg{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:12.5px;color:var(--faint)}
+  .cal-leg span{display:inline-flex;align-items:center;gap:7px}
+  .cal-leg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+  .cal-leg i.fechado{background:repeating-linear-gradient(135deg,rgba(255,255,255,.18) 0 2px,transparent 2px 5px);border:1px solid var(--line)}
+  .ev-dot{width:12px;height:12px;border-radius:4px;flex:none;display:inline-block}
+  /* mês */
+  .mes-cab{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line)}
+  .mes-cab span{padding:10px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);text-align:center}
+  .mes-grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+  .mes-cel{min-height:112px;padding:6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px;cursor:pointer;transition:background .15s;min-width:0}
+  .mes-cel:nth-child(7n){border-right:0}
+  .mes-cel:hover{background:var(--panel-2)}
+  .mes-cel.fora{opacity:.4}
+  .mes-cel.fechado{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 2px,transparent 2px 9px)}
+  .mes-n{align-self:center;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:500}
+  .mes-cel.hoje .mes-n{background:#f5f5f5;color:#111}
+  .mes-ev{display:block;width:100%;text-align:left;font-size:12px;padding:3px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mes-ev span{opacity:.7}
+  .mes-mais{font-size:11.5px;color:var(--faint);padding-left:6px}
+  /* dia: faixa da semana */
+  .tira{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px}
+  .tira-d{display:grid;justify-items:center;gap:3px;padding:8px 0 6px;border-radius:12px;color:var(--faint);border:1px solid transparent}
+  .tira-d b{font-size:17px;font-weight:500;color:var(--ink)}
+  .tira-d span{font-size:11px;text-transform:uppercase}
+  .tira-d i{width:5px;height:5px;border-radius:50%}
+  .tira-d i.tem{background:currentColor}
+  .tira-d.hoje{color:var(--ink)}
+  .tira-d.sel{background:#f5f5f5;color:#111;border-color:#f5f5f5}
+  .tira-d.sel b{color:#111}
+  .cal.um .cal-cab{display:none}
+  /* lista */
+  .ses.lin{width:100%;text-align:left;grid-template-columns:72px minmax(0,1fr) auto;transition:background .15s}
+  .ses.lin:hover{background:var(--panel-2)}
+  /* janela */
+  .modal{margin:auto;width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line-2);border-radius:18px;padding:0;
+    opacity:0;transform:translateY(8px) scale(.98);transition:opacity .18s var(--ease),transform .22s var(--ease)}
+  .modal.on{opacity:1;transform:none}
+  .modal::backdrop{background:rgba(0,0,0,.6)}
+  .mdl{display:grid;gap:14px;padding:20px}
+  .mdl-top{display:flex;align-items:flex-start;gap:12px}
+  .mdl-top > *{flex:1;min-width:0}
+  .mdl-top > .ev-dot,.mdl-top > .mdl-x{flex:none}
+  .mdl-top h3{font-size:19px;font-weight:500;letter-spacing:-.02em;overflow-wrap:anywhere}
+  .mdl-top p{font-size:13.5px;color:var(--muted);margin-top:3px}
+  .mdl-top p::first-letter{text-transform:uppercase}
+  .mdl-top .ev-dot{margin-top:6px}
+  .mdl-x{flex:none;margin:-4px -6px 0 0}
+  .mdl-desc{font-size:14.5px;color:var(--muted);white-space:pre-wrap}
+  .mdl .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .mdl-foot{padding-top:12px;border-top:1px solid var(--line)}
+  .aviso{font-size:13px;color:var(--warn)}
+  .aviso:empty{display:none}
+  .err:empty{display:none}
+  @media (max-width:700px){
+    .cal-bar{flex-direction:column;align-items:stretch}
+    .cal-tit{font-size:15px;flex:1;min-width:0;margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cal-bar .cal-nav:first-child{flex-wrap:nowrap}
+    .cal-novo{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:12;width:56px;height:56px;padding:0;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+    .cal-novo span{display:none}
+    .cal-novo svg.i{width:24px;height:24px}
+    .cal-rolo{max-height:calc(100dvh - 330px)}
+    .mes-cel{min-height:74px;padding:4px 2px}
+    .mes-ev{font-size:0;padding:0;height:6px;border-radius:3px}
+    .mes-ev span{display:none}
+    .mes-mais{font-size:10.5px;padding:0;text-align:center}
+    .modal{width:100%;max-width:none;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:92dvh;transform:translateY(24px);padding-bottom:env(safe-area-inset-bottom)}
+    .modal.on{transform:none}
+  }
+
   /* portfólio */
   .drop{display:grid;place-items:center;gap:6px;text-align:center;padding:28px 18px;border:1px dashed var(--line-2);border-radius:var(--r);cursor:pointer;transition:border-color .18s,background .18s;margin-bottom:20px}
   .drop:hover,.drop.over{border-color:#f5f5f5;background:var(--panel)}
@@ -320,7 +426,7 @@
   const ICONS = {
     up: 'M12 19V5M5 12l7-7 7 7', down: 'M12 5v14M19 12l-7 7-7-7', trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
     edit: 'M4 20h4L19 9l-4-4L4 16v4Z', cal: 'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4', img: 'M4 5h16v14H4zM4 15l4-4 5 5 3-3 4 4',
-    wa: 'M5 19l1.3-3.6A7.5 7.5 0 1 1 9 18.4L5 19Z', plus: 'M12 5v14M5 12h14', check: 'M5 12l5 5 9-10', x: 'M6 6l12 12M18 6 6 18'
+    wa: 'M5 19l1.3-3.6A7.5 7.5 0 1 1 9 18.4L5 19Z', plus: 'M12 5v14M5 12h14', check: 'M5 12l5 5 9-10', x: 'M6 6l12 12M18 6 6 18', left: 'M15 5l-7 7 7 7', right: 'M9 5l7 7-7 7'
   };
   const icon = n => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'i'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', ICONS[n]); s.append(p); return s; };
 
@@ -588,96 +694,280 @@
     return d;
   }
 
-  /* ---------- agenda ---------- */
-  let mostrarPassadas = false;
+  /* ---------- agenda (calendário) ---------- */
   const hhmm = t => String(t || '').slice(0, 5);
+  const minDe = t => { const [a, b] = hhmm(t).split(':').map(Number); return (a || 0) * 60 + (b || 0); };
+  const strMin = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  const isoDe = d => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); };
+  const dt = iso => new Date(iso + 'T12:00:00');
+  const maisDias = (iso, n) => { const d = dt(iso); d.setDate(d.getDate() + n); return isoDe(d); };
+  const inicioSemana = iso => { const d = dt(iso), w = (d.getDay() + 6) % 7; return maisDias(iso, -w); };
+  const durTxt = d => String(Number(d)).replace('.', ',') + ' h';
+  const fimDe = s => minDe(s.hora) + Math.round(Number(s.duracao || 1) * 60);
+  /* horário de atendimento: seg a sex 9h30–20h, sábado 8h–11h30 */
+  const ABERTO = [null, [570, 1200], [570, 1200], [570, 1200], [570, 1200], [570, 1200], [480, 690]];
+  const HORA = 52;
+  let calModo = matchMedia('(max-width:700px)').matches ? 'dia' : 'semana', calDia = null;
+
   async function viewAgenda(v) {
-    v.append(h('div', { class: 'head' }, h('div', {}, h('h2', {}, 'Agenda'), h('p', {}, 'Sessões marcadas, com horário, duração e se o sinal já foi pago.'))));
-    const wrap = h('div', { class: 'two' }), listBox = h('div', {}, skeleton(2)), formBox = h('div', { class: 'card form sticky' });
-    wrap.append(listBox, formBox); v.append(wrap);
-    let list = [], editing = null;
+    calDia = calDia || todayISO();
+    const head = h('div', { class: 'head' }, h('div', {}, h('h2', {}, 'Agenda'), h('p', {}, 'Toque num horário vazio para marcar uma sessão. Toque numa sessão para ver, editar ou mudar.')));
+    const barra = h('div', { class: 'cal-bar' }), corpo = h('div', { class: 'cal-corpo' }, skeleton(3));
+    const legenda = h('div', { class: 'cal-leg', 'aria-hidden': 'true' },
+      h('span', {}, h('i', { class: 'ev pago' }), 'Sinal pago'), h('span', {}, h('i', { class: 'ev pend' }), 'Sinal pendente'),
+      h('span', {}, h('i', { class: 'ev concluida' }), 'Concluída'), h('span', {}, h('i', { class: 'fechado' }), 'Fora do horário'));
+    const dlg = h('dialog', { class: 'modal', 'aria-labelledby': 'mdl-t' });
+    v.append(head, barra, corpo, legenda, dlg);
+    let list = [], relogio = null;
+    const obs = new MutationObserver(() => { if (!corpo.isConnected) { clearInterval(relogio); obs.disconnect(); } });
+    obs.observe(document.body, { childList: true, subtree: true });
 
-    const F = {};
-    const field = (lab, el) => h('label', { class: 'field' }, h('span', {}, lab), el);
-    F.data = h('input', { class: 'in num', type: 'date', required: true });
-    F.hora = h('input', { class: 'in num', type: 'time', required: true, step: 900 });
-    F.duracao = h('select', { class: 'in' }, [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8].map(x => h('option', { value: x }, String(x).replace('.', ',') + ' h')));
-    F.cliente = h('input', { class: 'in', autocomplete: 'off', placeholder: 'Nome do cliente', maxlength: 80 });
-    F.telefone = h('input', { class: 'in num', type: 'tel', inputmode: 'tel', placeholder: '(24) 99999-9999', maxlength: 30 });
-    F.descricao = h('textarea', { class: 'in', rows: 2, placeholder: 'Ex.: blackwork no antebraço, 15 cm', maxlength: 1000 });
-    F.valor = h('input', { class: 'in num', inputmode: 'decimal', placeholder: 'R$ 0', maxlength: 30 });
-    F.sinal = h('input', { type: 'checkbox' });
-    const title = h('h3', {}), err = h('div', { class: 'err', role: 'alert' });
-    const save = h('button', { class: 'btn pri', type: 'submit' }), cancel = h('button', { class: 'btn', type: 'button', onclick: () => fill(null) }, 'Cancelar');
-    const form = h('form', { novalidate: true, style: 'display:grid;gap:14px' }, title,
-      h('div', { class: 'row' }, field('Data', F.data), field('Horário', F.hora)),
-      field('Cliente', F.cliente), h('div', { class: 'row' }, field('Duração', F.duracao), field('Valor', F.valor)),
-      field('WhatsApp do cliente', F.telefone), field('O que vai tatuar', F.descricao),
-      h('label', { class: 'check' }, F.sinal, 'Sinal pago'), err, h('div', { class: 'acts' }, save, cancel));
-    formBox.append(form);
+    /* ---------- janela ---------- */
+    let volta = null, tFecha = null;
+    const abrir = conteudo => {
+      clearTimeout(tFecha); dlg.replaceChildren(conteudo);
+      if (!dlg.open) { volta = document.activeElement; dlg.showModal(); requestAnimationFrame(() => dlg.classList.add('on')); }
+    };
+    const fechar = () => { dlg.classList.remove('on'); clearTimeout(tFecha); tFecha = setTimeout(() => { dlg.close(); volta && volta.isConnected && volta.focus({ preventScroll: true }); }, 160); };
+    dlg.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
+    dlg.addEventListener('click', e => { if (e.target === dlg) fechar(); });
+    const xBtn = () => h('button', { type: 'button', class: 'btn sm ic mdl-x', 'aria-label': 'Fechar', onclick: fechar }, icon('x'));
+    const quando = s => dayLabel(s.data) + ' · ' + hhmm(s.hora) + '–' + strMin(Math.min(fimDe(s), 1439)) + ' (' + durTxt(s.duracao) + ')';
+    const classe = s => s.status === 'concluida' ? 'concluida' : s.status === 'cancelada' ? 'cancelada' : s.sinal_pago ? 'pago' : 'pend';
+    const conflitos = (data, ini, fim, id) => list.filter(o => o.id !== id && o.data === data && o.status === 'marcada' && minDe(o.hora) < fim && fimDe(o) > ini);
 
-    function fill(s) {
-      editing = s && s.id ? s : null;
-      title.textContent = editing ? 'Editar sessão' : 'Nova sessão';
-      save.textContent = editing ? 'Salvar alterações' : 'Marcar sessão';
-      cancel.hidden = !s;
-      F.data.value = s?.data || todayISO(); F.hora.value = hhmm(s?.hora) || '10:00'; F.duracao.value = String(Number(s?.duracao || 2));
-      F.cliente.value = s?.cliente || ''; F.telefone.value = s?.telefone || ''; F.descricao.value = (s?.descricao || '').slice(0, 1000);
-      F.valor.value = s?.valor || ''; F.sinal.checked = !!s?.sinal_pago; form.dataset.orc = s?.orcamento_id || ''; err.textContent = '';
+    const patch = async (s, body, msg) => { const r = await q(sb.from('agenda').update(body).eq('id', s.id).select().single(), msg); if (r) { Object.assign(s, r); draw(); } return r; };
+
+    function detalhe(s) {
+      const tel = waLink(s.telefone, 'Olá, ' + s.cliente.split(' ')[0] + '! Confirmando sua sessão no dia ' + s.data.split('-').reverse().join('/') + ' às ' + hhmm(s.hora) + '.');
+      const st = { pago: 'Sinal pago', pend: 'Sinal pendente', concluida: 'Concluída', cancelada: 'Cancelada' }[classe(s)];
+      const reabre = () => detalhe(s);
+      abrir(h('div', { class: 'mdl' },
+        h('div', { class: 'mdl-top' }, h('span', { class: 'ev-dot ev ' + classe(s) }), h('div', { style: 'min-width:0' }, h('h3', { id: 'mdl-t' }, s.cliente), h('p', {}, quando(s))), xBtn()),
+        s.descricao ? h('p', { class: 'mdl-desc' }, s.descricao) : null,
+        h('div', { class: 'tags' }, h('span', { class: 'tag ' + (s.status === 'marcada' ? (s.sinal_pago ? 'pago' : 'marcada') : s.status) }, st),
+          s.status === 'marcada' && s.sinal_pago ? null : null, s.valor ? h('span', { class: 'tag num' }, s.valor) : null,
+          s.telefone ? h('span', { class: 'tag num' }, s.telefone) : null),
+        h('div', { class: 'acts mdl-acts' },
+          tel ? h('a', { class: 'btn sm', href: tel, target: '_blank', rel: 'noopener' }, icon('wa'), 'WhatsApp') : null,
+          s.status === 'marcada' && !s.sinal_pago ? h('button', { type: 'button', class: 'btn sm', onclick: async () => { if (await patch(s, { sinal_pago: true }, 'Sinal marcado como pago')) reabre(); } }, 'Sinal pago') : null,
+          s.status === 'marcada' ? h('button', { type: 'button', class: 'btn sm', onclick: async () => { if (await patch(s, { status: 'concluida' }, 'Sessão concluída')) reabre(); } }, icon('check'), 'Concluída')
+            : h('button', { type: 'button', class: 'btn sm', onclick: async () => { if (await patch(s, { status: 'marcada' }, 'Sessão reaberta')) reabre(); } }, 'Reabrir'),
+          h('button', { type: 'button', class: 'btn sm', onclick: () => editor(s) }, icon('edit'), 'Editar')),
+        h('div', { class: 'acts mdl-foot' },
+          s.status === 'marcada' ? h('button', { type: 'button', class: 'btn sm', onclick: async () => { if (await patch(s, { status: 'cancelada' }, 'Sessão cancelada')) reabre(); } }, 'Cliente desmarcou') : null,
+          h('span', { class: 'sp' }),
+          dangerBtn('Excluir', async () => { if (await q(sb.from('agenda').delete().eq('id', s.id), 'Sessão excluída')) { list = list.filter(x => x !== s); draw(); fechar(); } }))));
     }
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      if (!F.cliente.value.trim()) { err.textContent = 'Escreva o nome do cliente.'; F.cliente.focus(); return; }
-      if (!F.data.value || !F.hora.value) { err.textContent = 'Escolha a data e o horário.'; return; }
-      const body = { data: F.data.value, hora: F.hora.value, duracao: +F.duracao.value, cliente: F.cliente.value.trim(), telefone: F.telefone.value.trim(), descricao: F.descricao.value.trim(), valor: F.valor.value.trim(), sinal_pago: F.sinal.checked, orcamento_id: form.dataset.orc || null };
-      save.disabled = true;
-      const r = await q(editing ? sb.from('agenda').update(body).eq('id', editing.id).select().single() : sb.from('agenda').insert(body).select().single(), editing ? 'Sessão atualizada' : 'Sessão marcada');
-      save.disabled = false;
-      if (!r) return;
-      if (editing) list[list.findIndex(x => x.id === r.id)] = r; else list.push(r);
-      if (!editing && r.orcamento_id) sb.from('orcamentos').update({ status: 'agendado' }).eq('id', r.orcamento_id).then(() => {});
-      fill(null); draw();
-    });
 
-    const patch = async (s, body, msg) => { const r = await q(sb.from('agenda').update(body).eq('id', s.id).select().single(), msg); if (r) { Object.assign(s, r); draw(); } };
-    function draw() {
-      list.sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
-      const t = todayISO(), past = list.filter(s => s.data < t), next = list.filter(s => s.data >= t);
-      const show = mostrarPassadas ? past.slice().reverse() : next;
-      const bar = h('div', { class: 'bar' }, h('div', { class: 'seg' },
-        h('button', { type: 'button', 'aria-pressed': String(!mostrarPassadas), onclick: () => { mostrarPassadas = false; draw(); } }, 'Próximas', h('span', { class: 'n num' }, next.length)),
-        h('button', { type: 'button', 'aria-pressed': String(mostrarPassadas), onclick: () => { mostrarPassadas = true; draw(); } }, 'Passadas', h('span', { class: 'n num' }, past.length))));
-      if (!show.length) {
-        listBox.replaceChildren(bar, h('div', { class: 'empty' }, h('b', {}, mostrarPassadas ? 'Nenhuma sessão passada.' : 'Nenhuma sessão marcada daqui pra frente.'),
-          mostrarPassadas ? '' : 'Use o formulário para marcar a próxima, ou abra um pedido e toque em “Marcar sessão”.'));
-        return;
+    function editor(s) {
+      const editing = s && s.id ? s : null, F = {};
+      const field = (lab, el) => h('label', { class: 'field' }, h('span', {}, lab), el);
+      F.data = h('input', { class: 'in num', type: 'date', required: true, value: s?.data || calDia });
+      F.hora = h('input', { class: 'in num', type: 'time', required: true, step: 900, value: hhmm(s?.hora) || '10:00' });
+      const durs = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12], d0 = Number(s?.duracao || 2);
+      F.duracao = h('select', { class: 'in' }, (durs.includes(d0) ? durs : [...durs, d0].sort((a, b) => a - b)).map(x => h('option', { value: x }, durTxt(x))));
+      F.duracao.value = String(d0);
+      F.cliente = h('input', { class: 'in', autocomplete: 'off', placeholder: 'Nome do cliente', maxlength: 80, value: s?.cliente || '' });
+      F.telefone = h('input', { class: 'in num', type: 'tel', inputmode: 'tel', placeholder: '(24) 99999-9999', maxlength: 30, value: s?.telefone || '' });
+      F.descricao = h('textarea', { class: 'in', rows: 2, placeholder: 'Ex.: blackwork no antebraço, 15 cm', maxlength: 1000 }); F.descricao.value = (s?.descricao || '').slice(0, 1000);
+      F.valor = h('input', { class: 'in num', inputmode: 'decimal', placeholder: 'R$ 0', maxlength: 30, value: s?.valor || '' });
+      F.sinal = h('input', { type: 'checkbox', checked: !!s?.sinal_pago });
+      const aviso = h('div', { class: 'aviso', role: 'status' }), err = h('div', { class: 'err', role: 'alert' });
+      const checa = () => {
+        const ini = minDe(F.hora.value), fim = ini + Math.round(+F.duracao.value * 60), wd = dt(F.data.value || calDia).getDay(), ab = ABERTO[wd];
+        const c = F.data.value && F.hora.value ? conflitos(F.data.value, ini, fim, editing?.id) : [];
+        const fora = F.data.value && F.hora.value && (!ab || ini < ab[0] || fim > ab[1]);
+        aviso.textContent = c.length ? 'Atenção: bate com ' + c.map(o => o.cliente + ' às ' + hhmm(o.hora)).join(', ') + '.' : fora ? 'Fora do horário de atendimento do estúdio.' : '';
+      };
+      [F.data, F.hora, F.duracao].forEach(e => e.addEventListener('input', checa));
+      const save = h('button', { class: 'btn pri', type: 'submit' }, editing ? 'Salvar' : 'Marcar sessão');
+      const form = h('form', { novalidate: true, class: 'mdl' },
+        h('div', { class: 'mdl-top' }, h('h3', { id: 'mdl-t' }, editing ? 'Editar sessão' : 'Nova sessão'), xBtn()),
+        field('Cliente', F.cliente),
+        h('div', { class: 'row' }, field('Data', F.data), field('Horário', F.hora)),
+        h('div', { class: 'row' }, field('Duração', F.duracao), field('Valor', F.valor)), aviso,
+        field('WhatsApp do cliente', F.telefone), field('O que vai tatuar', F.descricao),
+        h('label', { class: 'check' }, F.sinal, 'Sinal pago'), err,
+        h('div', { class: 'acts' }, save, h('button', { class: 'btn', type: 'button', onclick: () => editing ? detalhe(editing) : fechar() }, editing ? 'Voltar' : 'Cancelar')));
+      form.addEventListener('submit', async e => {
+        e.preventDefault(); err.textContent = '';
+        if (!F.cliente.value.trim()) { err.textContent = 'Escreva o nome do cliente.'; F.cliente.focus(); return; }
+        if (!F.data.value || !F.hora.value) { err.textContent = 'Escolha a data e o horário.'; return; }
+        const body = { data: F.data.value, hora: F.hora.value, duracao: +F.duracao.value, cliente: F.cliente.value.trim(), telefone: F.telefone.value.trim(), descricao: F.descricao.value.trim(), valor: F.valor.value.trim(), sinal_pago: F.sinal.checked, orcamento_id: s?.orcamento_id || null };
+        save.disabled = true;
+        const r = await q(editing ? sb.from('agenda').update(body).eq('id', editing.id).select().single() : sb.from('agenda').insert(body).select().single(), editing ? 'Sessão atualizada' : 'Sessão marcada');
+        save.disabled = false;
+        if (!r) return;
+        if (editing) Object.assign(editing, r); else list.push(r);
+        if (!editing && r.orcamento_id) sb.from('orcamentos').update({ status: 'agendado' }).eq('id', r.orcamento_id).then(() => {});
+        calDia = r.data; draw(); detalhe(editing || r);
+      });
+      abrir(form); checa();
+      setTimeout(() => (editing ? F.data : F.cliente).focus(), 60);
+    }
+
+    /* ---------- desenho ---------- */
+    const titulo = () => {
+      const d = dt(calDia), mes = x => x.toLocaleDateString('pt-BR', { month: 'long' });
+      if (calModo === 'mes') return d.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+      if (calModo === 'dia') return d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+      if (calModo === 'lista') return 'Próximas sessões';
+      const a = dt(inicioSemana(calDia)), b = dt(maisDias(inicioSemana(calDia), 6));
+      return a.getMonth() === b.getMonth() ? a.getDate() + ' a ' + b.getDate() + ' de ' + mes(b) + ' de ' + b.getFullYear() : a.getDate() + ' de ' + mes(a) + ' a ' + b.getDate() + ' de ' + mes(b);
+    };
+    const anda = n => { calDia = calModo === 'mes' ? (() => { const d = dt(calDia); d.setDate(1); d.setMonth(d.getMonth() + n); return isoDe(d); })() : maisDias(calDia, n * (calModo === 'semana' ? 7 : 1)); draw(); };
+    function drawBarra() {
+      const modos = [['dia', 'Dia'], ['semana', 'Semana'], ['mes', 'Mês'], ['lista', 'Lista']];
+      barra.replaceChildren(
+        h('div', { class: 'cal-nav' },
+          h('button', { type: 'button', class: 'btn sm', onclick: () => { calDia = todayISO(); draw(); } }, 'Hoje'),
+          calModo !== 'lista' ? h('button', { type: 'button', class: 'btn sm ic', 'aria-label': 'Anterior', onclick: () => anda(-1) }, icon('left')) : null,
+          calModo !== 'lista' ? h('button', { type: 'button', class: 'btn sm ic', 'aria-label': 'Próximo', onclick: () => anda(1) }, icon('right')) : null,
+          h('h3', { class: 'cal-tit', 'aria-live': 'polite' }, titulo())),
+        h('div', { class: 'cal-nav' },
+          h('div', { class: 'seg', role: 'group', 'aria-label': 'Visualização' }, modos.map(([k, lab]) => h('button', { type: 'button', 'aria-pressed': String(calModo === k), onclick: () => { calModo = k; draw(); } }, lab))),
+          h('button', { type: 'button', class: 'btn sm pri cal-novo', 'aria-label': 'Nova sessão', onclick: () => editor({ data: calDia, hora: '10:00' }) }, icon('plus'), h('span', {}, 'Nova sessão'))));
+    }
+
+    /* coloca lado a lado as sessões que se sobrepõem */
+    function arruma(ss) {
+      const ev = ss.map(s => ({ s, a: minDe(s.hora), b: Math.max(fimDe(s), minDe(s.hora) + 20) })).sort((x, y) => x.a - y.a || y.b - x.b);
+      let grupo = [], fimG = -1;
+      const fecha = () => { const n = Math.max(...grupo.map(e => e.col)) + 1; grupo.forEach(e => e.n = n); grupo = []; };
+      for (const e of ev) {
+        if (grupo.length && e.a >= fimG) fecha();
+        const usadas = grupo.filter(g => g.b > e.a).map(g => g.col); let c = 0; while (usadas.includes(c)) c++;
+        e.col = c; grupo.push(e); fimG = Math.max(fimG, e.b);
       }
-      const days = new Map();
-      for (const s of show) { if (!days.has(s.data)) days.set(s.data, []); days.get(s.data).push(s); }
-      listBox.replaceChildren(bar, ...[...days].map(([d, ss]) => h('section', { class: 'day' + (d === t ? ' today' : '') },
-        h('h3', {}, dayLabel(d)),
-        h('div', { class: 'card' }, ss.map(s => {
-          const tel = waLink(s.telefone, 'Olá, ' + s.cliente.split(' ')[0] + '! Confirmando sua sessão no dia ' + s.data.split('-').reverse().join('/') + ' às ' + hhmm(s.hora) + '.');
-          return h('div', { class: 'ses' + (s.status !== 'marcada' ? ' off' : '') },
-            h('div', { class: 't num' }, hhmm(s.hora), h('small', {}, String(Number(s.duracao)).replace('.', ',') + ' h')),
-            h('div', { class: 'c' }, h('b', {}, s.cliente), s.descricao ? h('span', {}, s.descricao) : null,
-              h('div', { class: 'tags' },
-                s.status !== 'marcada' ? h('span', { class: 'tag ' + s.status }, s.status === 'concluida' ? 'Concluída' : 'Cancelada') : null,
-                h('span', { class: 'tag ' + (s.sinal_pago ? 'pago' : 'marcada') }, s.sinal_pago ? 'Sinal pago' : 'Sinal pendente'),
-                s.valor ? h('span', { class: 'tag num' }, s.valor) : null)),
-            h('div', { class: 'acts' },
-              tel ? h('a', { class: 'btn sm ic', href: tel, target: '_blank', rel: 'noopener', 'aria-label': 'Mandar mensagem para ' + s.cliente, title: 'WhatsApp' }, icon('wa')) : null,
-              !s.sinal_pago && s.status === 'marcada' ? h('button', { type: 'button', class: 'btn sm', onclick: () => patch(s, { sinal_pago: true }, 'Sinal marcado como pago') }, 'Sinal pago') : null,
-              s.status === 'marcada' ? h('button', { type: 'button', class: 'btn sm ic', 'aria-label': 'Marcar como concluída', title: 'Concluída', onclick: () => patch(s, { status: 'concluida' }, 'Sessão concluída') }, icon('check')) : h('button', { type: 'button', class: 'btn sm', onclick: () => patch(s, { status: 'marcada' }, 'Sessão reaberta') }, 'Reabrir'),
-              h('button', { type: 'button', class: 'btn sm ic', 'aria-label': 'Editar sessão de ' + s.cliente, title: 'Editar', onclick: () => { fill(s); formBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); F.cliente.focus({ preventScroll: true }); } }, icon('edit')),
-              dangerBtn('Excluir', async () => { if (await q(sb.from('agenda').delete().eq('id', s.id), 'Sessão excluída')) { list = list.filter(x => x !== s); draw(); } })));
-        })))));
+      if (grupo.length) fecha();
+      return ev;
     }
-    fill(pendingAgenda); if (pendingAgenda) cancel.hidden = false;
-    pendingAgenda = null;
+
+    function grade(dias) {
+      const t = todayISO(), vis = list.filter(s => dias.includes(s.data));
+      let ini = 7 * 60, fim = 21 * 60;
+      vis.forEach(s => { ini = Math.min(ini, Math.floor(minDe(s.hora) / 60) * 60); fim = Math.max(fim, Math.ceil(Math.min(fimDe(s), 1440) / 60) * 60); });
+      const px = m => (m - ini) / 60 * HORA, altura = px(fim);
+      const cols = 'grid-template-columns:52px repeat(' + dias.length + ',minmax(0,1fr))';
+      const cab = h('div', { class: 'cal-cab', style: cols }, h('div', {}), dias.map(d => {
+        const x = dt(d);
+        return h('button', { type: 'button', class: 'cal-dia' + (d === t ? ' hoje' : ''), onclick: () => { calDia = d; calModo = 'dia'; draw(); }, 'aria-label': 'Ver ' + dayLabel(d) },
+          h('span', {}, x.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')), h('b', { class: 'num' }, x.getDate()));
+      }));
+      const horas = h('div', { class: 'cal-horas', style: 'height:' + altura + 'px' });
+      for (let m = ini + 60; m < fim; m += 60) horas.append(h('span', { class: 'num', style: 'top:' + px(m) + 'px' }, strMin(m)));
+      const colunas = dias.map(d => {
+        const col = h('div', { class: 'cal-col' + (d === t ? ' hoje' : ''), style: 'height:' + altura + 'px', 'data-dia': d });
+        const ab = ABERTO[dt(d).getDay()];
+        const sombra = (a, b) => { if (b > a) col.append(h('div', { class: 'cal-off', style: 'top:' + px(a) + 'px;height:' + (px(b) - px(a)) + 'px' })); };
+        if (!ab) sombra(ini, fim); else { sombra(ini, Math.max(ini, ab[0])); sombra(Math.min(fim, ab[1]), fim); }
+        for (const e of arruma(vis.filter(s => s.data === d))) {
+          const s = e.s, alto = Math.max(22, px(e.b) - px(e.a) - 2);
+          const el = h('button', { type: 'button', class: 'cal-ev ev ' + classe(s) + (alto < 44 ? ' curto' : ''), 'data-id': s.id,
+            style: 'top:' + (px(e.a) + 1) + 'px;height:' + alto + 'px;left:calc(' + (e.col / e.n * 100) + '% + 2px);width:calc(' + (100 / e.n) + '% - 4px)',
+            'aria-label': s.cliente + ', ' + quando(s) },
+            h('b', {}, s.cliente), h('span', { class: 'num' }, hhmm(s.hora) + '–' + strMin(Math.min(fimDe(s), 1439))), alto > 64 && s.descricao ? h('small', {}, s.descricao) : null);
+          el.addEventListener('pointerdown', ev => arrasta(ev, el, s, { ini, px }));
+          el.addEventListener('click', ev => { if (el.dataset.arrastou) { delete el.dataset.arrastou; return; } ev.stopPropagation(); detalhe(s); });
+          col.append(el);
+        }
+        if (d === t) { const agora = h('div', { class: 'cal-agora' }); col.append(agora);
+          const poe = () => { const n = new Date(), m = n.getHours() * 60 + n.getMinutes(); agora.hidden = m < ini || m > fim; agora.style.top = px(m) + 'px'; }; poe();
+          clearInterval(relogio); relogio = setInterval(poe, 60000); }
+        col.addEventListener('click', ev => {
+          if (ev.target.closest('.cal-ev')) return;
+          const r = col.getBoundingClientRect(), m = Math.max(ini, Math.min(fim - 30, ini + Math.floor((ev.clientY - r.top) / HORA * 2) * 30));
+          editor({ data: d, hora: strMin(m) });
+        });
+        return col;
+      });
+      const rolo = h('div', { class: 'cal-rolo' }, h('div', { class: 'cal-grade', style: cols }, horas, colunas));
+      const caixa = h('div', { class: 'cal card' + (dias.length === 1 ? ' um' : '') }, cab, rolo);
+      requestAnimationFrame(() => { const hs = vis.filter(s => s.status !== 'cancelada').map(s => minDe(s.hora)), primeiro = hs.length ? Math.min(...hs) : 9 * 60; rolo.scrollTop = Math.max(0, px(primeiro) - 24); });
+      return caixa;
+    }
+
+    /* arrastar com o mouse para mudar dia ou horário (15 em 15 min) */
+    function arrasta(ev, el, s, { ini, px }) {
+      if (ev.pointerType !== 'mouse' || ev.button !== 0) return;
+      const cols = [...corpo.querySelectorAll('.cal-col')], r0 = el.getBoundingClientRect(), y0 = ev.clientY, x0 = ev.clientX, pega = ev.clientY - r0.top;
+      const dur = fimDe(s) - minDe(s.hora); let movendo = false, alvo = null;
+      const mexe = e => {
+        if (!movendo && Math.hypot(e.clientX - x0, e.clientY - y0) < 6) return;
+        if (!movendo) { movendo = true; el.classList.add('arrastando'); el.setPointerCapture(ev.pointerId); }
+        const col = cols.find(c => { const r = c.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right; }) || el.parentElement;
+        const r = col.getBoundingClientRect(); let m = ini + Math.round(((e.clientY - pega - r.top) / HORA * 60) / 15) * 15;
+        m = Math.max(0, Math.min(1440 - dur, m));
+        if (col !== el.parentElement) col.append(el);
+        el.style.top = (px(m) + 1) + 'px'; el.style.left = '2px'; el.style.width = 'calc(100% - 4px)';
+        el.querySelector('span').textContent = strMin(m) + '–' + strMin(Math.min(m + dur, 1439));
+        alvo = { data: col.dataset.dia, hora: strMin(m) };
+      };
+      const solta = async () => {
+        removeEventListener('pointermove', mexe); removeEventListener('pointerup', solta);
+        if (!movendo) return;
+        el.dataset.arrastou = '1'; el.classList.remove('arrastando');
+        if (alvo && (alvo.data !== s.data || alvo.hora !== hhmm(s.hora))) {
+          const r = await q(sb.from('agenda').update({ data: alvo.data, hora: alvo.hora }).eq('id', s.id).select().single(), 'Sessão movida para ' + dayLabel(alvo.data).replace(/^(Hoje|Amanhã) · /, '') + ', ' + alvo.hora);
+          if (r) Object.assign(s, r);
+        }
+        draw();
+      };
+      addEventListener('pointermove', mexe); addEventListener('pointerup', solta);
+    }
+
+    function mes() {
+      const t = todayISO(), d1 = dt(calDia); d1.setDate(1);
+      const ini = inicioSemana(isoDe(d1)), m = d1.getMonth();
+      const nomes = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
+      const cel = [];
+      for (let i = 0; i < 42; i++) {
+        const d = maisDias(ini, i), x = dt(d), ss = list.filter(s => s.data === d).sort((a, b) => minDe(a.hora) - minDe(b.hora));
+        if (i === 35 && x.getMonth() !== m) break;
+        const max = 3, chips = ss.slice(0, ss.length > max ? max - 1 : max);
+        cel.push(h('div', { class: 'mes-cel' + (x.getMonth() !== m ? ' fora' : '') + (d === t ? ' hoje' : '') + (!ABERTO[x.getDay()] ? ' fechado' : ''), onclick: e => { if (e.target.closest('.mes-ev')) return; calDia = d; calModo = 'dia'; draw(); } },
+          h('button', { type: 'button', class: 'mes-n num', 'aria-label': 'Ver ' + dayLabel(d) }, x.getDate()),
+          chips.map(s => h('button', { type: 'button', class: 'mes-ev ev ' + classe(s), onclick: () => detalhe(s) }, h('span', { class: 'num' }, hhmm(s.hora)), ' ', s.cliente.split(' ')[0])),
+          ss.length > chips.length ? h('span', { class: 'mes-mais' }, '+' + (ss.length - chips.length) + ' mais') : null));
+      }
+      return h('div', { class: 'mes card' }, h('div', { class: 'mes-cab' }, nomes.map(n => h('span', {}, n))), h('div', { class: 'mes-grade' }, cel));
+    }
+
+    function tira() { /* faixa da semana no modo dia */
+      const ini = inicioSemana(calDia), t = todayISO();
+      return h('div', { class: 'tira' }, Array.from({ length: 7 }, (_, i) => {
+        const d = maisDias(ini, i), x = dt(d), tem = list.some(s => s.data === d && s.status === 'marcada');
+        return h('button', { type: 'button', class: 'tira-d' + (d === calDia ? ' sel' : '') + (d === t ? ' hoje' : ''), 'aria-pressed': String(d === calDia), onclick: () => { calDia = d; draw(); } },
+          h('span', {}, x.toLocaleDateString('pt-BR', { weekday: 'narrow' })), h('b', { class: 'num' }, x.getDate()), h('i', { class: tem ? 'tem' : '' }));
+      }));
+    }
+
+    function lista() {
+      const t = todayISO(), prox = list.filter(s => s.data >= t).sort((a, b) => (a.data + hhmm(a.hora)).localeCompare(b.data + hhmm(b.hora)));
+      if (!prox.length) return h('div', { class: 'empty' }, h('b', {}, 'Nenhuma sessão marcada daqui pra frente.'), 'Toque em “Nova sessão” ou abra um pedido e toque em “Marcar sessão”.');
+      const dias = new Map(); prox.forEach(s => { if (!dias.has(s.data)) dias.set(s.data, []); dias.get(s.data).push(s); });
+      return h('div', {}, [...dias].map(([d, ss]) => h('section', { class: 'day' + (d === t ? ' today' : '') }, h('h3', {}, dayLabel(d)),
+        h('div', { class: 'card' }, ss.map(s => h('button', { type: 'button', class: 'ses lin' + (s.status !== 'marcada' ? ' off' : ''), onclick: () => detalhe(s) },
+          h('div', { class: 't num' }, hhmm(s.hora), h('small', {}, durTxt(s.duracao))),
+          h('div', { class: 'c' }, h('b', {}, s.cliente), s.descricao ? h('span', {}, s.descricao) : null),
+          h('span', { class: 'ev-dot ev ' + classe(s) })))))));
+    }
+
+    function draw() {
+      drawBarra();
+      if (calModo === 'semana') { const i = inicioSemana(calDia); corpo.replaceChildren(grade(Array.from({ length: 7 }, (_, k) => maisDias(i, k)))); }
+      else if (calModo === 'dia') corpo.replaceChildren(tira(), grade([calDia]));
+      else if (calModo === 'mes') corpo.replaceChildren(mes());
+      else corpo.replaceChildren(lista());
+      legenda.hidden = calModo === 'lista';
+    }
+
+    const pend = pendingAgenda; pendingAgenda = null;
     const r = await q(sb.from('agenda').select('*').order('data').order('hora'));
-    if (!r) { failBox(listBox, 'a agenda'); return; }
+    if (!r) { failBox(corpo, 'a agenda'); return; }
     list = r; draw();
+    if (pend) editor({ ...pend, data: calDia, hora: '10:00' });
   }
 
   /* ---------- portfólio ---------- */
