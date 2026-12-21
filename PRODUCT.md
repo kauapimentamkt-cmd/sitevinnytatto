@@ -18,6 +18,6 @@ Site e painel de gestão do estúdio de tatuagem autoral do Vinny Silva, tatuado
 Direto, caloroso, sem jargão. Português do Brasil, frases curtas.
 
 ## Restrições
-- Hospedagem na Netlify (site estático + funções + Netlify Blobs).
+- Hospedagem no GitHub Pages (site estático) com banco, login e fotos no Supabase.
 - Preto, branco e neutros; fonte Inter Tight.
 - Não citar o alvará da Vigilância Sanitária.

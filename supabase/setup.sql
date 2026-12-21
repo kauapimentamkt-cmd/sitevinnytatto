@@ -26,12 +26,20 @@ language sql stable security definer set search_path = '' as $$
   select not exists (select 1 from public.perfis);
 $$;
 
--- A primeira conta criada vira dona do painel. As seguintes não ganham acesso.
+-- Só estes e-mails podem virar donos do painel. Deixe "Confirm email" ligado no Supabase,
+-- senão alguém poderia criar a conta com o e-mail do Vinny antes dele.
+create or replace function public.email_do_dono(e text) returns boolean
+language sql immutable set search_path = '' as $$
+  select lower(trim(coalesce(e, ''))) = any (array['vinny.ink.s23@gmail.com']);
+$$;
+revoke all on function public.email_do_dono(text) from public, anon, authenticated;
+
+-- A primeira conta com o e-mail do dono vira dona do painel. Qualquer outra conta não ganha acesso.
 create or replace function public.novo_usuario() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
   perform pg_advisory_xact_lock(7311);
-  if not exists (select 1 from public.perfis) then
+  if public.email_do_dono(new.email) and not exists (select 1 from public.perfis) then
     insert into public.perfis (user_id, email, dono) values (new.id, coalesce(new.email, ''), true);
   end if;
   return new;
@@ -87,6 +95,28 @@ language sql stable security definer set search_path = '' as $$
   );
 $$;
 grant execute on function public.pedido_recente(text) to anon, authenticated;
+
+-- No máximo 3 fotos por pedido.
+create or replace function public.cabe_foto(pid text) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select (select count(*) from storage.objects where bucket_id = 'referencias' and (storage.foldername(name))[1] = pid) < 3;
+$$;
+grant execute on function public.cabe_foto(text) to anon, authenticated;
+
+-- Freio contra robô: no máximo 20 pedidos novos a cada 10 minutos.
+create or replace function public.freio_pedidos() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if (select count(*) from public.orcamentos where criado_em > now() - interval '10 minutes') >= 20 then
+    raise exception 'muitos pedidos seguidos, tente de novo em alguns minutos';
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.freio_pedidos() from public, anon, authenticated;
+drop trigger if exists freio_pedidos on public.orcamentos;
+create trigger freio_pedidos before insert on public.orcamentos
+  for each row execute function public.freio_pedidos();
 
 -- ---------- agenda ----------
 create table if not exists public.agenda (
@@ -165,7 +195,7 @@ create policy "painel vê referências" on storage.objects for select to authent
   using (bucket_id = 'referencias' and (select public.e_admin()));
 drop policy if exists "site envia referência" on storage.objects;
 create policy "site envia referência" on storage.objects for insert to anon, authenticated
-  with check (bucket_id = 'referencias' and public.pedido_recente((storage.foldername(name))[1]));
+  with check (bucket_id = 'referencias' and public.pedido_recente((storage.foldername(name))[1]) and public.cabe_foto((storage.foldername(name))[1]));
 
 -- ---------- permissões das tabelas (as regras acima decidem o que cada um vê) ----------
 grant usage on schema public to anon, authenticated;

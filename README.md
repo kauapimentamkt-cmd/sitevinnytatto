@@ -21,13 +21,15 @@ Enquanto o Supabase não estiver configurado, o site mostra o conteúdo fixo da 
 3. Em **Authentication → URL Configuration**:
    - **Site URL**: `https://kauapimentamkt-cmd.github.io/sitevinnytatto/admin/`
    - **Redirect URLs**: adicione o mesmo endereço.
-   - Opcional: em **Authentication → Sign In / Providers → Email**, desligue "Confirm email" para o Vinny entrar direto depois de criar a conta.
+   - Em **Authentication → Sign In / Providers → Email**, deixe **"Confirm email" ligado**. É ele que garante que só o dono do e-mail cria a conta do painel.
 4. Em **Project Settings → API**, copie a **Project URL** e a chave **publishable** (ou **anon public**). Coloque as duas em `supabase-config.js`. Essas duas podem ficar públicas. Nunca coloque a chave `service_role` / `secret` no site.
-5. O Vinny abre `/admin/` e cria o login. A primeira conta vira a dona do painel, e depois disso o cadastro fecha sozinho.
+5. O Vinny abre `/admin/`, cria o login com o e-mail dele (vinny.ink.s23@gmail.com) e confirma pelo link que chega no e-mail. Só esse e-mail vira dono do painel; depois disso o cadastro fecha sozinho. Para trocar o e-mail do dono, edite a função `email_do_dono` em `supabase/setup.sql` e rode de novo.
 
 ## Segurança
 
-- Visitantes só conseguem **enviar** pedidos, sem ler nenhum. Só podem subir fotos para um pedido criado nos últimos 30 minutos.
+- Visitantes só conseguem **enviar** pedidos, sem ler nenhum. Só podem subir até 3 fotos para um pedido criado nos últimos 30 minutos.
+- Um freio no banco recusa mais de 20 pedidos em 10 minutos, contra robôs. O formulário também tem um campo escondido que pega robôs.
+- O site não grava cookies. O painel guarda só o login, no próprio navegador.
 - Só a conta dona lê os pedidos, mexe na agenda e edita o portfólio e os textos. Qualquer outra conta criada não tem acesso a nada.
 - As fotos de referência ficam numa pasta privada. O painel abre essas fotos com links temporários.
 
