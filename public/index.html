@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinny Silva Tattoo — Estúdio de tatuagem autoral</title>
+<meta name="claude:search" content="Site de um estúdio de tatuagem autoral, em preto, branco e cinza. Uma máquina de tatuagem acompanha a rolagem e se abre em peças. Tem portfólio, serviços, dúvidas frequentes, orçamento que monta o pedido para o WhatsApp, horários e contato. Lembra uma landing page de agência moderna.">
+<meta name="description" content="Vinny Silva Tattoo: tatuagem autoral em blackwork, realismo, aquarela e oriental. Atendimento exclusivo, só com hora marcada. Arte pra quem ama arte.">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c0c;
+    --bg-2:#151515;
+    --ink:#f5f5f5;
+    --cream:#ededed;
+    --muted:rgba(245,245,245,.72);
+    --line:rgba(245,245,245,.16);
+    --orange:#9a9a9a;
+    --orange-deep:#f5f5f5;
+    --orange-2:#ffffff;
+    --dark:#111111;
+    --r-xl:34px; --r-lg:22px; --r-md:16px;
+    --ease:cubic-bezier(.23,1,.32,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{
+    font-family:"Inter Tight",system-ui,sans-serif;
+    background:
+      radial-gradient(60% 40% at 0% 55%, rgba(255,255,255,.05), transparent 70%),
+      radial-gradient(50% 35% at 100% 80%, rgba(255,255,255,.04), transparent 70%),
+      var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1240px,92vw);margin-inline:auto}
+
+  /* ---------- Placeholder de foto ---------- */
+  .ph{
+    position:relative;overflow:hidden;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 2px, transparent 2px 14px),
+      linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.18));
+    border:1px dashed rgba(245,245,245,.28);
+    display:grid;place-items:center;
+  }
+  .ph-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:rgba(245,245,245,.7);
+    padding:7px 12px;border-radius:99px;
+    background:rgba(0,0,0,.28);backdrop-filter:blur(6px);
+  }
+  .ph-tag svg{width:14px;height:14px}
+  .ph.light{border-color:rgba(17,17,17,.25);background:
+      repeating-linear-gradient(135deg, rgba(0,0,0,.04) 0 2px, transparent 2px 14px), #dcdcdc}
+  .ph.light .ph-tag{background:rgba(17,17,17,.08);color:rgba(17,17,17,.65)}
+
+  /* ---------- Botões / pills ---------- */
+  .pill{
+    display:inline-flex;align-items:center;gap:12px;
+    font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+    padding:6px 6px 6px 20px;border-radius:99px;
+    transition:transform .2s var(--ease), background .2s var(--ease), border-color .2s;
+  }
+  .pill:active{transform:scale(.97)}
+  .pill .ar{
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;
+    transition:transform .25s var(--ease);
+  }
+  .pill:hover .ar{transform:rotate(45deg)}
+  .pill .ar svg{width:14px;height:14px}
+  .pill-orange{background:#f5f5f5;color:#111}
+  .pill-orange .ar{background:#111;color:#fff}
+  .pill-orange:hover{background:#fff}
+  .pill-cream{background:var(--cream);color:var(--dark)}
+  .pill-cream .ar{background:#111;color:#fff}
+  .pill-ghost{border:1px solid rgba(245,245,245,.4);color:var(--ink)}
+  .pill-ghost .ar{background:#fff;color:var(--dark)}
+  .pill-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;
+    padding:7px 13px;border-radius:99px;border:1px solid var(--line);
+  }
+  .badge::before{content:"";width:5px;height:5px;border-radius:50%;background:#f5f5f5}
+
+  .icon-btn{
+    width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+    transition:background .2s, transform .2s var(--ease);
+  }
+  .icon-btn:hover{background:rgba(255,255,255,.22)}
+  .icon-btn:active{transform:scale(.94)}
+  .icon-btn svg{width:14px;height:14px}
+
+  /* ---------- HERO ---------- */
+  .hero-shell{padding:14px 2.5vw 0}
+  .hero{
+    position:relative;overflow:hidden;border-radius:var(--r-xl);
+    min-height:min(760px,calc(100vh - 104px));
+    background:
+      radial-gradient(70% 90% at 70% 40%, #6b6b6b 0%, #4a4a4a 35%, #262626 70%, #141414 100%);
+    padding:28px 40px 34px;
+    display:grid;grid-template-rows:auto 1fr auto;
+  }
+  /* área da foto principal (retrato do tatuador) */
+  .hero-photo{
+    position:absolute;left:36%;right:22%;top:0;bottom:0;
+    border-radius:0;border-top:none;border-bottom:none;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 2px, transparent 2px 16px),
+      linear-gradient(90deg, transparent, rgba(0,0,0,.12) 40%, rgba(0,0,0,.18) 60%, transparent);
+  }
+  .hero-photo .ph-tag{position:absolute;top:60%;left:50%;transform:translateX(-50%)}
+  .hero > *:not(.hero-photo){position:relative;z-index:1}
+
+  nav.top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .logo{font-weight:600;font-size:22px;letter-spacing:-.03em}
+  .logo i{color:#8a8a8a;font-style:normal}
+  .menu{
+    display:flex;gap:4px;padding:4px;border-radius:99px;
+    background:rgba(10,10,10,.35);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);
+  }
+  .menu a{font-size:12.5px;padding:8px 15px;border-radius:99px;transition:background .2s}
+  .menu a:hover{background:rgba(255,255,255,.12)}
+  .menu a.on{background:#fff;color:var(--dark)}
+  .nav-r{display:flex;align-items:center;gap:10px}
+
+  .hero-mid{display:grid;grid-template-columns:1fr 300px;align-items:start;padding-top:56px}
+  .hero-h{
+    font-weight:500;line-height:.86;letter-spacing:-.075em;
+    font-size:clamp(56px,8.4vw,124px);text-transform:uppercase;margin-top:22px;
+  }
+  .hero-h .row{display:flex;align-items:center;gap:22px}
+  .hero-h em{font-style:italic;font-weight:300}
+  .tag-card{
+    font-size:11px;line-height:1.35;letter-spacing:0;text-transform:none;font-weight:400;
+    padding:12px 14px;border-radius:12px;max-width:200px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);
+  }
+  .tag-card b{display:block;font-size:11px;font-weight:600;text-transform:uppercase;margin-bottom:4px;letter-spacing:.02em}
+  .tag-card span{color:rgba(245,245,245,.85)}
+
+  .side-card{
+    padding:12px;border-radius:var(--r-lg);
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);
+  }
+  .avail{font-size:12px;display:flex;align-items:center;gap:7px;padding:2px 4px 10px;color:rgba(245,245,245,.85)}
+  .avail::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+  .side-card .ph{height:150px;border-radius:14px}
+  .side-card .mail{font-size:15px;margin:12px 4px 2px}
+  .side-card .sub{font-size:12px;color:rgba(245,245,245,.8);margin:0 4px 14px}
+  .side-card .pill{width:100%;justify-content:space-between}
+
+  .hero-bot{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:40px}
+  .stats{display:flex;gap:10px}
+  .stat{width:150px;height:104px;border-radius:var(--r-md);padding:14px 14px 12px;display:flex;flex-direction:column;justify-content:space-between}
+  .stat strong{font-size:34px;font-weight:400;letter-spacing:-.05em;line-height:1}
+  .stat small{font-size:11.5px;line-height:1.3}
+  .stat.c{background:var(--cream);color:var(--dark)}
+  .stat.c small{color:rgba(17,17,17,.6)}
+  .stat.g{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px)}
+  .stat.g small{color:rgba(245,245,245,.85)}
+  .hero-copy{max-width:400px;justify-self:center}
+  .hero-copy p{font-size:13px;line-height:1.5;color:rgba(245,245,245,.85);margin-bottom:20px}
+  .hero-copy .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .socials{display:flex;gap:8px}
+  .socials a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);transition:background .2s}
+  .socials a:hover{background:rgba(255,255,255,.22)}
+
+  /* ---------- Faixa de estilos ---------- */
+  .strip{display:grid;grid-template-columns:200px repeat(6,1fr);align-items:center;gap:20px;padding:44px 0 40px}
+  .strip p{font-size:12.5px;line-height:1.4;color:var(--muted)}
+  .strip span{font-size:17px;font-weight:600;letter-spacing:-.02em;color:rgba(245,245,245,.6);text-align:center;transition:color .2s}
+  .strip span:hover{color:var(--ink)}
+
+  /* ---------- Títulos de seção ---------- */
+  section{padding:80px 0}
+  .head{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start;margin-bottom:46px}
+  .head.right{grid-template-columns:1fr auto}
+  h2.big{
+    font-weight:500;text-transform:uppercase;letter-spacing:-.075em;line-height:.9;
+    font-size:clamp(38px,5vw,64px);
+  }
+  h2.big .o{color:var(--orange)}
+  .head.right h2{text-align:right}
+
+  /* ---------- Sobre ---------- */
+  .about{display:grid;grid-template-columns:260px 1fr;gap:12px}
+  .about-photo{border-radius:var(--r-lg);min-height:344px;position:relative}
+  .about-photo .years{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;
+    font-size:11px;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid var(--line);backdrop-filter:blur(8px)}
+  .about-photo .years b{font-size:13px;font-weight:500}
+  .about-r{display:grid;grid-template-rows:auto 1fr;gap:12px;padding-left:12px}
+  .lead{font-size:17px;line-height:1.38;font-weight:400;max-width:560px}
+  .about-mid{display:flex;align-items:center;gap:28px;margin-top:22px}
+  .about-mid p{font-size:12.5px;line-height:1.5;color:var(--muted);max-width:230px}
+  .about-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-self:end}
+  .acard{border-radius:var(--r-lg);height:162px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+  .acard strong{font-size:34px;font-weight:400;letter-spacing:-.05em;line-height:1}
+  .acard.c{background:var(--cream);color:var(--dark)}
+  .acard.c small{font-size:11.5px;color:rgba(17,17,17,.6);display:block;margin-top:8px;max-width:170px;line-height:1.35}
+  .acard .foot{display:flex;align-items:center;justify-content:space-between}
+  .acard .mini{display:flex;gap:16px;font-size:11px;font-weight:600;color:rgba(17,17,17,.75)}
+  .acard.p{position:relative;color:var(--ink);border-radius:var(--r-lg);border-style:dashed;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 2px, transparent 2px 14px),
+      linear-gradient(140deg, #7a7a7a, #4a4a4a 45%, #1c1c1c);}
+  .acard.p .ph-tag{position:absolute;top:14px;right:14px}
+  .acard.p small{font-size:11.5px;color:#fff;display:block;margin-top:6px;max-width:170px;line-height:1.35}
+
+  /* ---------- Serviços ---------- */
+  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .svc{border-radius:var(--r-lg);height:300px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;
+    transition:transform .25s var(--ease)}
+  a.svc:hover{transform:translateY(-2px)}
+  .svc .t{display:flex;justify-content:space-between;align-items:start;gap:10px}
+  .svc h3{font-size:21px;font-weight:400;letter-spacing:-.03em;line-height:1.05}
+  .svc .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .25s var(--ease)}
+  a.svc:hover .ic{transform:rotate(45deg)}
+  .svc .ic svg{width:11px;height:11px}
+  .svc p{font-size:12.5px;line-height:1.45}
+  .svc.c{background:var(--cream);color:var(--dark)}
+  .svc.c .ic{background:var(--dark);color:#fff}
+  .svc.c p{color:rgba(17,17,17,.6)}
+  .svc.o{background:#4d4d4d;color:#fff}
+  .svc.o .ic{background:#fff;color:#111}
+  .svc.o p{color:#fff}
+  .svc.mid{display:grid;place-items:center;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .svc .ph{height:120px;border-radius:12px;margin:14px 0}
+
+  /* ---------- CTA + footer ---------- */
+  .cta{border-radius:var(--r-xl);padding:56px 40px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;
+    background:radial-gradient(80% 120% at 80% 0%, #5e5e5e, #333333 50%, #161616)}
+  .cta h2{font-size:clamp(40px,6vw,88px)}
+  footer{padding:40px 0 50px;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font-size:12px;flex-wrap:wrap}
+  footer .links{display:flex;gap:22px}
+  footer .links a:hover{color:var(--ink)}
+
+  /* ---------- Entrada do hero ---------- */
+  @media (prefers-reduced-motion:no-preference){
+    [data-enter] > *{animation:up .8s var(--ease) both}
+    [data-enter] > *:nth-child(2){animation-delay:.05s}
+    [data-enter] > *:nth-child(3){animation-delay:.12s}
+    [data-enter] > *:nth-child(4){animation-delay:.2s}
+    @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width:1024px){
+    .menu{display:none}
+    .hero-mid{grid-template-columns:1fr}
+    .side-card{display:none}
+    .hero-bot{grid-template-columns:1fr;align-items:start;gap:26px}
+    .hero-copy{justify-self:start}
+    .hero-photo{left:45%;right:0}
+    .strip{grid-template-columns:repeat(3,1fr)}
+    .strip p{grid-column:1/-1}
+    .head,.head.right{grid-template-columns:1fr}
+    .head.right h2{text-align:left}
+    .about{grid-template-columns:1fr}
+    .about-r{padding-left:0}
+    .services{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:600px){
+    .hero{padding:20px 20px 24px}
+    .nav-r .icon-btn{display:none}
+    .hero-h .row{flex-wrap:wrap}
+    .tag-card{display:none}
+    .hero-photo .ph-tag{top:auto;bottom:18px;left:auto;right:16px;transform:none}
+    .hero-bot{padding-bottom:44px}
+    .stat{width:auto;flex:1}
+    .about-cards,.services{grid-template-columns:1fr}
+    .svc.mid{height:auto;padding:30px 16px}
+    .strip{grid-template-columns:1fr 1fr}
+    .cta{grid-template-columns:1fr;padding:40px 24px}
+  }
+
+  /* Topo: menu como na referência (dentro do hero) e fixo ao rolar */
+  .m-top{position:sticky;top:0;z-index:50;height:0;padding:0 2.5vw;display:flow-root}
+  .m-top .bar{
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;
+    margin-top:14px;padding:26px 40px 0;border-radius:var(--r-xl);
+    border:1px solid transparent;background:transparent;
+    transition:margin .35s var(--ease),padding .35s var(--ease),border-radius .35s var(--ease),background .35s,border-color .35s,box-shadow .35s;
+  }
+  .m-top.scrolled .bar{
+    margin-top:10px;padding:8px 8px 8px 28px;border-radius:99px;
+    background:rgba(16,16,16,.72);border-color:rgba(255,255,255,.1);box-shadow:0 12px 34px rgba(0,0,0,.4);
+    backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  }
+  .m-top .logo{font-size:22px;justify-self:start}
+  .m-top .links{display:flex;gap:2px;padding:4px;border-radius:99px;
+    background:rgba(10,10,10,.35);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .m-top .links a{font-size:13.5px;color:rgba(245,245,245,.85);padding:10px 17px;border-radius:99px;transition:color .2s,background .2s}
+  .m-top .links a:hover{color:#fff;background:rgba(255,255,255,.1)}
+  .m-top .links a.on{color:#111;background:#f5f5f5}
+  .top-r{display:flex;align-items:center;gap:10px;justify-self:end}
+  .top-r .icon-btn{width:44px;height:44px}
+  .top-r .icon-btn svg{width:16px;height:16px}
+  .hero{grid-template-rows:1fr auto;min-height:min(800px,calc(100vh - 28px))!important}
+  .hero-mid{padding-top:96px}
+  .site-foot > .links{display:none}
+  .site-foot .foot-logo{order:10;flex-basis:100%;display:flex;justify-content:center;padding-top:48px;margin-top:8px;border-top:1px solid var(--line)}
+  .site-foot .foot-logo:hover{transform:none}
+  .site-foot .foot-logo svg{height:120px;transition:transform .3s var(--ease)}
+  .foot-logo:hover svg{transform:rotate(-2deg) scale(1.04)}
+  @media (max-width:600px){ .site-foot .foot-logo svg{height:92px} .site-foot .foot-logo{padding-top:36px} }
+  @media (max-width:1100px){ .m-top .links a{padding:10px 12px} }
+  @media (max-width:960px){
+    .m-top .bar{grid-template-columns:1fr auto;row-gap:12px;padding:20px 20px 0}
+    .m-top.scrolled .bar{padding:8px 8px 8px 20px;border-radius:26px}
+    .m-top .links{grid-column:1/-1;grid-row:2;overflow-x:auto;scrollbar-width:none}
+    .m-top .links::-webkit-scrollbar{display:none}
+    .m-top .links a{flex:1 0 auto;text-align:center;white-space:nowrap}
+    .m-top .links{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+    .hero-bot{margin-top:28px}
+    .hero-mid{padding-top:150px}
+  }
+  @media (max-width:600px){
+    .m-top .bar{padding:16px 16px 0}
+    .top-r .icon-btn{display:none}
+    .m-top .logo{font-size:20px}
+    .hero-mid{padding-top:136px}
+  }
+  /* Portfólio */
+  .pf-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
+  .pf-item{border-radius:var(--r-lg);transition:transform .25s var(--ease),border-color .25s}
+  .pf-item:hover{transform:translateY(-2px);border-color:rgba(245,245,245,.5)}
+  .pf-a{grid-column:span 2;grid-row:span 2}
+  .pf-item{position:relative;overflow:hidden;border:1px solid var(--line)}
+  .pf-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pf-meta{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;align-items:center;font-size:12px;
+    padding:7px 14px;border-radius:99px;background:rgba(10,10,10,.55);border:1px solid var(--line);backdrop-filter:blur(8px)}
+  .pf-meta b{font-weight:500}
+  .pf-meta span{color:var(--muted)}
+  .pf-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:24px;flex-wrap:wrap}
+  .pf-foot p{font-size:14px;color:var(--muted)}
+  @media (max-width:1024px){ .pf-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px} }
+  @media (max-width:600px){ .pf-grid{grid-template-columns:1fr;grid-auto-rows:240px} .pf-a{grid-column:auto;grid-row:span 1} }
+  /* Redes: Instagram e WhatsApp */
+  .socials a{width:46px;height:46px;transition:background .25s,border-color .25s,color .25s,transform .2s var(--ease)}
+  .socials a svg{width:19px;height:19px}
+  .socials a:active{transform:scale(.94)}
+  .brand-ig:hover{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)!important;border-color:transparent!important;color:#fff}
+  .brand-wa:hover{background:#25d366!important;border-color:transparent!important;color:#fff}
+  .side-card .mail,.side-card .sub{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%}
+  .side-card .mail:hover,.side-card .sub:hover{color:#fff}
+  .mi{display:grid;place-items:center;width:22px;height:22px;flex:none}
+  .mi svg{width:16px;height:16px}
+  .side-card .sub .mi svg{width:13px;height:13px}
+  .pill .ar svg[fill="currentColor"]{width:16px;height:16px}
+  .contact-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .chip{display:flex;align-items:center;gap:12px;padding:8px 20px 8px 8px;border-radius:99px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:15px;transition:background .25s,border-color .25s}
+  .chip small{display:block;font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .chip .ci{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f5f5f5;color:#111;transition:background .25s,color .25s}
+  .chip .ci svg{width:19px;height:19px}
+  .chip.brand-wa:hover .ci{background:#25d366;color:#fff}
+  .chip.brand-ig:hover .ci{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);color:#fff}
+  .chip.brand-wa:hover,.chip.brand-ig:hover{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.3)!important}
+  .chip{padding:8px 26px 8px 8px}
+  .chip-t{font-size:16px;font-weight:500;letter-spacing:-.01em}
+  .chip:active{transform:scale(.97)}
+  .foot-soc a{width:44px;height:44px}
+  @media (max-width:600px){ .chip{width:100%} }
+  /* Card lateral: ações de contato */
+  .sc-copy{margin:14px 4px 14px}
+  .sc-copy b{display:block;font-size:16px;font-weight:500;letter-spacing:-.02em}
+  .sc-copy span{display:block;font-size:12.5px;color:rgba(245,245,245,.78);margin-top:4px;line-height:1.4}
+  .sc-actions{display:flex;gap:8px}
+  .sc-wa{flex:1;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border-radius:99px;
+    background:#f5f5f5;color:#111;font-size:13px;font-weight:500;letter-spacing:.01em;
+    transition:background .25s,transform .2s var(--ease),box-shadow .25s}
+  .sc-wa .sc-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#111;color:#fff;transition:background .25s}
+  .sc-wa .sc-ic svg{width:17px;height:17px}
+  .sc-wa:hover{background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+  .sc-wa:hover .sc-ic{background:#25d366}
+  .sc-wa:active,.sc-ig:active{transform:scale(.97)}
+  .sc-ig{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;transition:background .25s,border-color .25s,transform .2s var(--ease)}
+  .sc-ig svg{width:18px;height:18px}
+  /* =============== Orçamento =============== */
+  .quote{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px;align-items:start}
+  .q-steps{display:grid;gap:12px}
+  .q-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .q-step{border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;background:rgba(255,255,255,.025);min-width:0}
+  .q-step legend{float:left;width:100%;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500;letter-spacing:-.01em;margin-bottom:14px}
+  .q-step legend i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#f5f5f5;color:#111}
+  .q-step legend + *{clear:both}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{position:relative;cursor:pointer}
+  .opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .opt span{display:block;padding:12px 18px;border-radius:99px;border:1px solid rgba(245,245,245,.22);font-size:14px;color:rgba(245,245,245,.85);
+    transition:background .2s,color .2s,border-color .2s,transform .15s var(--ease)}
+  .opt:hover span{border-color:rgba(245,245,245,.5);color:#fff}
+  .opt input:checked + span{background:#f5f5f5;color:#111;border-color:#f5f5f5}
+  .opt input:focus-visible + span{outline:2px solid #fff;outline-offset:3px}
+  .opt:active span{transform:scale(.97)}
+  .opt-custom span{display:flex;align-items:center;gap:7px;border-style:dashed}
+  .opt-custom svg{width:14px;height:14px}
+  .opt-custom input:checked + span{border-style:solid}
+  .q-other{margin-top:14px;animation:q-other-in .35s var(--ease)}
+  .q-other[hidden]{display:none}
+  @keyframes q-other-in{from{opacity:0;transform:translateY(-6px)}}
+  @media (prefers-reduced-motion:reduce){.q-other{animation:none}}
+  .drop{display:block;position:relative;border:1px dashed rgba(245,245,245,.32);border-radius:16px;padding:26px;cursor:pointer;
+    background:repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 2px, transparent 2px 14px);transition:border-color .2s,background-color .2s}
+  .drop:hover,.drop.over{border-color:#f5f5f5;background-color:rgba(255,255,255,.04)}
+  .drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+  .drop-in{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;pointer-events:none}
+  .drop-in svg{width:28px;height:28px;margin-bottom:6px}
+  .drop-in b{font-size:15px;font-weight:500}
+  .drop-in small{font-size:13px;color:var(--muted)}
+  .thumbs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .thumbs:not(:empty){margin-top:16px}
+  .thumbs img{width:86px;height:86px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+  .size{display:flex;align-items:center;gap:18px}
+  .size input{flex:1;accent-color:#f5f5f5;height:44px}
+  .size output{min-width:72px;text-align:right;font-size:22px;font-weight:500;letter-spacing:-.03em}
+  .size-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px;gap:10px}
+  .fields{display:grid;gap:12px}
+  .f{display:grid;gap:6px}
+  .f span{font-size:13px;color:rgba(245,245,245,.8)}
+  .f input,.f textarea{font:inherit;font-size:16px;color:var(--ink);background:rgba(0,0,0,.25);border:1px solid rgba(245,245,245,.2);border-radius:14px;padding:13px 16px;resize:vertical;transition:border-color .2s}
+  .f input:focus,.f textarea:focus{outline:none;border-color:#f5f5f5}
+  .f input[aria-invalid="true"]{border-color:#ff8a8a}
+  .err{color:#ff9d9d;font-size:13px;margin-top:10px;min-height:1em}
+  .q-sum{position:sticky;top:96px}
+  .q-sum-in{border-radius:var(--r-lg);padding:22px;background:linear-gradient(180deg,#1b1b1b,#121212);border:1px solid rgba(255,255,255,.1);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 60px -30px rgba(0,0,0,.7)}
+  .q-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .q-head h3{font-size:17px;font-weight:600;letter-spacing:-.02em}
+  .q-status{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:rgba(245,245,245,.72);padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.06)}
+  .q-status::before{content:"";width:6px;height:6px;border-radius:50%;background:#f5f5f5;box-shadow:0 0 0 3px rgba(245,245,245,.15)}
+  .q-prev{position:relative;margin:18px 0 20px;height:170px;border-radius:14px;border:1px dashed rgba(245,245,245,.22);display:grid;place-items:center;overflow:hidden;
+    background:repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 2px, transparent 2px 14px)}
+  .q-prev.has-img{border:1px solid rgba(255,255,255,.1);background:#0d0d0d}
+  .q-prev img{width:100%;height:100%;object-fit:contain;padding:10px}
+  .q-prev .q-cap{position:absolute;left:10px;bottom:10px;font-size:11.5px;padding:4px 9px;border-radius:99px;background:rgba(10,10,10,.72);color:#f5f5f5;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .q-label{font-size:13px;color:var(--muted)}
+  .q-price{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:8px;font-size:38px;font-weight:500;letter-spacing:-.045em;line-height:1.05;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+  .q-price .cur{font-size:.5em;font-weight:500;letter-spacing:0;color:rgba(245,245,245,.6);margin-right:-2px}
+  .q-price .sep{font-size:.6em;color:rgba(245,245,245,.4);font-weight:400}
+  .q-sub{font-size:12.5px;color:rgba(245,245,245,.55);margin-bottom:18px}
+  .q-meta{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,.09);border-radius:14px;margin-bottom:20px;background:rgba(255,255,255,.025)}
+  .q-meta div{padding:13px 14px}
+  .q-meta div+div{border-left:1px solid rgba(255,255,255,.09)}
+  .q-meta dt{font-size:11.5px;color:rgba(245,245,245,.58);letter-spacing:.01em}
+  .q-meta dd{font-size:17px;font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .q-dt{font-size:12px;letter-spacing:.02em;color:rgba(245,245,245,.55);margin-bottom:4px}
+  .q-list{list-style:none;display:grid;font-size:14px;color:rgba(245,245,245,.66);margin-bottom:22px}
+  .q-list li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+  .q-list li:last-child{border-bottom:0}
+  .q-list li b{font-weight:500;color:#f5f5f5;text-align:right}
+  .q-send{width:100%;border:0;cursor:pointer;font:inherit;font-size:14.5px;font-weight:600;padding:7px 20px 7px 7px}
+  .q-send .q-go{margin-left:auto;display:grid;place-items:center;transition:transform .25s var(--ease)}
+  .q-send .q-go svg{width:16px;height:16px}
+  .q-send:hover .q-go{transform:translateX(3px)}
+  .q-note{display:flex;gap:9px;font-size:12px;color:rgba(245,245,245,.58);margin-top:14px;line-height:1.5}
+  .q-note svg{flex:none;width:15px;height:15px;margin-top:1px;opacity:.8}
+  .q-done{margin-top:12px;border-radius:var(--r-lg);padding:18px 20px;background:#f5f5f5;color:#111;display:grid;gap:4px}
+  .q-done[hidden]{display:none}
+  .q-done span{font-size:14px;color:rgba(17,17,17,.75)}
+  .q-done a{text-decoration:underline}
+  @media (max-width:1024px){ .quote{grid-template-columns:1fr} .q-sum{position:static} }
+  @media (max-width:600px){ .q-row{grid-template-columns:1fr} .q-step{padding:16px} .q-price{font-size:31px} .size-scale span:nth-child(2){display:none} }
+  /* =============== Carregamento (logo em motion) =============== */
+  .loader{position:fixed;inset:0;z-index:200;background:#0a0a0a;display:grid;place-items:center;overflow:hidden;
+    animation:ld-out .7s cubic-bezier(.4,0,.2,1) 3.1s forwards}
+  .ld-grain{position:absolute;inset:-50%;opacity:.13;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:ld-grain .5s steps(4) infinite}
+  .ld-logo{width:min(720px,86vw);height:auto;overflow:visible;transform:rotate(-2deg);
+    animation:ld-hit .32s ease-out 1.92s, ld-logo-out .55s cubic-bezier(.65,0,.35,1) 2.7s forwards}
+  .ld-logo .pc{transform-box:fill-box;transform-origin:center}
+  .ld-logo path{fill:#f5f5f5;fill-opacity:0;stroke:#f5f5f5;stroke-width:22;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+  /* letras escritas: traço desenha, tinta preenche, tranco de skate */
+  .pc.w{opacity:0;animation:ld-slap .42s cubic-bezier(.2,.9,.25,1.2) var(--d) forwards}
+  .pc.w path{animation:ld-draw .45s cubic-bezier(.6,0,.3,1) var(--d) forwards, ld-fill .22s ease-out calc(var(--d) + .26s) forwards}
+  /* pingos e ponto: estouram */
+  .pc.pop{opacity:0;animation:ld-pop .34s cubic-bezier(.3,1.6,.5,1) var(--d) forwards}
+  .pc.pop path,.pc.t path{fill-opacity:1;stroke:none}
+  /* sublinhado: risco de spray da esquerda pra direita */
+  .pc.u{clip-path:url(#ld-wipe)}
+  .pc.u path{fill-opacity:1;stroke:none}
+  .ld-wipe{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:ld-swipe .3s cubic-bezier(.7,0,.2,1) 1.66s forwards}
+  /* TATTOO digitando */
+  .pc.t{opacity:0;animation:ld-type .2s ease-out var(--d) both}
+  @keyframes ld-draw{to{stroke-dashoffset:0}}
+  @keyframes ld-fill{to{fill-opacity:1;stroke-width:0}}
+  @keyframes ld-slap{0%{opacity:0;transform:translate(-14px,10px) rotate(-7deg) scale(1.12)}35%{opacity:1}100%{opacity:1;transform:none}}
+  @keyframes ld-pop{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
+  @keyframes ld-swipe{to{transform:scaleX(1)}}
+  @keyframes ld-type{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes ld-hit{0%{transform:rotate(-2deg)}25%{transform:rotate(-3.2deg) translate(-4px,3px)}55%{transform:rotate(-1.2deg) translate(3px,-2px)}100%{transform:rotate(-2deg)}}
+  @keyframes ld-logo-out{0%{transform:rotate(-2deg) scale(1);opacity:1}100%{transform:rotate(-2deg) scale(.84);opacity:0}}
+  @keyframes ld-out{to{opacity:0;visibility:hidden}}
+  @keyframes ld-grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+  body.is-loading{overflow:hidden}
+  .hero-shell,.m-top,.jr-stage{transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .9s cubic-bezier(.22,1,.36,1)}
+  body.is-loading .hero-shell,body.is-loading .jr-stage{transform:scale(.985);opacity:.6}
+  body.is-loading [data-enter] > *{animation-play-state:paused!important}
+  @media (prefers-reduced-motion:reduce){
+    .loader{animation:ld-fade .4s ease 1.2s forwards!important}
+    .ld-grain{display:none}
+    body.is-loading .hero-shell,body.is-loading .jr-stage{transform:none;opacity:1}
+    .ld-logo,.ld-logo .pc,.ld-logo path,.ld-wipe{animation:none!important;opacity:1!important;transform:rotate(-2deg)}
+    .ld-logo .pc,.ld-wipe{transform:none!important}
+    .ld-logo path{fill-opacity:1!important;stroke:none!important}
+    @keyframes ld-fade{to{opacity:0}}
+  }
+  .brand-logo{display:block;line-height:0;color:#f5f5f5;transition:transform .25s var(--ease),opacity .2s}
+  .brand-logo svg{height:52px;width:auto;transform:rotate(-2deg)}
+  .brand-logo:hover{transform:rotate(-2deg) scale(1.04)}
+  .m-top.scrolled .brand-logo svg{height:44px}
+  .brand-logo svg{transition:height .35s var(--ease)}
+  @media (max-width:600px){ .brand-logo svg{height:44px} .m-top.scrolled .brand-logo svg{height:40px} }
+  /* =============== Jornada: máquina pelo corpo do site =============== */
+  .jr{position:relative}
+  .jr-stage-wrap{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .jr-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+  .jr-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .jr-word{position:absolute;left:50%;top:45%;width:max-content;display:flex;flex-direction:column;align-items:center;
+    transform:translate(-50%,-50%) translateY(var(--wy,0px)) translateX(calc(var(--wmx,0) * -14px));opacity:var(--wo,1);white-space:nowrap}
+  .jr-word .wr{display:flex;justify-content:center;gap:.2em;font-weight:700;font-size:14.5vw;line-height:.82;letter-spacing:-.065em;text-transform:uppercase}
+  .jr-word .wr > span{display:flex;transition:transform .2s linear}
+  .jr-word .w1{transform:translateX(calc(var(--sp,0px) * -1))}
+  .jr-word .w2{transform:translateX(var(--sp,0px))}
+  .jr-word i{font-style:normal;display:inline-block;padding:0 .14em .06em .06em;margin:0 calc(-.14em - .065em) 0 -.06em;letter-spacing:0;
+    background:linear-gradient(180deg,#ffffff 0%,#e6e6e6 38%,#8d8d8d 72%,rgba(255,255,255,.06) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:jw-in 1.2s cubic-bezier(.16,1,.3,1) calc(3.15s + var(--i) * 55ms) both}
+  @keyframes jw-in{from{opacity:0;transform:translateY(38%);filter:blur(10px)}}
+  .jr-sec{position:relative;z-index:1;min-height:100vh;min-height:100svh;padding:0;display:flex;align-items:center}
+  .jr-sec > .wrap{width:min(1320px,92vw)}
+  .jr-tall{min-height:170vh}
+  .jr-txt{max-width:460px;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+  .jr-r .jr-txt{margin-left:auto}
+  .jr-t{font-weight:500;font-size:clamp(40px,4.6vw,72px);line-height:.98;letter-spacing:-.045em;color:#f5f5f5}
+  .jr-txt > p{font-size:16px;line-height:1.6;color:var(--muted);margin-top:20px;max-width:400px}
+  .jr-steps{list-style:none;margin-top:34px;display:grid;gap:0;counter-reset:st;border-top:1px solid var(--line)}
+  .jr-steps li{display:grid;grid-template-columns:44px 1fr;column-gap:4px;padding:15px 0;border-bottom:1px solid var(--line);counter-increment:st}
+  .jr-steps li::before{content:"0" counter(st);grid-row:span 2;font-size:13px;color:rgba(245,245,245,.5);padding-top:3px}
+  .jr-steps b{font-size:16px;font-weight:600;color:#f5f5f5}
+  .jr-steps span{font-size:14px;color:var(--muted);margin-top:3px}
+  .jr-list{list-style:none;margin-top:30px;display:grid;gap:12px}
+  .jr-list li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:rgba(245,245,245,.86)}
+  .jr-list li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#f5f5f5;margin-top:8px;box-shadow:0 0 0 4px rgba(245,245,245,.12)}
+
+  .jr-hero{align-items:flex-end;padding-bottom:64px}
+  .jr-hero-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+  .jr-h1{font-weight:500;font-size:clamp(30px,2.8vw,44px);line-height:1.02;letter-spacing:-.04em;color:#f5f5f5}
+  .jr-hero-copy{max-width:420px}
+  .jr-hero-copy p{font-size:14.5px;line-height:1.55;color:var(--muted);margin:14px 0 22px}
+  .jr-hero-copy .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .jr-hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:12px;
+    padding:8px 18px 8px 8px;border-radius:99px;border:1px solid rgba(245,245,245,.3);background:rgba(255,255,255,.07);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#f5f5f5;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    opacity:var(--ho,1);transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease);
+    animation:hint-in .7s var(--ease) 3.85s both}
+  .jr-hint:hover{background:rgba(255,255,255,.14);border-color:#f5f5f5;transform:translateX(-50%) translateY(-2px)}
+  .jr-hint:active{transform:translateX(-50%) scale(.97)}
+  .jr-hint:focus-visible{outline:2px solid #f5f5f5;outline-offset:3px}
+  .jr-hint{white-space:nowrap}
+  .jr-hint .ms{position:relative;width:34px;height:34px;border-radius:50%;background:#f5f5f5;display:grid;place-items:center;flex:none}
+  .jr-hint .ms::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(245,245,245,.7);animation:hint-ring 2.4s var(--ease) infinite}
+  .jr-hint .ms i{position:relative;width:14px;height:21px;border:1.6px solid #111;border-radius:8px}
+  .jr-hint .ms i::after{content:"";position:absolute;left:50%;top:4px;width:2.4px;height:5px;margin-left:-1.2px;border-radius:2px;background:#111;animation:hint-wheel 1.6s var(--ease) infinite}
+  .jr-hint .chev{display:flex;flex-direction:column;margin-left:2px}
+  .jr-hint .chev svg{width:12px;height:12px;margin-top:-5px;animation:hint-chev 1.6s var(--ease) infinite}
+  .jr-hint .chev svg:first-child{margin-top:0}
+  .jr-hint .chev svg:last-child{animation-delay:.15s}
+  @keyframes hint-wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(7px);opacity:0}100%{transform:translateY(0);opacity:0}}
+  @keyframes hint-chev{0%,100%{opacity:.25}40%{opacity:1}}
+  @keyframes hint-ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+  @keyframes hint-in{from{opacity:0;transform:translateX(-50%) translateY(10px)}}
+  @keyframes mq-bob{50%{transform:translateY(4px)}}
+
+  .jr-end{min-height:160vh;align-items:flex-end;padding-bottom:38vh}
+  .jr-end-in{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+  .jr-end-t{font-weight:500;font-size:clamp(34px,4vw,60px);line-height:1;letter-spacing:-.045em;color:#f5f5f5;max-width:14ch}
+
+  .mq-co{position:absolute;inset:0}
+  .co{position:absolute;left:0;top:0;opacity:0;transition:opacity .45s var(--ease)}
+  .co i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#f5f5f5;box-shadow:0 0 0 5px rgba(245,245,245,.14)}
+  .co::before{content:"";position:absolute;left:-.5px;width:1px;height:58px;background:rgba(245,245,245,.45);transform:scaleY(0);transition:transform .6s var(--ease)}
+  .co[data-dir="up"]::before{bottom:8px;transform-origin:bottom}
+  .co[data-dir="down"]::before{top:8px;transform-origin:top}
+  .co b,.co span{position:absolute;left:-8px;white-space:nowrap}
+  .co b{font-size:14px;font-weight:600;color:#f5f5f5}
+  .co span{font-size:12.5px;color:rgba(245,245,245,.66)}
+  .co[data-dir="up"] b{bottom:90px}.co[data-dir="up"] span{bottom:70px}
+  .co[data-dir="down"] b{top:72px}.co[data-dir="down"] span{top:92px}
+  .co[data-dir="right"]::before{left:8px;top:-.5px;width:56px;height:1px;transform:scaleX(0);transform-origin:left}
+  .co[data-dir="right"] b,.co[data-dir="right"] span{left:74px}
+  .co[data-dir="right"] b{top:-19px}.co[data-dir="right"] span{top:2px}
+  .co.on{opacity:1}.co.on::before{transform:none}
+
+  @media (max-width:900px){
+    .jr-stage-wrap{z-index:2}
+    .jr-word{top:35%}
+    .jr-word .wr{flex-direction:column;align-items:center;gap:0;font-size:25vw}
+    .jr-word .w1,.jr-word .w2{transform:none}
+      .jr-sec{align-items:flex-end;padding-bottom:12vh}
+    .jr-r .jr-txt{margin-left:0}
+    .jr-t{font-size:clamp(34px,9.6vw,48px)}
+    .jr-txt > p{font-size:15px}
+    .jr-steps{margin-top:22px}.jr-steps li{padding:10px 0}.jr-steps span{display:none}.jr-steps li::before{grid-row:auto;padding-top:2px}
+    .jr-tall{min-height:125vh}
+    .jr-hero{padding-bottom:84px;padding-top:300px}
+    .jr-hero-bot{flex-direction:column;align-items:stretch;gap:22px}
+    .jr-hero .stats .stat{width:auto;flex:1;height:92px}
+    .jr-hint{bottom:22px;padding:6px 14px 6px 6px;font-size:11.5px;gap:10px;white-space:nowrap}
+    .jr-hint .ms{width:30px;height:30px}
+    .co b{font-size:12.5px}.co span{display:none}
+    .co::before{height:34px}
+    .co[data-dir="up"] b{bottom:48px}.co[data-dir="down"] b{top:48px}
+    .co[data-dir="right"]::before{width:24px}
+    .co[data-dir="right"] b{left:40px;top:-9px}
+  }
+
+  /* =============== Polimento: ritmo, tipografia e organização =============== */
+  main section{padding:120px 0}
+  main #contato{padding-top:32px!important}
+  .head{margin-bottom:56px}
+  /* topo: faixa escura atrás do menu fixo, para o conteúdo não aparecer por cima */
+  .m-top::before{content:"";position:absolute;left:0;right:0;top:0;height:96px;pointer-events:none;opacity:0;transition:opacity .35s;
+    background:linear-gradient(rgba(12,12,12,.92) 30%,rgba(12,12,12,0))}
+  .m-top.scrolled::before{opacity:1}
+  .strip{padding:56px 0 24px}
+  .strip p{font-size:14px;line-height:1.45}
+  .stat small{font-size:12.5px}
+  /* sobre */
+  .about{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}
+  .about-photo{min-height:420px}
+  .about-r{padding-left:20px;gap:32px}
+  .lead{font-size:clamp(18px,1.45vw,21px);line-height:1.45;max-width:620px;letter-spacing:-.01em}
+  .about-mid{margin-top:28px;gap:32px}
+  .about-mid p{font-size:14.5px;line-height:1.55;max-width:320px}
+  .about-cards{gap:16px}
+  .acard{height:200px;padding:20px 20px 18px}
+  .acard strong{font-size:46px}
+  .acard.c small,.acard.p small{font-size:13.5px;line-height:1.45;max-width:250px;margin-top:10px}
+  .acard .mini{font-size:12.5px;gap:14px}
+  .about-photo .years{left:16px;bottom:16px;font-size:12.5px}
+  /* serviços */
+  .services{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .svc{height:auto;min-height:400px;padding:22px;gap:20px}
+  .svc h3{font-size:25px;line-height:1.05}
+  .svc .ic{width:36px;height:36px}
+  .svc .ic svg{width:13px;height:13px}
+  .svc .ph{height:170px;margin:0;border-radius:14px}
+  .svc p{font-size:14.5px;line-height:1.5}
+  .svc-note{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+  .svc-note p{font-size:clamp(18px,1.6vw,22px);letter-spacing:-.02em;color:rgba(245,245,245,.86)}
+  /* portfólio e orçamento: mesmo respiro entre blocos */
+  .pf-grid{gap:16px}
+  .pf-foot{margin-top:28px}
+  .pf-foot p{font-size:15px}
+  .quote,.q-steps,.q-row{gap:16px}
+  .q-step{padding:24px}
+  .q-sub{font-size:13px}
+  .q-note{font-size:13px}
+  /* chamada final */
+  .cta{padding:72px 56px 60px}
+  .contact-chips{margin-top:36px}
+  /* rodapé */
+  .site-foot{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;gap:0;padding:72px 0 48px;color:var(--muted)}
+  main #contato{padding-bottom:0}
+  .acard .mini{display:none}
+  .acard .foot{justify-content:flex-end}
+  .ft-top{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:28px}
+  .ft-nav{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:15px}
+  .ft-nav a{color:rgba(245,245,245,.8);transition:color .2s}
+  .ft-nav a:hover{color:#fff}
+  .ft-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;padding-bottom:40px}
+  .ft-up{display:inline-flex;align-items:center;gap:8px;color:rgba(245,245,245,.8);transition:color .2s}
+  .ft-up svg{width:15px;height:15px;transition:transform .25s var(--ease)}
+  .ft-up:hover{color:#fff}.ft-up:hover svg{transform:translateY(-2px)}
+  .site-foot .foot-logo{order:0;padding-top:56px;margin-top:0}
+  .site-foot .foot-logo svg{height:132px}
+  .ft-credit{margin-top:40px;text-align:center;font-size:11px;letter-spacing:.04em;color:rgba(245,245,245,.22)}
+  :focus-visible{outline:2px solid #f5f5f5;outline-offset:3px}
+  ::selection{background:#f5f5f5;color:#111}
+  @media (max-width:1024px){
+    .about{grid-template-columns:1fr}
+    .about-photo{min-height:340px}
+    .about-r{padding-left:0}
+    .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:960px){ .m-top::before{height:150px} }
+  @media (max-width:600px){
+    main section{padding:80px 0}
+    .head{margin-bottom:32px;gap:16px}
+    .about-photo{min-height:280px}
+    .about-r{gap:24px}
+    .about-mid{flex-direction:column;align-items:flex-start;gap:18px;margin-top:20px}
+    .about-mid p{max-width:none}
+    .acard{height:auto;min-height:176px;gap:20px}
+    .services{grid-template-columns:1fr}
+    .svc{min-height:0}
+    .svc .ph{height:160px}
+    .svc-note{flex-direction:column;align-items:flex-start;gap:18px}
+    .q-step{padding:18px}
+    .cta{padding:44px 22px 28px}
+    .site-foot{padding:56px 0 36px}
+    .ft-top{flex-direction:column;align-items:flex-start;gap:22px}
+    .ft-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;width:100%}
+    .site-foot .foot-logo{padding-top:40px}
+    .site-foot .foot-logo svg{height:96px}
+  }
+
+
+  /* =============== Dúvidas, informações e assinatura =============== */
+  .sig{display:block;margin-top:8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .faq{border-top:1px solid var(--line)}
+  .faq-i{border-bottom:1px solid var(--line)}
+  .faq-i summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 2px;
+    font-size:clamp(17px,1.45vw,20px);letter-spacing:-.015em;color:rgba(245,245,245,.9);transition:color .2s}
+  .faq-i summary::-webkit-details-marker{display:none}
+  .faq-i summary:hover{color:#fff}
+  .faq-i .pm{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
+    transition:transform .35s var(--out),background .25s,color .25s,border-color .25s}
+  .faq-i .pm svg{width:15px;height:15px}
+  .faq-i summary:hover .pm{border-color:rgba(245,245,245,.45)}
+  .faq-i[open] .pm{transform:rotate(45deg);background:#f5f5f5;color:#111;border-color:#f5f5f5}
+  .faq-a{padding:0 64px 28px 2px;max-width:820px;color:var(--muted);font-size:15.5px;line-height:1.65}
+  .faq-a ul{padding-left:18px;display:grid;gap:6px}
+  .faq-i[open] .faq-a{animation:faq-in .4s var(--out)}
+  @keyframes faq-in{from{opacity:0;transform:translateY(-6px)}}
+  .info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+  .info > div{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;background:rgba(255,255,255,.025);display:grid;align-content:start;gap:8px}
+  .info h3{font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--muted)}
+  .info p{font-size:16px;line-height:1.45;color:#f5f5f5;overflow-wrap:anywhere}
+  .info p a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(245,245,245,.35);transition:text-decoration-color .2s}
+  .info p a:hover{text-decoration-color:#f5f5f5}
+  .info small{font-size:13px;color:rgba(245,245,245,.55)}
+  @media (max-width:1024px){ .info{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:600px){ .info{grid-template-columns:1fr;gap:12px} .info > div{padding:20px} .faq-a{padding-right:8px} .faq-i summary{padding:20px 2px} }
+  /* =============== Movimento: uma entrada por elemento, em onda =============== */
+  :root{--out:cubic-bezier(.16,1,.3,1)}
+  /* abertura: depois do logo, o texto do hero chega junto com as letras */
+  @media (prefers-reduced-motion:no-preference){
+    .jr-hero-copy > *,.jr-hero .stats > *{animation:hero-in .9s var(--out) both}
+    .jr-hero-copy > h1{animation-delay:3.3s;--hy:20px;--hb:6px}
+    .jr-hero-copy > p{animation-delay:3.4s}
+    .jr-hero-copy > .btns{animation-delay:3.47s}
+    .jr-hero .stats > :first-child{animation-delay:3.52s}
+    .jr-hero .stats > :last-child{animation-delay:3.56s}
+  }
+  @keyframes hero-in{from{opacity:0;transform:translateY(var(--hy,12px));filter:blur(var(--hb,0px))}}
+  /* seções: cada bloco entra uma vez, quando chega na tela */
+  html.rv [data-rv]{opacity:0;transform:translateY(var(--y,14px));filter:blur(var(--b,0px))}
+  html.rv [data-rv="lead"]{--y:22px;--b:6px}
+  html.rv [data-rv="deco"]{--y:0px}
+  html.rv [data-rv].in{opacity:1;transform:none;filter:none;
+    transition:opacity .7s var(--out) var(--d,0ms),transform .9s var(--out) var(--d,0ms),filter .7s var(--out) var(--d,0ms)}
+  @media (prefers-reduced-motion:reduce){html.rv [data-rv]{transform:none;filter:none}}
+  /* toque e hover: só onde existe mouse */
+  a.svc,.pf-item{transition:transform .35s var(--out),border-color .25s,box-shadow .35s var(--out)}
+  @media (hover:hover) and (pointer:fine){
+    a.svc:hover{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(0,0,0,.8)}
+    .pf-item:hover{transform:translateY(-3px)}
+  }
+  @media (hover:none){a.svc:hover,.pf-item:hover{transform:none}}
+  a.svc:active,.pf-item:active{transform:scale(.985);transition-duration:.12s}
+  .pill,.chip,.sc-wa,.opt span{-webkit-tap-highlight-color:transparent}
+  @media (prefers-reduced-motion:reduce){
+    .jr-word i{animation:none}
+    .jr-hint,.jr-hint .ms::before,.jr-hint .ms i::after,.jr-hint .chev svg{animation:none}
+    .co{transition:none}
+  }
+</style>
+</head>
+<body class="is-loading">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="vs-logo" viewBox="215 365 880 520"><path transform="translate(0,1254) scale(0.1,-0.1)" fill="currentColor" d="M5695 8682 c-22 -10 -85 -54 -140 -97 -451 -351 -1041 -979 -1654
+-1758 -52 -65 -95 -116 -97 -114 -13 13 114 350 278 737 180 423 207 553 145
+679 -130 262 -669 124 -1316 -337 -318 -226 -586 -500 -567 -578 11 -43 47
+-29 212 88 376 265 732 465 1044 585 116 45 228 79 236 71 3 -3 -51 -147 -119
+-319 -247 -625 -346 -978 -347 -1234 0 -214 86 -334 233 -322 133 11 196 75
+812 812 115 138 263 313 330 390 453 529 855 1013 1018 1228 70 91 85 140 53
+166 -26 21 -79 23 -121 3z M5365 7726 c-66 -21 -90 -42 -178 -159 -215 -287 -418 -613 -461
+-741 -40 -116 52 -197 153 -135 79 48 298 324 585 737 94 136 110 202 60 261
+-38 46 -92 58 -159 37z M6723 8120 c-52 -21 -195 -249 -376 -598 l-94 -183 -11 58 c-6 32
+-18 110 -27 173 -25 179 -46 234 -105 275 -53 37 -146 33 -208 -7 -71 -48
+-463 -612 -567 -819 -68 -134 -44 -219 61 -219 89 0 172 84 377 380 154 223
+156 226 161 209 2 -8 15 -62 29 -120 67 -277 193 -398 343 -330 75 34 86 53
+329 556 127 262 216 467 222 511 11 85 -58 144 -134 114z M9079 8386 c-57 -20 -83 -42 -715 -588 -131 -113 -244 -203 -244
+-194 0 9 125 277 186 398 63 126 71 170 38 215 -64 87 -123 64 -303 -115 -117
+-116 -123 -121 -117 -88 13 67 -36 136 -96 136 -60 0 -125 -101 -310 -474 -55
+-114 -103 -205 -105 -203 -2 2 -17 82 -33 178 -16 96 -34 189 -39 206 -43 146
+-213 172 -327 51 -76 -80 -270 -392 -396 -635 -106 -205 -119 -257 -74 -310
+96 -114 212 -2 507 489 19 32 36 58 39 58 3 0 16 -41 28 -91 59 -241 153 -369
+273 -369 88 0 143 49 213 188 51 103 186 405 227 512 26 65 92 151 106 137 1
+-2 -15 -46 -38 -97 -153 -355 -42 -596 216 -465 73 37 211 135 318 227 31 27
+57 46 57 43 0 -4 -76 -109 -169 -233 -338 -455 -591 -863 -591 -954 0 -29 30
+-68 53 -68 73 0 490 444 798 850 339 445 668 960 676 1058 8 98 -86 170 -178
+138z M5605 8107 c-62 -29 -131 -106 -146 -161 -41 -152 136 -207 275 -85
+81 71 103 136 66 196 -42 70 -115 88 -195 50z M5890 6839 c-678 -77 -1780 -592 -1889 -883 -46 -122 -4 -234 109
+-291 119 -60 218 -75 723 -115 387 -31 525 -44 533 -53 19 -19 -571 -256 -964
+-386 -345 -115 -882 -264 -897 -249 -18 18 222 217 585 485 128 94 143 115
+110 155 -26 32 -85 28 -235 -16 -440 -129 -942 -456 -1054 -686 -108 -224 23
+-421 290 -437 409 -24 1750 410 2309 747 323 194 440 357 376 525 -71 184
+-298 248 -1158 326 -76 7 -138 16 -138 19 0 20 416 230 640 325 229 96 561
+207 576 192 3 -3 -37 -38 -88 -79 -233 -186 -338 -290 -338 -334 0 -91 102
+-92 295 -1 443 207 705 475 621 635 -57 109 -182 146 -406 121z M6342 6158 c-47 -16 -100 -79 -186 -224 -129 -217 -177 -325 -181
+-404 -3 -77 -41 -161 -102 -223 -68 -70 -107 -267 -63 -314 89 -96 179 14 503
+617 232 430 245 485 137 540 -43 22 -59 23 -108 8z M7212 6843 c-124 -61 -545 -745 -853 -1388 -94 -195 -113 -248 -104
+-294 25 -131 135 -167 289 -93 125 60 642 389 712 453 29 27 30 26 37 -43 13
+-132 46 -186 127 -208 101 -27 160 24 396 340 409 548 595 822 594 876 -1 31
+-25 54 -56 54 -51 0 -221 -162 -412 -394 -20 -24 -93 -111 -162 -193 -69 -81
+-135 -161 -148 -177 -31 -41 -32 -34 -17 84 25 197 38 413 26 457 -33 121
+-155 150 -246 58 -63 -63 -91 -200 -101 -505 -8 -239 0 -214 -72 -222 -73 -8
+-263 -71 -405 -134 -55 -24 -102 -44 -104 -44 -7 0 30 63 254 425 434 703 489
+817 436 906 -33 55 -123 76 -191 42z M8871 6785 c-123 -57 -403 -398 -728 -885 -230 -346 -270 -430 -239
+-504 29 -69 109 -84 191 -37 46 26 205 177 241 229 8 12 34 32 57 44 75 38
+534 218 556 218 5 0 19 -37 31 -82 78 -290 292 -788 423 -982 137 -204 205
+-237 246 -117 35 106 -38 398 -273 1099 -44 132 -61 194 -53 197 51 18 456
+143 597 185 268 79 432 131 463 147 36 18 37 60 1 73 -105 40 -689 -40 -1050
+-145 -69 -20 -89 -23 -95 -13 -12 18 -48 175 -69 299 -24 139 -35 179 -63 220
+-55 81 -137 100 -236 54z m0 -559 c12 -65 17 -122 13 -126 -5 -4 -70 -27 -144
+-50 -74 -24 -141 -45 -149 -48 -8 -3 4 21 27 53 62 86 226 295 229 291 2 -2
+13 -56 24 -120z M6532 6575 c-157 -80 -189 -283 -49 -315 83 -18 196 48 240 142 62
+132 -57 240 -191 173z M8250 5214 c-1084 -63 -2584 -368 -3445 -701 -180 -70 -252 -110
+-343 -191 -81 -72 -96 -94 -87 -121 14 -44 72 -34 401 73 1317 425 2815 714
+4208 811 103 7 129 17 124 48 -4 32 -58 54 -163 67 -90 11 -571 21 -695 14z M10605 6412 c-66 -41 -79 -98 -31 -139 67 -57 206 -2 206 82 0 61
+-110 96 -175 57z M5140 4150 c0 -5 12 -11 28 -11 61 -3 57 5 54 -116 -2 -95 0 -113 12
+-113 13 0 16 21 18 113 l3 112 43 3 c83 6 41 22 -58 22 -60 0 -100 -4 -100
+-10z M5648 4073 c-20 -49 -43 -105 -52 -125 -14 -33 -14 -38 -1 -38 8 0
+21 16 29 35 15 35 16 35 75 35 60 0 61 0 75 -35 8 -19 22 -35 31 -35 13 0 14
+4 1 33 -7 17 -31 74 -52 124 -50 118 -60 119 -106 6z m80 -12 c11 -27 18 -52
+14 -55 -12 -12 -94 -6 -89 7 46 116 46 116 75 48z M6060 4150 c0 -5 18 -10 40 -10 l40 0 0 -115 c0 -94 3 -115 15 -115
+12 0 15 22 17 113 l3 112 38 3 c75 6 34 22 -58 22 -57 0 -95 -4 -95 -10z M6535 4151 c-3 -6 14 -11 37 -13 l43 -3 3 -112 c2 -94 5 -113 18
+-113 13 0 15 17 12 110 -3 119 -3 119 60 120 12 0 22 5 22 10 0 13 -187 13
+-195 1z M7085 4154 c-48 -16 -63 -31 -79 -79 -39 -112 68 -205 179 -156 149
+66 54 288 -100 235z m88 -25 c95 -49 62 -199 -44 -199 -50 0 -115 65 -104 104
+2 6 6 24 9 39 12 50 89 82 139 56z M7594 4127 c-73 -67 -53 -177 39 -212 123 -47 226 80 157 193 -39 63
+-137 73 -196 19z m136 -2 c70 -36 70 -144 0 -180 -53 -27 -111 -12 -136 36
+-48 94 44 192 136 144z"/></symbol></svg>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-grain"></div>
+  <svg class="ld-logo" viewBox="215 365 880 520" role="img" aria-label="Vinny Silva Tattoo">
+    <defs><clipPath id="ld-wipe"><rect class="ld-wipe" x="400" y="700" width="560" height="160"/></clipPath></defs>
+    <g class="pc w" style="--d:0.15s"><path pathLength="1" transform="translate(0,1254) scale(0.1,-0.1)" d="M5695 8682 c-22 -10 -85 -54 -140 -97 -451 -351 -1041 -979 -1654
+-1758 -52 -65 -95 -116 -97 -114 -13 13 114 350 278 737 180 423 207 553 145
+679 -130 262 -669 124 -1316 -337 -318 -226 -586 -500 -567 -578 11 -43 47
+-29 212 88 376 265 732 465 1044 585 116 45 228 79 236 71 3 -3 -51 -147 -119
+-319 -247 -625 -346 -978 -347 -1234 0 -214 86 -334 233 -322 133 11 196 75
+812 812 115 138 263 313 330 390 453 529 855 1013 1018 1228 70 91 85 140 53
+166 -26 21 -79 23 -121 3z"/></g><g class="pc w" style="--d:0.36s"><path pathLength="1" transform="translate(0,1254) scale(0.1,-0.1)" d="M5365 7726 c-66 -21 -90 -42 -178 -159 -215 -287 -418 -613 -461
+-741 -40 -116 52 -197 153 -135 79 48 298 324 585 737 94 136 110 202 60 261
+-38 46 -92 58 -159 37z"/></g><g class="pc w" style="--d:0.46s"><path pathLength="1" transform="translate(0,1254) scale(0.1,-0.1)" d="M6723 8120 c-52 -21 -195 -249 -376 -598 l-94 -183 -11 58 c-6 32
+-18 110 -27 173 -25 179 -46 234 -105 275 -53 37 -146 33 -208 -7 -71 -48
+-463 -612 -567 -819 -68 -134 -44 -219 61 -219 89 0 172 84 377 380 154 223
+156 226 161 209 2 -8 15 -62 29 -120 67 -277 193 -398 343 -330 75 34 86 53
+329 556 127 262 216 467 222 511 11 85 -58 144 -134 114z"/></g><g class="pc w" style="--d:0.6s"><path pathLength="1" transform="translate(0,1254) scale(0.1,-0.1)" d="M9079 8386 c-57 -20 -83 -42 -715 -588 -131 -113 -244 -203 -244
+-194 0 9 125 277 186 398 63 126 71 170 38 215 -64 87 -123 64 -303 -115 -117
+-116 -123 -121 -117 -88 13 67 -36 136 -96 136 -60 0 -125 -101 -310 -474 -55
+-114 -103 -205 -105 -203 -2 2 -17 82 -33 178 -16 96 -34 189 -39 206 -43 146
+-213 172 -327 51 -76 -80 -270 -392 -396 -635 -106 -205 -119 -257 -74 -310
+96 -114 212 -2 507 489 19 32 36 58 39 58 3 0 16 -41 28 -91 59 -241 153 -369
+273 -369 88 0 143 49 213 188 51 103 186 405 227 512 26 65 92 151 106 137 1
+-2 -15 -46 -38 -97 -153 -355 -42 -596 216 -465 73 37 211 135 318 227 31 27
+57 46 57 43 0 -4 -76 -109 -169 -233 -338 -455 -591 -863 -591 -954 0 -29 30
+-68 53 -68 73 0 490 444 798 850 339 445 668 960 676 1058 8 98 -86 170 -178
+138z"/></g><g class="pc pop" style="--d:0.92s"><path pathLength="1" transform="translate(0,1254) scale(0.1,-0.1)" d="M5605 8107 c-62 -29 -131 -106 -146 -161 -41 -152 136 -207 275 -85
+81 71 103 136 66 196 -42 70 -115 88 -195 50z"/></g><g class="pc w" style="--d:0.82s"><path pathLength="1" transform="translate(0,1254) scale(0.1,-0.1)" d="M5890 6839 c-678 -77 -1780 -592 -1889 -883 -46 -122 -4 -234 109
+-291 119 -60 218 -75 723 -115 387 -31 525 -44 533 -53 19 -19 -571 -256 -964
+-386 -345 -115 -882 -264 -897 -249 -18 18 222 217 585 485 128 94 143 115
+110 155 -26 32 -85 28 -235 -16 -440 -129 -942 -456 -1054 -686 -108 -224 23
+-421 290 -437 409 -24 1750 410 2309 747 323 194 440 357 376 525 -71 184
+-298 248 -1158 326 -76 7 -138 16 -138 19 0 20 416 230 640 325 229 96 561
+207 576 192 3 -3 -37 -38 -88 -79 -233 -186 -338 -290 -338 -334 0 -91 102
+-92 295 -1 443 207 705 475 621 635 -57 109 -182 146 -406 121z"/></g><g class="pc w" style="--d:1.04s"><path pathLength="1" transform="translate(0,1254) scale(0.1,-0.1)" d="M6342 6158 c-47 -16 -100 -79 -186 -224 -129 -217 -177 -325 -181
+-404 -3 -77 -41 -161 -102 -223 -68 -70 -107 -267 -63 -314 89 -96 179 14 503
+617 232 430 245 485 137 540 -43 22 -59 23 -108 8z"/></g><g class="pc w" style="--d:1.12s"><path pathLength="1" transform="translate(0,1254) scale(0.1,-0.1)" d="M7212 6843 c-124 -61 -545 -745 -853 -1388 -94 -195 -113 -248 -104
+-294 25 -131 135 -167 289 -93 125 60 642 389 712 453 29 27 30 26 37 -43 13
+-132 46 -186 127 -208 101 -27 160 24 396 340 409 548 595 822 594 876 -1 31
+-25 54 -56 54 -51 0 -221 -162 -412 -394 -20 -24 -93 -111 -162 -193 -69 -81
+-135 -161 -148 -177 -31 -41 -32 -34 -17 84 25 197 38 413 26 457 -33 121
+-155 150 -246 58 -63 -63 -91 -200 -101 -505 -8 -239 0 -214 -72 -222 -73 -8
+-263 -71 -405 -134 -55 -24 -102 -44 -104 -44 -7 0 30 63 254 425 434 703 489
+817 436 906 -33 55 -123 76 -191 42z"/></g><g class="pc w" style="--d:1.26s"><path pathLength="1" transform="translate(0,1254) scale(0.1,-0.1)" d="M8871 6785 c-123 -57 -403 -398 -728 -885 -230 -346 -270 -430 -239
+-504 29 -69 109 -84 191 -37 46 26 205 177 241 229 8 12 34 32 57 44 75 38
+534 218 556 218 5 0 19 -37 31 -82 78 -290 292 -788 423 -982 137 -204 205
+-237 246 -117 35 106 -38 398 -273 1099 -44 132 -61 194 -53 197 51 18 456
+143 597 185 268 79 432 131 463 147 36 18 37 60 1 73 -105 40 -689 -40 -1050
+-145 -69 -20 -89 -23 -95 -13 -12 18 -48 175 -69 299 -24 139 -35 179 -63 220
+-55 81 -137 100 -236 54z m0 -559 c12 -65 17 -122 13 -126 -5 -4 -70 -27 -144
+-50 -74 -24 -141 -45 -149 -48 -8 -3 4 21 27 53 62 86 226 295 229 291 2 -2
+13 -56 24 -120z"/></g><g class="pc pop" style="--d:1.52s"><path pathLength="1" transform="translate(0,1254) scale(0.1,-0.1)" d="M6532 6575 c-157 -80 -189 -283 -49 -315 83 -18 196 48 240 142 62
+132 -57 240 -191 173z"/></g><g class="pc u" style="--d:1.66s"><path pathLength="1" transform="translate(0,1254) scale(0.1,-0.1)" d="M8250 5214 c-1084 -63 -2584 -368 -3445 -701 -180 -70 -252 -110
+-343 -191 -81 -72 -96 -94 -87 -121 14 -44 72 -34 401 73 1317 425 2815 714
+4208 811 103 7 129 17 124 48 -4 32 -58 54 -163 67 -90 11 -571 21 -695 14z"/></g><g class="pc pop" style="--d:2.02s"><path pathLength="1" transform="translate(0,1254) scale(0.1,-0.1)" d="M10605 6412 c-66 -41 -79 -98 -31 -139 67 -57 206 -2 206 82 0 61
+-110 96 -175 57z"/></g><g class="pc t" style="--d:2.12s"><path transform="translate(0,1254) scale(0.1,-0.1)" d="M5140 4150 c0 -5 12 -11 28 -11 61 -3 57 5 54 -116 -2 -95 0 -113 12
+-113 13 0 16 21 18 113 l3 112 43 3 c83 6 41 22 -58 22 -60 0 -100 -4 -100
+-10z"/></g><g class="pc t" style="--d:2.18s"><path transform="translate(0,1254) scale(0.1,-0.1)" d="M5648 4073 c-20 -49 -43 -105 -52 -125 -14 -33 -14 -38 -1 -38 8 0
+21 16 29 35 15 35 16 35 75 35 60 0 61 0 75 -35 8 -19 22 -35 31 -35 13 0 14
+4 1 33 -7 17 -31 74 -52 124 -50 118 -60 119 -106 6z m80 -12 c11 -27 18 -52
+14 -55 -12 -12 -94 -6 -89 7 46 116 46 116 75 48z"/></g><g class="pc t" style="--d:2.24s"><path transform="translate(0,1254) scale(0.1,-0.1)" d="M6060 4150 c0 -5 18 -10 40 -10 l40 0 0 -115 c0 -94 3 -115 15 -115
+12 0 15 22 17 113 l3 112 38 3 c75 6 34 22 -58 22 -57 0 -95 -4 -95 -10z"/></g><g class="pc t" style="--d:2.30s"><path transform="translate(0,1254) scale(0.1,-0.1)" d="M6535 4151 c-3 -6 14 -11 37 -13 l43 -3 3 -112 c2 -94 5 -113 18
+-113 13 0 15 17 12 110 -3 119 -3 119 60 120 12 0 22 5 22 10 0 13 -187 13
+-195 1z"/></g><g class="pc t" style="--d:2.36s"><path transform="translate(0,1254) scale(0.1,-0.1)" d="M7085 4154 c-48 -16 -63 -31 -79 -79 -39 -112 68 -205 179 -156 149
+66 54 288 -100 235z m88 -25 c95 -49 62 -199 -44 -199 -50 0 -115 65 -104 104
+2 6 6 24 9 39 12 50 89 82 139 56z"/></g><g class="pc t" style="--d:2.42s"><path transform="translate(0,1254) scale(0.1,-0.1)" d="M7594 4127 c-73 -67 -53 -177 39 -212 123 -47 226 80 157 193 -39 63
+-137 73 -196 19z m136 -2 c70 -36 70 -144 0 -180 -53 -27 -111 -12 -136 36
+-48 94 44 192 136 144z"/></g>
+  </svg>
+</div>
+
+<!-- MOCKUP: todas as áreas tracejadas com a etiqueta "Foto" recebem as fotos reais do estúdio. -->
+
+<!-- =============== HERO =============== -->
+<header class="m-top" id="topo">
+  <div class="bar">
+    <a href="#" class="logo brand-logo" aria-label="Vinny Silva Tattoo, início"><svg viewBox="0 0 880 520" aria-hidden="true"><use href="#vs-logo" width="880" height="520"/></svg></a>
+    <nav class="links" aria-label="Menu principal">
+      <a href="#" data-top>Início</a>
+      <a href="#sobre">Estúdio</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#servicos">Estilos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="top-r">
+      <a href="https://wa.me/5524981760209?text=Ol%C3%A1%2C%20Vinny%21%20Quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem." target="_blank" rel="noopener" class="pill pill-orange">Agendar<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    </div>
+  </div>
+</header>
+<!-- =============== JORNADA: a máquina acompanha o corpo do site =============== -->
+<div class="jr" id="jornada">
+  <div class="jr-stage-wrap" aria-hidden="true"><div class="jr-stage">
+    <div class="jr-word" id="jr-word"><div class="wr"><span class="w1"><i style="--i:0">V</i><i style="--i:1">I</i><i style="--i:2">N</i><i style="--i:3">N</i><i style="--i:4">Y</i></span><span class="w2"><i style="--i:5">S</i><i style="--i:6">I</i><i style="--i:7">L</i><i style="--i:8">V</i><i style="--i:9">A</i></span></div></div>
+    <canvas id="jr-cv"></canvas>
+    <canvas id="jr-pt"></canvas>
+    <div class="mq-co" id="mq-co">
+      <div class="co" data-u="236" data-v="120" data-dir="right"><i></i><b>Pen Pop 2 Deluxe</b><span>Sem fio e silenciosa</span></div>
+      <div class="co" data-u="250" data-v="398" data-dir="right"><i></i><b>Electric Ink</b><span>Maior fabricante da América Latina</span></div>
+    </div>
+  </div></div>
+
+  <header class="jr-sec jr-hero" id="inicio" data-m="hero">
+    <div class="wrap jr-hero-bot">
+      <div class="jr-hero-copy">
+        <h1 class="jr-h1">Tatuagem autoral,<br>traço preciso.</h1>
+        <p>Blackwork, realismo, aquarela e oriental, em projetos exclusivos criados do zero para a sua história. Arte pra quem ama arte.</p>
+        <div class="btns">
+          <a href="#orcamento" class="pill pill-orange">Fazer orçamento<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+          <a href="#portfolio" class="pill pill-ghost">Portfólio<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat c"><strong>3.000+</strong><small>Tatuagens feitas<br>pelo Vinny Silva</small></div>
+        <div class="stat g"><strong>98%</strong><small>Clientes que voltam</small></div>
+      </div>
+    </div>
+    <a class="jr-hint" href="#processo"><span class="ms" aria-hidden="true"><i></i></span>Role para explorar<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></a>
+  </header>
+
+  <section class="jr-sec jr-l" id="processo" data-m="proc">
+    <div class="wrap"><div class="jr-txt">
+      <h2 class="jr-t">Quem desenha<br>é quem tatua.</h2>
+      <p>Do primeiro rabisco à cicatrização, você fala direto com o Vinny Silva. Atendimento exclusivo, sem intermediário.</p>
+      <ol class="jr-steps">
+        <li><b>Criação</b><span>Conversa, referências e fotos do local no corpo.</span></li>
+        <li><b>Posicionamento</b><span>Arte aprovada com você e testada na pele.</span></li>
+        <li><b>Sessão</b><span>Ambiente esterilizado e no seu ritmo.</span></li>
+        <li><b>Cicatrização</b><span>Acompanhamento e retoque sem custo em até 20 dias.</span></li>
+      </ol>
+    </div></div>
+  </section>
+
+  <section class="jr-sec jr-r jr-tall" id="equipamento" data-m="equip">
+    <div class="wrap"><div class="jr-txt">
+      <h2 class="jr-t">Pen Pop 2 Deluxe,<br>da Electric Ink.</h2>
+      <p>A máquina que o Vinny Silva escolheu: sem fio, silenciosa e premium, da Electric Ink, a maior fabricante da América Latina. Menos trauma na pele e um traço mais limpo.</p>
+    </div></div>
+  </section>
+
+  <section class="jr-sec jr-l" id="seguranca" data-m="seg">
+    <div class="wrap"><div class="jr-txt">
+      <h2 class="jr-t">Feita para durar.<br>Segura para você.</h2>
+      <ul class="jr-list">
+        <li>Cartuchos descartáveis, abertos na sua frente</li>
+        <li>Instrumentos esterilizados em autoclave</li>
+        <li>Materiais com registro na Anvisa</li>
+        <li>Tintas veganas Electric Ink</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="jr-sec jr-end" id="assinatura" data-m="end">
+    <div class="wrap jr-end-in">
+      <h2 class="jr-end-t">Sua história, no traço do Vinny Silva.</h2>
+      <a href="https://wa.me/5524981760209?text=Ol%C3%A1%2C%20Vinny%21%20Quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem." target="_blank" rel="noopener" class="pill pill-orange">Agendar avaliação<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    </div>
+  </section>
+</div>
+
+<main>
+  <!-- =============== FAIXA DE ESTILOS =============== -->
+  <div class="wrap strip">
+    <p>Mais de 3 mil peles marcadas<br>com a arte do Vinny Silva</p>
+    <span>blackwork</span>
+    <span>realismo</span>
+    <span>aquarela</span>
+    <span>oriental</span>
+    <span>geek</span>
+    <span>fine line</span>
+  </div>
+
+
+  <!-- =============== SOBRE =============== -->
+  <section id="sobre">
+    <div class="wrap">
+      <div class="head">
+        <span class="badge" style="justify-self:start">Sobre o estúdio</span>
+        <h2 class="big">Criamos tatuagens que <span class="o">contam histórias e duram</span> a vida toda</h2>
+      </div>
+
+      <div class="about">
+        <div class="about-photo ph">
+          <span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · interior do estúdio</span>
+          <span class="years"><b>Desde 2003</b> na tatuagem</span>
+        </div>
+
+        <div class="about-r">
+          <div>
+            <p class="lead">Cresceu entre desenho, pintura e escultura e encontrou a tatuagem acompanhando a mãe numa sessão. Desde 2003, o Vinny Silva leva para a pele o mundo que vive: geek, anime, museus, fotografia, games e esportes radicais.</p>
+            <div class="about-mid">
+              <p>Mais de 30 cursos e workshops, mais de 50 prêmios em convenções e passagens por Brasília, São Paulo, Rio de Janeiro, Rio Grande do Sul, Nova York e Califórnia.</p>
+              <a href="#portfolio" class="pill pill-ghost">Ver trabalhos<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+            </div>
+          </div>
+
+          <div class="about-cards">
+            <div class="acard c">
+              <div><strong>1:1</strong><small>Atendimento exclusivo: do primeiro esboço à última sessão, você fala direto com o Vinny Silva</small></div>
+              <div class="foot">
+                <div class="mini"><span>fine line</span><span>realismo</span><span>blackwork</span></div>
+                <a href="https://wa.me/5524981760209?text=Ol%C3%A1%2C%20Vinny%21%20Quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem." target="_blank" rel="noopener" class="pill pill-orange">Agendar<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+              </div>
+            </div>
+            <div class="acard p ph">
+              <span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto</span>
+              <div style="align-self:stretch;margin-top:auto"><strong>1.000+</strong><small>Coberturas e reformas — do antigo ao novo</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== SERVIÇOS =============== -->
+  <!-- =============== PORTFÓLIO =============== -->
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="head right">
+        <span class="badge" style="align-self:start;justify-self:start">Portfólio</span>
+        <h2 class="big">Trabalhos <span class="o">feitos pelo Vinny Silva</span><br>na pele de quem confiou</h2>
+      </div>
+      <div class="pf-grid">
+        <a href="#contato" class="pf-item pf-a ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Realismo preto e cinza</b><span>Braço</span></span></a>
+        <a href="#contato" class="pf-item pf-b ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Blackwork</b><span>Costas</span></span></a>
+        <a href="#contato" class="pf-item pf-c ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Realismo colorido</b><span>Perna</span></span></a>
+        <a href="#contato" class="pf-item pf-d ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Aquarela</b><span>Ombro</span></span></a>
+        <a href="#contato" class="pf-item pf-e ph"><span class="ph-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>Foto · tattoo</span><span class="pf-meta"><b>Oriental</b><span>Costas</span></span></a>
+      </div>
+      <div class="pf-foot">
+        <p>Mais trabalhos e bastidores no Instagram do estúdio.</p>
+        <a href="https://www.instagram.com/vinny.silva.tattoo.art/" target="_blank" rel="noopener" class="pill pill-ghost">Ver no Instagram<span class="ar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="wrap">
+      <div class="head right">
+        <span class="badge" style="align-self:start;justify-self:start">Nossos serviços</span>
+        <h2 class="big"><span class="o">Como criamos</span> sua<br>tatuagem do zero</h2>
+      </div>
+
+      <div class="services">
+        <a href="#contato" class="svc c">
+          <div class="t"><h3>Projeto<br>autoral</h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+          <div class="ph light"><span class="ph-tag">Foto · sketch</span></div>
+          <p>Desenho exclusivo criado a partir da sua ideia, ou um flash pronto para tatuar.</p>
+        </a>
+        <a href="#contato" class="svc o">
+          <div class="t"><h3>Sessão de<br>tatuagem</h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+          <div class="ph"><span class="ph-tag">Foto · sessão</span></div>
+          <p>Ambiente esterilizado, materiais com registro na Anvisa e sessões de até 6 horas.</p>
+        </a>
+        <a href="#contato" class="svc c">
+          <div class="t"><h3>Cobertura<br>e reforma</h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+          <div class="ph light"><span class="ph-tag">Foto · antes/depois</span></div>
+          <p>Tatuagens antigas viram peças novas, a partir de uma avaliação pessoalmente.</p>
+        </a>
+      </div>
+      <div class="svc-note">
+        <p>“Trabalho com atenção única e exclusiva, que só se encontra com quem ama arte.” <span class="sig">Vinny Silva</span></p>
+        <a href="#orcamento" class="pill pill-ghost">Fazer orçamento<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== DÚVIDAS =============== -->
+  <section id="duvidas">
+    <div class="wrap">
+      <div class="head right">
+        <span class="badge" style="align-self:start;justify-self:start">Dúvidas frequentes</span>
+        <h2 class="big">Tudo o que você <span class="o">precisa saber</span><br>antes da sessão</h2>
+      </div>
+      <div class="faq">
+        <details class="faq-i"><summary><span>Dói muito?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>Com as técnicas que uso, a tatuagem incomoda mais do que dói. Os lugares mais sensíveis costumam ser os pés, a costela, a região da clavícula e os dedos.</p></div></details>
+        <details class="faq-i"><summary><span>Vocês usam anestesia?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>Não. Anestesia só pode ser aplicada por profissional de saúde, em ambiente hospitalar, e o uso em tatuagem é proibido pela Anvisa.</p></div></details>
+        <details class="faq-i"><summary><span>Como me preparar para a sessão?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><ul><li>Coma antes e, em sessões longas, leve um lanche.</li><li>Beba bastante água no dia anterior.</li><li>Hidrate a pele com o creme que você já usa nos 3 dias antes.</li><li>Durma bem e não beba álcool no dia anterior nem no dia da sessão.</li><li>Vá com roupa confortável, que deixe o local livre.</li></ul></div></details>
+        <details class="faq-i"><summary><span>Como cuidar da tatuagem depois?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><ul><li>Mantenha o filme protetor nas primeiras 4 a 6 horas.</li><li>Lave com sabonete neutro desde o primeiro dia e mantenha o local fresco e limpo.</li><li>Use Cicaplast a partir do 7º dia.</li><li>Não coce nem arranque as casquinhas.</li><li>Evite frituras e comidas remosas nos primeiros 7 dias.</li><li>Sol, piscina, mar, rio e cachoeira: evite por 10 a 15 dias. Academia, por 3 dias. Sauna, por 20 dias. Bronzeamento, até cicatrizar por completo.</li></ul></div></details>
+        <details class="faq-i"><summary><span>Quanto tempo leva para cicatrizar?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>De 15 a 25 dias. Se precisar de retoque, ele não é cobrado dentro de 15 a 20 dias.</p></div></details>
+        <details class="faq-i"><summary><span>Posso tatuar gripado, grávida ou tomando remédio?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>Gripado não é recomendado. Grávida não é permitido. Tomando remédio, só com autorização médica.</p></div></details>
+        <details class="faq-i"><summary><span>Vocês fazem desenho a partir de uma foto da internet?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>Sim, a foto entra como referência para criar a sua arte. Artes feitas por inteligência artificial precisam de ajustes para funcionar bem na pele.</p></div></details>
+        <details class="faq-i"><summary><span>Cobrem tatuagem antiga ou mal feita?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>Sim, a partir de uma avaliação pessoalmente.</p></div></details>
+        <details class="faq-i"><summary><span>Fazem tatuagem pequena?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>Fazemos de todos os tamanhos, dentro do limite que a arte escolhida permite.</p></div></details>
+        <details class="faq-i"><summary><span>Dá para dividir uma tatuagem grande em várias sessões?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>É o mais recomendado. Para fazer tudo em um único dia, é cobrado um valor extra pela extensão do trabalho.</p></div></details>
+        <details class="faq-i"><summary><span>Como funcionam o sinal e a remarcação?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>O sinal de R$ 100 reserva a data e é descontado do valor final. Ele não é devolvido em caso de desistência, mas dá para remarcar sem perder o sinal até 1 dia antes. A tolerância de atraso é de 20 minutos. Se faltar sem avisar, entre em contato depois explicando o motivo.</p></div></details>
+        <details class="faq-i"><summary><span>Quando recebo o desenho?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>No dia anterior à sessão, com quantas alterações forem necessárias.</p></div></details>
+        <details class="faq-i"><summary><span>Atende menor de idade? Posso levar acompanhante?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>Não atendemos menores de idade, mesmo com autorização dos pais. Você pode levar um acompanhante.</p></div></details>
+        <details class="faq-i"><summary><span>Tem vale-presente?</span><i class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="faq-a"><p>Sim. Chame no WhatsApp para montar o seu.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== ORÇAMENTO =============== -->
+  <section id="orcamento">
+    <div class="wrap">
+      <div class="head right">
+        <span class="badge" style="align-self:start;justify-self:start">Orçamento online</span>
+        <h2 class="big">Mande sua ideia e <span class="o">receba</span><br>seu orçamento</h2>
+      </div>
+
+      <form class="quote" id="quote" novalidate>
+        <div class="q-steps">
+          <fieldset class="q-step">
+            <legend><i>1</i>Foto de referência</legend>
+            <label class="drop" id="drop" for="q-file">
+              <input type="file" id="q-file" accept="image/*" multiple>
+              <span class="drop-in" id="drop-in">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+                <b>Envie a foto do que você quer</b>
+                <small>Arraste aqui ou toque para escolher · até 3 imagens</small>
+              </span>
+              <span class="thumbs" id="thumbs"></span>
+            </label>
+          </fieldset>
+
+          <fieldset class="q-step">
+            <legend><i>2</i>Estilo</legend>
+            <div class="opts"><label class="opt"><input type="radio" name="estilo" id="estilo-0" value="Blackwork" checked><span>Blackwork</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-1" value="Realismo preto e cinza"><span>Realismo preto e cinza</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-2" value="Realismo colorido"><span>Realismo colorido</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-3" value="Aquarela"><span>Aquarela</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-4" value="Oriental"><span>Oriental</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-5" value="Fine line"><span>Fine line</span></label><label class="opt"><input type="radio" name="estilo" id="estilo-6" value="Geek / anime"><span>Geek / anime</span></label></div>
+          </fieldset>
+
+          <fieldset class="q-step">
+            <legend><i>3</i>Local do corpo</legend>
+            <div class="opts"><label class="opt"><input type="radio" name="local" id="local-0" value="Antebraço" checked><span>Antebraço</span></label><label class="opt"><input type="radio" name="local" id="local-1" value="Braço"><span>Braço</span></label><label class="opt"><input type="radio" name="local" id="local-2" value="Ombro"><span>Ombro</span></label><label class="opt"><input type="radio" name="local" id="local-3" value="Costas"><span>Costas</span></label><label class="opt"><input type="radio" name="local" id="local-4" value="Peito"><span>Peito</span></label><label class="opt"><input type="radio" name="local" id="local-5" value="Costela"><span>Costela</span></label><label class="opt"><input type="radio" name="local" id="local-6" value="Perna"><span>Perna</span></label><label class="opt"><input type="radio" name="local" id="local-7" value="Panturrilha"><span>Panturrilha</span></label><label class="opt"><input type="radio" name="local" id="local-8" value="Mão"><span>Mão</span></label><label class="opt"><input type="radio" name="local" id="local-9" value="Pescoço"><span>Pescoço</span></label><label class="opt opt-custom"><input type="radio" name="local" id="local-10" value="Outro"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Personalizar</span></label></div>
+            <label class="f q-other" id="q-other" hidden><span>Qual local?</span><input type="text" id="q-local-txt" maxlength="40" placeholder="Ex.: tornozelo, nuca, atrás da orelha"></label>
+          </fieldset>
+
+          <fieldset class="q-step">
+            <legend><i>4</i>Tamanho aproximado</legend>
+            <div class="size">
+              <input type="range" id="q-size" min="3" max="40" step="1" value="10" aria-describedby="q-size-out">
+              <output id="q-size-out">10 cm</output>
+            </div>
+            <div class="size-scale"><span>3 cm · moeda</span><span>15 cm · palma da mão</span><span>40 cm · fechamento</span></div>
+          </fieldset>
+
+          <div class="q-row">
+            <fieldset class="q-step">
+              <legend><i>5</i>Cor</legend>
+              <div class="opts"><label class="opt"><input type="radio" name="cor" id="cor-0" value="Preto e cinza" checked><span>Preto e cinza</span></label><label class="opt"><input type="radio" name="cor" id="cor-1" value="Colorida"><span>Colorida</span></label></div>
+            </fieldset>
+            <fieldset class="q-step">
+              <legend><i>6</i>Tipo</legend>
+              <div class="opts"><label class="opt"><input type="radio" name="tipo" id="tipo-0" value="Nova" checked><span>Nova</span></label><label class="opt"><input type="radio" name="tipo" id="tipo-1" value="Cobertura"><span>Cobertura</span></label><label class="opt"><input type="radio" name="tipo" id="tipo-2" value="Reforma"><span>Reforma</span></label></div>
+            </fieldset>
+          </div>
+
+          <fieldset class="q-step">
+            <legend><i>7</i>Sobre você</legend>
+            <div class="fields">
+              <label class="f"><span>Seu nome</span><input type="text" id="q-nome" autocomplete="name" placeholder="Como você quer ser chamado"></label>
+              <label class="f"><span>Seu WhatsApp (opcional)</span><input type="tel" id="q-tel" autocomplete="tel" inputmode="tel" placeholder="(24) 99999-9999"></label>
+              <input type="text" id="q-site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+              <label class="f"><span>Detalhes da ideia (opcional)</span><textarea id="q-desc" rows="3" placeholder="Significado, referências, se é a primeira tattoo…"></textarea></label>
+            </div>
+            <p class="err" id="q-err" role="alert"></p>
+          </fieldset>
+        </div>
+
+        <aside class="q-sum" aria-live="polite">
+          <div class="q-sum-in">
+            <div class="q-head"><h3>Resumo do pedido</h3><span class="q-status">Pelo WhatsApp</span></div>
+            <div class="q-prev" id="q-prev"><span class="ph-tag">Sua referência aparece aqui</span></div>
+            <dl class="q-meta">
+              <div><dt>Sinal</dt><dd>R$ 100</dd></div>
+              <div><dt>Parcelamento</dt><dd>Até 6x</dd></div>
+              <div><dt>Agenda</dt><dd>Janeiro</dd></div>
+            </dl>
+            <p class="q-dt">Detalhes</p>
+            <ul class="q-list" id="q-list"></ul>
+            <a id="q-send" href="#" target="_blank" rel="noopener" class="sc-wa q-send"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>Enviar orçamento e agendar<span class="q-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <p class="q-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>O valor é passado pelo Vinny Silva depois de ver a sua referência. O sinal reserva a data e é descontado do total.</span></p>
+          </div>
+        </aside>
+      </form>
+
+      <div class="q-done" id="q-done" hidden>
+        <b>Seu orçamento está pronto no WhatsApp.</b>
+        <span>Se o WhatsApp não abriu, toque em <a id="q-link" href="#" target="_blank" rel="noopener">abrir conversa</a>. Anexe a foto de referência na conversa antes de enviar.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== CTA =============== -->
+  <section id="contato" style="padding-top:20px">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 class="big">Sua próxima<br>tattoo começa aqui</h2>
+          <div class="contact-chips">
+            <a href="https://wa.me/5524981760209?text=Ol%C3%A1%2C%20Vinny%21%20Quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem." target="_blank" rel="noopener" class="chip brand-wa" aria-label="Chamar o Vinny Silva no WhatsApp"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span class="chip-t">WhatsApp</span></a>
+            <a href="https://www.instagram.com/vinny.silva.tattoo.art/" target="_blank" rel="noopener" class="chip brand-ig" aria-label="Abrir o Instagram do Vinny Silva"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span class="chip-t">Instagram</span></a>
+          </div>
+        </div>
+        <a href="https://wa.me/5524981760209?text=Ol%C3%A1%2C%20Vinny%21%20Quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem." target="_blank" rel="noopener" class="pill pill-cream">Agendar avaliação<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      </div>
+      <div class="info">
+        <div><h3>Horários</h3><p>Segunda a sexta, 9h30 às 20h<br>Sábado, 8h às 11h30</p><small>Somente com hora marcada</small></div>
+        <div><h3>Onde fica</h3><p>Angra dos Reis, RJ</p><small>Estacionamento no comércio local</small></div>
+        <div><h3>Pagamento</h3><p>Pix, cartão de crédito,<br>débito e dinheiro</p><small>Em até 6x sem juros</small></div>
+        <div><h3>E-mail</h3><p><a href="mailto:vinny.ink.s23@gmail.com">vinny.ink.s23@gmail.com</a></p><small>Orçamentos pelo WhatsApp</small></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap site-foot">
+  <div class="ft-top">
+    <nav class="ft-nav" aria-label="Rodapé"><a href="#">Início</a><a href="#sobre">Estúdio</a><a href="#portfolio">Portfólio</a><a href="#servicos">Estilos</a><a href="#duvidas">Dúvidas</a><a href="#orcamento">Orçamento</a><a href="#contato">Contato</a></nav>
+    <div class="socials foot-soc">
+    <a href="https://www.instagram.com/vinny.silva.tattoo.art/" target="_blank" rel="noopener" class="brand-ig" aria-label="Instagram do Vinny Silva"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+    <a href="https://wa.me/5524981760209?text=Ol%C3%A1%2C%20Vinny%21%20Quero%20fazer%20um%20or%C3%A7amento%20de%20tatuagem." target="_blank" rel="noopener" class="brand-wa" aria-label="WhatsApp do Vinny Silva"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+    </div>
+  </div>
+  <div class="ft-bot"><span>© 2026 Vinny Silva Tattoo</span><a href="#" class="ft-up">Voltar ao topo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></div>
+  <a href="#" class="logo brand-logo foot-logo" aria-label="Vinny Silva Tattoo, voltar ao topo"><svg viewBox="0 0 880 520" aria-hidden="true"><use href="#vs-logo" width="880" height="520"/></svg></a>
+  <p class="ft-credit">Feito por Kauã Pimenta</p>
+</footer>
+<script>
+{
+  const top=document.getElementById('topo');
+  const links=[...top.querySelectorAll('.links a')];
+  const set=h=>links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===h));
+  const onScroll=()=>{top.classList.toggle('scrolled',scrollY>40);if(scrollY<300)set('#')};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&scrollY>=300)set(e.target.id==='orcamento'?'#contato':'#'+e.target.id)},{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(a=>{const h=a.getAttribute('href');const t=h.length>1&&document.querySelector(h);t&&io.observe(t)});
+  const oc=document.getElementById('orcamento');oc&&io.observe(oc);
+}
+</script>
+<script>
+{
+  /* O site não mostra valor: o pedido vai para o WhatsApp e o Vinny Silva responde com o orçamento. */
+  const WA='5524981760209';
+  const $=i=>document.getElementById(i);
+  const val=n=>document.querySelector(`input[name="${n}"]:checked`)?.value;
+  let files=[];
+  const calc=()=>({cm:+$('q-size').value});
+  const localTxt=()=>{const v=val('local');if(v!=='Outro')return v;const t=$('q-local-txt').value.trim();return t?t.charAt(0).toUpperCase()+t.slice(1):'Outro local'};
+  const draw=()=>{
+    $('q-other').hidden=val('local')!=='Outro';
+    const q=calc();
+    $('q-size-out').textContent=q.cm+' cm';
+    const rows=[['Estilo',val('estilo')],['Local',localTxt()],['Tamanho',q.cm+' cm'],['Cor',val('cor')],['Tipo',val('tipo')]];
+    const ul=$('q-list');ul.textContent='';
+    for(const [k,v] of rows){const li=document.createElement('li');const a=document.createElement('span');a.textContent=k;const b=document.createElement('b');b.textContent=v;li.append(a,b);ul.append(li)}
+    return q;
+  };
+  const showFiles=list=>{
+    files=[...list].filter(f=>f.type.startsWith('image/')).slice(0,3);
+    const th=$('thumbs');th.textContent='';const prev=$('q-prev');
+    files.forEach((f,i)=>{const u=URL.createObjectURL(f);const im=new Image();im.src=u;im.alt='Referência '+(i+1);th.append(im);
+      if(i===0){prev.textContent='';prev.classList.add('has-img');const big=new Image();big.src=u;big.alt='Sua referência';const cap=document.createElement('span');cap.className='q-cap';cap.textContent=files.length>1?'Referência 1 de '+files.length:'Sua referência';prev.append(big,cap)}});
+    $('drop-in').querySelector('b').textContent=files.length?files.length+(files.length>1?' fotos selecionadas':' foto selecionada'):'Envie a foto do que você quer';
+  };
+  $('q-file').addEventListener('change',e=>{showFiles(e.target.files);build()});
+  const drop=$('drop');
+  ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+  ['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('over')));
+  drop.addEventListener('drop',e=>{e.preventDefault();showFiles(e.dataTransfer.files);build()});
+  $('local-10').addEventListener('change',()=>{draw();setTimeout(()=>$('q-local-txt').focus(),30)});
+  $('quote').addEventListener('input',draw);
+  $('quote').addEventListener('change',draw);
+  const build=()=>{
+    const nome=$('q-nome').value.trim()||'(sem nome)';
+    const q=calc();
+    const msg=['Olá, Vinny! Quero um orçamento pelo site.','',
+      '*Nome:* '+nome,'*Estilo:* '+val('estilo'),'*Local:* '+localTxt(),'*Tamanho:* '+q.cm+' cm','*Cor:* '+val('cor'),'*Tipo:* '+val('tipo'),
+      $('q-desc').value.trim()?'*Ideia:* '+$('q-desc').value.trim():null,
+      '',files.length?'Vou enviar '+files.length+(files.length>1?' fotos':' foto')+' de referência aqui na conversa.':'Quero agendar!'].filter(l=>l!==null).join('\n');
+    const url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+    $('q-send').href=url;$('q-link').href=url;
+  };
+  $('quote').addEventListener('input',build);
+  $('quote').addEventListener('change',build);
+  $('quote').addEventListener('submit',e=>e.preventDefault());
+  $('q-send').addEventListener('click',e=>{
+    if(!$('q-nome').value.trim()){e.preventDefault();$('q-err').textContent='Escreva seu nome para o Vinny Silva saber quem é.';$('q-nome').setAttribute('aria-invalid','true');$('q-nome').focus();return}
+    $('q-err').textContent='';$('q-nome').removeAttribute('aria-invalid');build();$('q-done').hidden=false;
+    salvar();
+  });
+  /* Guarda o pedido no painel do estúdio (quando o site roda na Netlify). O WhatsApp abre do mesmo jeito. */
+  const shrink=async f=>{try{const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+    const o=await new Promise(r=>c.toBlob(r,'image/jpeg',.84));return o?new File([o],'ref.jpg',{type:'image/jpeg'}):null}catch{return null}};
+  let enviado='';
+  const salvar=async()=>{
+    if(!/^https?:$/.test(location.protocol))return;
+    const q=calc(),f=new FormData(),chave=[$('q-nome').value,val('estilo'),localTxt(),q.cm,val('cor'),val('tipo'),$('q-desc').value,files.length].join('|');
+    if(chave===enviado)return;enviado=chave;
+    f.append('nome',$('q-nome').value.trim());f.append('telefone',$('q-tel').value.trim());f.append('site',$('q-site').value);
+    f.append('estilo',val('estilo')||'');f.append('local',localTxt());f.append('tamanho',q.cm);f.append('cor',val('cor')||'');f.append('tipo',val('tipo')||'');f.append('ideia',$('q-desc').value.trim());
+    for(const p of files){const s=await shrink(p);if(s)f.append('foto',s)}
+    fetch('/api/orcamentos',{method:'POST',body:f}).catch(()=>{enviado=''});
+  };
+  $('q-nome').addEventListener('input',()=>{if($('q-nome').value.trim()){$('q-err').textContent='';$('q-nome').removeAttribute('aria-invalid')}});
+  draw();build();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+{ /* revela blocos das seções em onda; respeita movimento reduzido */
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window){
+    const R=document.documentElement;R.classList.add('rv');
+    const pick=(sel,role)=>document.querySelectorAll(sel).forEach(e=>{if(!e.hasAttribute('data-rv'))e.setAttribute('data-rv',role)});
+    pick('main .badge','deco');pick('main h2.big','lead');
+    pick('.strip > *, .about-photo, .about-r .lead, .about-mid, .acard, .pf-item, .pf-foot, .svc, .svc-note, .faq-i, .q-steps > *, .q-sum, .cta, .info > div','sup');
+    const gaps=[0,80,70,60,50,45,40,35];
+    const io=new IntersectionObserver(es=>{
+      const vis=es.filter(e=>e.isIntersecting).map(e=>e.target).sort((a,b)=>a.compareDocumentPosition(b)&4?-1:1);
+      let d=0;vis.forEach((el,i)=>{d=Math.min(320,d+(gaps[i]??30));el.style.setProperty('--d',(rm?0:d)+'ms');el.classList.add('in');io.unobserve(el);
+        setTimeout(()=>{el.removeAttribute('data-rv');el.classList.remove('in');el.style.removeProperty('--d')},d+1000)});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.12});
+    document.querySelectorAll('[data-rv]').forEach(e=>io.observe(e));
+  }
+}
+</script>
+<script>
+{
+  const L=document.getElementById('loader');
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const done=()=>{document.body.classList.remove('is-loading');L&&L.remove()};
+  setTimeout(()=>document.body.classList.remove('is-loading'),rm?1200:3100);
+  setTimeout(done,rm?1700:3850);
+}
+</script>
+<script>
+{
+  const jr=document.getElementById('jornada');
+  if(jr){
+  const cv=document.getElementById('jr-cv'),pc=document.getElementById('jr-pt'),cx=cv.getContext('2d'),px=pc.getContext('2d');
+  const N=120,FW=390,FH=1005,imgs=new Array(N);
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const src=i=>'maq4/m'+String(i+1).padStart(3,'0')+'.webp';
+  const load=i=>{if(i<0||i>=N||imgs[i])return;const im=new Image();im.decoding='async';im.src=src(i);im.onload=()=>{if(i===N-1)prep()};imgs[i]=im};
+  load(0);load(N-1);for(let i=5;i<N;i+=10)load(i);
+  setTimeout(()=>{for(let i=0;i<N;i++)load(i)},700);
+  const cl=v=>Math.min(1,Math.max(0,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t;
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const sm=t=>t*t*(3-2*t);
+  const blocks=[...jr.querySelectorAll('.jr-hero-copy,.jr-txt,.jr-end-in')],co=document.getElementById('mq-co');
+  const st=jr.style,word=document.getElementById('jr-word'),cos=[...jr.querySelectorAll('.co')];
+  const sec=k=>jr.querySelector(`[data-m="${k}"]`);
+  let W=0,H=0,D=1,mob=false,A=[],endY=0,qa=0,qb=1;
+  /* estados da máquina: x,y (fração da tela), s (escala), r (graus), f (quadro) */
+  const S={
+    hero:{x:.5,y:.47,s:.8,r:0,f:0},
+    proc:{x:.71,y:.5,s:.8,r:-8,f:28},
+    equip:{x:.32,y:.52,s:.86,r:0,f:55},
+    equip2:{x:.32,y:.52,s:.86,r:0,f:80},
+    seg:{x:.71,y:.5,s:.8,r:7,f:104},
+    end:{x:.5,y:.46,s:.8,r:0,f:119}
+  };
+  const SM={
+    hero:{x:.5,y:.36,s:.98,r:0,f:0},
+    proc:{x:.5,y:.37,s:.62,r:-8,f:28},
+    equip:{x:.5,y:.4,s:.8,r:0,f:55},
+    equip2:{x:.5,y:.4,s:.8,r:0,f:80},
+    seg:{x:.5,y:.37,s:.62,r:7,f:104},
+    end:{x:.5,y:.36,s:.9,r:0,f:119}
+  };
+  const absTop=e=>e.getBoundingClientRect().top+scrollY;
+  const layout=()=>{D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;mob=W<=900;
+    for(const c of [cv,pc]){c.width=Math.round(W*D);c.height=Math.round(H*D)}
+    const T=mob?SM:S,mid=e=>absTop(e)+e.offsetHeight/2-H/2;
+    const eq=sec('equip'),en=sec('end');
+    let hero=T.hero;word.style.top='';
+    if(mob){/* abertura no celular: máquina no espaço entre o menu e o título */
+      const hb=Math.max(0,...[...document.querySelectorAll('#topo > *')].map(e=>e.getBoundingClientRect().bottom)),
+        t1=absTop(jr.querySelector('.jr-hero h1')),cy=(hb+t1)/2,av=t1-hb-36;
+      hero={...T.hero,y:cy/H,s:Math.max(.45,Math.min(T.hero.s,av/(.96*Math.min(H*.56,W*1.25))))};word.style.top=cy+'px'}
+    A=[[0,hero],[mid(sec('proc')),T.proc],[mid(eq)-H*.32,T.equip],[mid(eq)+H*.32,T.equip2],[mid(sec('seg')),T.seg],[absTop(en)-H*.15,T.end]];
+    qa=absTop(en)-H*.05;qb=qa+H*.62;endY=absTop(jr)+jr.offsetHeight-H;
+    if(P.length)P.forEach(p=>p.y1=null);dirty=true};
+  const stateAt=y=>{if(y<=A[0][0])return A[0][1];for(let k=1;k<A.length;k++){if(y<=A[k][0]){const [ya,a]=A[k-1],[yb,b]=A[k];const t=sm(cl((y-ya)/(yb-ya)));
+      return {x:mix(a.x,b.x,t),y:mix(a.y,b.y,t),s:mix(a.s,b.s,t),r:mix(a.r,b.r,t),f:mix(a.f,b.f,cl((y-ya)/(yb-ya)))}}}return A[A.length-1][1]};
+  /* partículas: máquina -> logo */
+  let P=[],raw=null,logoPts=null,dirty=true;
+  const prep=()=>{if(raw)return;const im=imgs[N-1];const c=document.createElement('canvas');const sw=278,sh=Math.round(sw*FH/FW);c.width=sw;c.height=sh;
+    const g=c.getContext('2d');g.drawImage(im,0,0,sw,sh);const d=g.getImageData(0,0,sw,sh).data;const pts=[];
+    for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const k=(y*sw+x)*4;if(d[k+3]>110)pts.push([x/sw,y/sh,(d[k]+d[k+1]+d[k+2])/3])}
+    raw=pts;
+    const n=mob?2600:5200;P=[];
+    for(let i=0;i<n;i++){const a=raw[(Math.random()*raw.length)|0],ang=Math.random()*Math.PI*2,ds=60+Math.pow(Math.random(),.7)*340;
+      P.push({u:a[0],v:a[1],l:a[2],dx:Math.cos(ang)*ds*1.25,dy:Math.sin(ang)*ds*.7-120-Math.random()*160,d:cl(1-(a[0]*.75+(1-a[1])*.25))*.55+Math.random()*.12,sx:(Math.random()-.5)*2,sy:(Math.random()-.5)*2,r:.6+Math.random()*1.1,y1:null})}
+    dirty=true};
+  /* render */
+  let sy=scrollY,cur=null,mx=0,my=0,tmx=0,tmy=0,t0=performance.now(),shown=-1;
+  if(!mob&&!rm)addEventListener('pointermove',e=>{tmx=e.clientX/W-.5;tmy=e.clientY/H-.5},{passive:true});
+  const frame=i=>{i=Math.max(0,Math.min(N-1,i));let im=imgs[i];if(!(im&&im.complete&&im.naturalWidth)){load(i);for(let k=1;k<10;k++){for(const j of [i-k,i+k]){const m=imgs[j];if(m&&m.complete&&m.naturalWidth)return m}}return null}return im};
+  const render=now=>{
+    const y=scrollY,tg={...stateAt(y),a:1};
+    if(!cur)cur={...tg};const k=rm?1:.16;for(const p in tg)cur[p]+=(tg[p]-cur[p])*k;
+    mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;
+    const t=(now-t0)/1000,idle=rm?0:1,heroK=1-seg(y,0,H*.8);
+    const q=rm?0:seg(y,qa,qb);
+    const base=mob?Math.min(H*.56,W*1.25):H*.84,fh=base*cur.s,fw=fh*FW/FH;
+    const X=cur.x*W+mx*28+Math.sin(t*.9)*4*idle,Y=cur.y*H+my*18+Math.sin(t*1.25)*9*idle;
+    const R=(cur.r+mx*3+Math.sin(t*.7)*1.1*idle)*Math.PI/180;
+    cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
+    const va=(1-seg(q,.02,.24))*(rm?heroK:1)*cl(cur.a);co.style.opacity=cl(cur.a);
+    const im=frame(Math.round(cur.f));
+    if(im&&va>0){cx.globalAlpha=va;cx.translate(X,Y);cx.rotate(R);cx.drawImage(im,-fw/2,-fh/2,fw,fh);cx.setTransform(D,0,0,D,0,0);cx.globalAlpha=1}
+    /* palavra gigante do topo */
+    st.setProperty('--wo',mob?1-seg(y,0,H*.3):heroK);st.setProperty('--sp',(y*.45)+'px');st.setProperty('--wmx',mx.toFixed(3));st.setProperty('--ho',1-seg(y,0,H*.25));st.setProperty('--wy',(y*-.25)+'px');
+    /* legendas das peças (só no estado aberto) */
+    const on=y>A[2][0]-H*.04&&y<A[3][0]+H*.06&&Math.abs(cur.r)<1.5;
+    cos.forEach((c,i)=>{const u=(+c.dataset.u)/FW-.5,v=(+c.dataset.v)/FH-.5,cs=Math.cos(R),sn=Math.sin(R);
+      c.style.transform=`translate(${X+(u*fw)*cs-(v*fh)*sn}px,${Y+(u*fw)*sn+(v*fh)*cs}px)`;c.classList.toggle('on',on&&y>A[2][0]-H*.04+i*H*.05)});
+    /* partículas */
+    px.setTransform(D,0,0,D,0,0);px.clearRect(0,0,W,H);
+    if(q>0&&q<1&&P.length){
+      const cs=Math.cos(R),sn=Math.sin(R);
+      for(const p of P){const tt=ease(seg(q,p.d,p.d+.5));if(tt<=0&&q<.02)continue;if(tt>=1)continue;
+        const ux=(p.u-.5)*fw,vy=(p.v-.5)*fh,x0=X+ux*cs-vy*sn,y0=Y+ux*sn+vy*cs;
+        const sw=Math.sin(tt*Math.PI),x=x0+p.dx*tt+p.sx*sw*40,yy=y0+p.dy*tt+p.sy*sw*30;
+        const l0=Math.min(220,70+p.l*2.2),c=Math.round(l0+(235-l0)*Math.min(1,tt*1.6));px.globalAlpha=.85*Math.pow(1-tt,1.3);px.fillStyle=`rgb(${c},${c},${c})`;
+        const r=p.r*(1+tt*.6);px.fillRect(x-r/2,yy-r/2,r,r)}
+      px.globalAlpha=1}
+  };
+  const hint=jr.querySelector('.jr-hint');hint&&hint.addEventListener('click',e=>{e.preventDefault();const t=sec('proc');scrollTo({top:absTop(t)+t.offsetHeight/2-H/2,behavior:rm?'auto':'smooth'})});
+  let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting},{rootMargin:'100px'}).observe(jr);
+  addEventListener('resize',layout);addEventListener('load',layout);layout();
+  const tick=now=>{if(vis)render(now);requestAnimationFrame(tick)};requestAnimationFrame(tick);
+  }
+}
+</script>
+<script>
+{ /* Textos e portfólio editados no painel /admin. Sem servidor (ex.: arquivo local), fica o conteúdo fixo da página. */
+  if(/^https?:$/.test(location.protocol)){
+    const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const br=t=>esc(t).replace(/\n/g,'<br>');
+    const resp=a=>{let o='',ul=false;for(const l of String(a).split('\n')){const t=l.trim();if(!t)continue;if(/^[-•]\s*/.test(t)){if(!ul){o+='<ul>';ul=true}o+='<li>'+esc(t.replace(/^[-•]\s*/,''))+'</li>'}else{if(ul){o+='</ul>';ul=false}o+='<p>'+esc(t)+'</p>'}}return o+(ul?'</ul>':'')};
+    fetch('/api/conteudo').then(r=>r.ok?r.json():null).then(c=>{if(!c)return;
+      const st=document.querySelectorAll('.stats .stat strong');if(st[0])st[0].textContent=c.numeros.tatuagens;if(st[1])st[1].textContent=c.numeros.clientes;
+      const info=document.querySelectorAll('.info > div');
+      [[0,c.horarios],[1,c.local],[2,c.pagamento]].forEach(([i,b])=>{const d=info[i];if(!d)return;d.querySelector('p').innerHTML=br(b.texto);const sm=d.querySelector('small');if(sm)sm.textContent=b.nota});
+      if(info[3]&&c.email){const a=info[3].querySelector('a');a.textContent=c.email;a.href='mailto:'+c.email}
+      const dd=document.querySelectorAll('.q-meta dd');[c.orcamento.sinal,c.orcamento.parcelamento,c.orcamento.agenda].forEach((v,i)=>{if(dd[i]&&v)dd[i].textContent=v});
+      const faq=document.querySelector('.faq'),tpl=faq&&faq.querySelector('.faq-i');
+      if(tpl&&c.faq.length){const pm=tpl.querySelector('.pm').outerHTML;faq.innerHTML=c.faq.map(x=>'<details class="faq-i"><summary><span>'+esc(x.q)+'</span>'+pm+'</summary><div class="faq-a">'+resp(x.a)+'</div></details>').join('')}
+    }).catch(()=>{});
+    fetch('/api/portfolio').then(r=>r.ok?r.json():null).then(list=>{if(!list||!list.length)return;
+      const items=[...document.querySelectorAll('.pf-grid .pf-item')];
+      items.forEach((a,i)=>{const t=list[i];if(!t){a.hidden=true;return}
+        a.classList.remove('ph');a.querySelector('.ph-tag')?.remove();
+        const im=new Image();im.src='/api/portfolio/'+encodeURIComponent(t.id)+'/foto?v='+t.v;im.alt=[t.estilo,t.local].filter(Boolean).join(', ')||'Tatuagem do Vinny Silva';im.loading='lazy';im.decoding='async';im.className='pf-img';a.prepend(im);
+        const m=a.querySelector('.pf-meta');if(m){m.querySelector('b').textContent=t.estilo||'Tatuagem';m.querySelector('span').textContent=t.local||''; if(!t.estilo&&!t.local)m.hidden=true}});
+    }).catch(()=>{});
+  }
+}
+</script>
+</body>
+</html>
