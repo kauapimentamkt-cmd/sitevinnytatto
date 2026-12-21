@@ -480,6 +480,13 @@
   .q-done[hidden]{display:none}
   .q-done span{font-size:14px;color:rgba(17,17,17,.75)}
   .q-done a{text-decoration:underline}
+  .q-panel{width:100%;margin-top:10px;display:flex;align-items:center;gap:10px;padding:6px 20px 6px 6px;border-radius:99px;border:1px solid rgba(245,245,245,.28);background:transparent;color:#f5f5f5;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;transition:background .25s,border-color .25s}
+  .q-panel .sc-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+  .q-panel .sc-ic svg{width:17px;height:17px}
+  .q-panel .q-go{margin-left:auto;display:grid;place-items:center}
+  .q-panel .q-go svg{width:16px;height:16px}
+  .q-panel:hover{background:rgba(255,255,255,.06);border-color:rgba(245,245,245,.5)}
+  .q-panel[disabled]{opacity:.6;cursor:wait}
   @media (max-width:1024px){ .quote{grid-template-columns:1fr} .q-sum{position:static} }
   @media (max-width:600px){ .q-row{grid-template-columns:1fr} .q-step{padding:16px} .q-price{font-size:31px} .size-scale span:nth-child(2){display:none} }
   /* =============== Carregamento (logo em motion) =============== */
@@ -1283,7 +1290,7 @@
 
         <aside class="q-sum" aria-live="polite">
           <div class="q-sum-in">
-            <div class="q-head"><h3>Resumo do pedido</h3><span class="q-status">Pelo WhatsApp</span></div>
+            <div class="q-head"><h3>Resumo do pedido</h3><span class="q-status">WhatsApp ou site</span></div>
             <div class="q-prev" id="q-prev"><span class="ph-tag">Sua referência aparece aqui</span></div>
             <dl class="q-meta">
               <div><dt>Sinal</dt><dd>R$ 100</dd></div>
@@ -1293,14 +1300,16 @@
             <p class="q-dt">Detalhes</p>
             <ul class="q-list" id="q-list"></ul>
             <a id="q-send" href="#" target="_blank" rel="noopener" class="sc-wa q-send"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>Enviar orçamento e agendar<span class="q-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <button type="button" id="q-panel" class="q-panel"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span>Enviar só pelo site<span class="q-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
             <p class="q-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>O valor é passado pelo Vinny Silva depois de ver a sua referência. O sinal reserva a data e é descontado do total.</span></p>
           </div>
         </aside>
       </form>
 
       <div class="q-done" id="q-done" hidden>
-        <b>Seu orçamento está pronto no WhatsApp.</b>
-        <span>Se o WhatsApp não abriu, toque em <a id="q-link" href="#" target="_blank" rel="noopener">abrir conversa</a>. Anexe a foto de referência na conversa antes de enviar.</span>
+        <b id="q-done-t">Seu orçamento está pronto no WhatsApp.</b>
+        <span id="q-done-wa">Se o WhatsApp não abriu, toque em <a id="q-link" href="#" target="_blank" rel="noopener">abrir conversa</a>.</span>
+        <span id="q-done-s" aria-live="polite"></span>
       </div>
     </div>
   </section>
@@ -1405,23 +1414,40 @@
   $('quote').addEventListener('input',build);
   $('quote').addEventListener('change',build);
   $('quote').addEventListener('submit',e=>e.preventDefault());
+  const falta=(id,msg)=>{$('q-err').textContent=msg;$(id).setAttribute('aria-invalid','true');$(id).focus()};
+  const st=t=>{$('q-done-s').textContent=t};
+  /* WhatsApp: o pedido vai para o painel no mesmo clique, antes de a conversa abrir. */
   $('q-send').addEventListener('click',e=>{
-    if(!$('q-nome').value.trim()){e.preventDefault();$('q-err').textContent='Escreva seu nome para o Vinny Silva saber quem é.';$('q-nome').setAttribute('aria-invalid','true');$('q-nome').focus();return}
-    $('q-err').textContent='';$('q-nome').removeAttribute('aria-invalid');build();$('q-done').hidden=false;
-    salvar();
+    if(!$('q-nome').value.trim()){e.preventDefault();falta('q-nome','Escreva seu nome para o Vinny Silva saber quem é.');return}
+    $('q-err').textContent='';$('q-nome').removeAttribute('aria-invalid');build();
+    $('q-done-t').textContent='Seu orçamento está pronto no WhatsApp.';$('q-done-wa').hidden=false;$('q-done').hidden=false;
+    st(files.length?'Anexe a foto de referência na conversa antes de enviar.':'');
+    salvar().then(ok=>{if(ok)st('Seu pedido também chegou ao painel do estúdio.'+(files.length?' A foto de referência foi junto.':''))});
+  });
+  /* Só pelo site: grava no painel e não abre o WhatsApp. */
+  $('q-panel').addEventListener('click',async()=>{
+    if(!$('q-nome').value.trim()){falta('q-nome','Escreva seu nome para o Vinny Silva saber quem é.');return}
+    if($('q-tel').value.replace(/\D/g,'').length<10){falta('q-tel','Coloque seu WhatsApp com DDD para o Vinny Silva te responder.');return}
+    $('q-err').textContent='';$('q-nome').removeAttribute('aria-invalid');$('q-tel').removeAttribute('aria-invalid');
+    const b=$('q-panel');b.disabled=true;
+    const ok=await salvar();b.disabled=false;
+    $('q-done-wa').hidden=true;$('q-done').hidden=false;
+    if(ok){$('q-done-t').textContent='Pedido enviado para o Vinny Silva.';st('Ele vê a sua ideia'+(files.length?' e a foto de referência':'')+' e te chama no WhatsApp que você deixou.')}
+    else{$('q-done-t').textContent='Não deu para enviar pelo site agora.';$('q-done-wa').hidden=false;st('Tente de novo ou mande pelo WhatsApp.')}
   });
   /* Guarda o pedido no painel do estúdio (Supabase). O WhatsApp abre do mesmo jeito. */
   const shrink=async f=>{try{const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
     return await new Promise(r=>c.toBlob(r,'image/jpeg',.84))}catch{return null}};
   let enviado='';
   const salvar=async()=>{
-    const sb=window.vsBanco&&window.vsBanco();if(!sb||$('q-site').value)return;
+    const sb=window.vsBanco&&window.vsBanco();if(!sb)return false;if($('q-site').value)return true;
     const q=calc(),chave=[$('q-nome').value,val('estilo'),localTxt(),q.cm,val('cor'),val('tipo'),$('q-desc').value,files.length].join('|');
-    if(chave===enviado)return;enviado=chave;
+    if(chave===enviado)return true;enviado=chave;
     const cut=(t,n)=>String(t||'').trim().slice(0,n),fotos=files.slice(0,3),id=crypto.randomUUID();
     const {error}=await sb.from('orcamentos').insert({id,nome:cut($('q-nome').value,80),telefone:cut($('q-tel').value,30),estilo:cut(val('estilo'),60),local:cut(localTxt(),60),tamanho:Math.max(0,Math.min(200,Math.round(+q.cm||0))),cor:cut(val('cor'),40),tipo:cut(val('tipo'),40),ideia:cut($('q-desc').value,2000),fotos:fotos.length});
-    if(error){enviado='';return}
+    if(error){enviado='';return false}
     for(let i=0;i<fotos.length;i++){const b=await shrink(fotos[i]);if(b)await sb.storage.from('referencias').upload(id+'/'+i+'.jpg',b,{contentType:'image/jpeg'}).catch(()=>{})}
+    return true;
   };
   $('q-nome').addEventListener('input',()=>{if($('q-nome').value.trim()){$('q-err').textContent='';$('q-nome').removeAttribute('aria-invalid')}});
   draw();build();
