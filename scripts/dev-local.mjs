@@ -44,7 +44,7 @@ createServer(async (req, res) => {
       res.end(Buffer.from(await out.arrayBuffer()))
       return
     }
-    let p = join(root, "public", decodeURIComponent(url.pathname))
+    let p = join(root, decodeURIComponent(url.pathname))
     if ((await stat(p).catch(() => null))?.isDirectory()) p = join(p, "index.html")
     const data = await readFile(p)
     res.writeHead(200, { "content-type": types[extname(p)] || "application/octet-stream" })

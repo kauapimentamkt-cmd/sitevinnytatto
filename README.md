@@ -2,7 +2,7 @@
 
 Site e painel de gestão do estúdio, hospedados na Netlify.
 
-- `public/` — site (`index.html`) e painel (`admin/index.html`)
+- `index.html` — site; `admin/index.html` — painel (precisa da Netlify para funcionar)
 - `netlify/functions/` — API: login, pedidos de orçamento, agenda, portfólio e textos
 - Dados e fotos ficam no Netlify Blobs (store `vinny`)
 
