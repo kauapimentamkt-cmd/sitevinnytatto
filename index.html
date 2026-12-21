@@ -1327,18 +1327,18 @@
     $('q-err').textContent='';$('q-nome').removeAttribute('aria-invalid');build();$('q-done').hidden=false;
     salvar();
   });
-  /* Guarda o pedido no painel do estúdio (quando o site roda na Netlify). O WhatsApp abre do mesmo jeito. */
+  /* Guarda o pedido no painel do estúdio (Supabase). O WhatsApp abre do mesmo jeito. */
   const shrink=async f=>{try{const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
-    const o=await new Promise(r=>c.toBlob(r,'image/jpeg',.84));return o?new File([o],'ref.jpg',{type:'image/jpeg'}):null}catch{return null}};
+    return await new Promise(r=>c.toBlob(r,'image/jpeg',.84))}catch{return null}};
   let enviado='';
   const salvar=async()=>{
-    if(!/^https?:$/.test(location.protocol))return;
-    const q=calc(),f=new FormData(),chave=[$('q-nome').value,val('estilo'),localTxt(),q.cm,val('cor'),val('tipo'),$('q-desc').value,files.length].join('|');
+    const sb=window.vsBanco&&window.vsBanco();if(!sb||$('q-site').value)return;
+    const q=calc(),chave=[$('q-nome').value,val('estilo'),localTxt(),q.cm,val('cor'),val('tipo'),$('q-desc').value,files.length].join('|');
     if(chave===enviado)return;enviado=chave;
-    f.append('nome',$('q-nome').value.trim());f.append('telefone',$('q-tel').value.trim());f.append('site',$('q-site').value);
-    f.append('estilo',val('estilo')||'');f.append('local',localTxt());f.append('tamanho',q.cm);f.append('cor',val('cor')||'');f.append('tipo',val('tipo')||'');f.append('ideia',$('q-desc').value.trim());
-    for(const p of files){const s=await shrink(p);if(s)f.append('foto',s)}
-    fetch('/api/orcamentos',{method:'POST',body:f}).catch(()=>{enviado=''});
+    const cut=(t,n)=>String(t||'').trim().slice(0,n),fotos=files.slice(0,3),id=crypto.randomUUID();
+    const {error}=await sb.from('orcamentos').insert({id,nome:cut($('q-nome').value,80),telefone:cut($('q-tel').value,30),estilo:cut(val('estilo'),60),local:cut(localTxt(),60),tamanho:Math.max(0,Math.min(200,Math.round(+q.cm||0))),cor:cut(val('cor'),40),tipo:cut(val('tipo'),40),ideia:cut($('q-desc').value,2000),fotos:fotos.length});
+    if(error){enviado='';return}
+    for(let i=0;i<fotos.length;i++){const b=await shrink(fotos[i]);if(b)await sb.storage.from('referencias').upload(id+'/'+i+'.jpg',b,{contentType:'image/jpeg'}).catch(()=>{})}
   };
   $('q-nome').addEventListener('input',()=>{if($('q-nome').value.trim()){$('q-err').textContent='';$('q-nome').removeAttribute('aria-invalid')}});
   draw();build();
@@ -1473,29 +1473,33 @@
   }
 }
 </script>
+<script src="supabase-config.js"></script>
+<script src="vendor/supabase.js" defer></script>
 <script>
-{ /* Textos e portfólio editados no painel /admin. Sem servidor (ex.: arquivo local), fica o conteúdo fixo da página. */
-  if(/^https?:$/.test(location.protocol)){
-    const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+{ /* Textos e portfólio editados no painel /admin. Sem Supabase configurado, fica o conteúdo fixo da página. */
+  let cli;window.vsBanco=()=>{const c=window.VS_SUPABASE;if(cli!==undefined)return cli;cli=(c&&c.url&&c.key&&window.supabase)?window.supabase.createClient(c.url,c.key,{auth:{persistSession:false,autoRefreshToken:false}}):null;return cli};
+  const go=()=>{const sb=window.vsBanco();if(!sb)return;
+    const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const br=t=>esc(t).replace(/\n/g,'<br>');
     const resp=a=>{let o='',ul=false;for(const l of String(a).split('\n')){const t=l.trim();if(!t)continue;if(/^[-•]\s*/.test(t)){if(!ul){o+='<ul>';ul=true}o+='<li>'+esc(t.replace(/^[-•]\s*/,''))+'</li>'}else{if(ul){o+='</ul>';ul=false}o+='<p>'+esc(t)+'</p>'}}return o+(ul?'</ul>':'')};
-    fetch('/api/conteudo').then(r=>r.ok?r.json():null).then(c=>{if(!c)return;
-      const st=document.querySelectorAll('.stats .stat strong');if(st[0])st[0].textContent=c.numeros.tatuagens;if(st[1])st[1].textContent=c.numeros.clientes;
+    sb.from('conteudo').select('dados').eq('id',1).maybeSingle().then(({data})=>{const c=data&&data.dados;if(!c)return;
+      const st=document.querySelectorAll('.stats .stat strong');if(c.numeros){if(st[0])st[0].textContent=c.numeros.tatuagens;if(st[1])st[1].textContent=c.numeros.clientes}
       const info=document.querySelectorAll('.info > div');
-      [[0,c.horarios],[1,c.local],[2,c.pagamento]].forEach(([i,b])=>{const d=info[i];if(!d)return;d.querySelector('p').innerHTML=br(b.texto);const sm=d.querySelector('small');if(sm)sm.textContent=b.nota});
+      [[0,c.horarios],[1,c.local],[2,c.pagamento]].forEach(([i,b])=>{const d=info[i];if(!d||!b)return;d.querySelector('p').innerHTML=br(b.texto);const sm=d.querySelector('small');if(sm)sm.textContent=b.nota});
       if(info[3]&&c.email){const a=info[3].querySelector('a');a.textContent=c.email;a.href='mailto:'+c.email}
-      const dd=document.querySelectorAll('.q-meta dd');[c.orcamento.sinal,c.orcamento.parcelamento,c.orcamento.agenda].forEach((v,i)=>{if(dd[i]&&v)dd[i].textContent=v});
+      const o=c.orcamento||{},dd=document.querySelectorAll('.q-meta dd');[o.sinal,o.parcelamento,o.agenda].forEach((v,i)=>{if(dd[i]&&v)dd[i].textContent=v});
       const faq=document.querySelector('.faq'),tpl=faq&&faq.querySelector('.faq-i');
-      if(tpl&&c.faq.length){const pm=tpl.querySelector('.pm').outerHTML;faq.innerHTML=c.faq.map(x=>'<details class="faq-i"><summary><span>'+esc(x.q)+'</span>'+pm+'</summary><div class="faq-a">'+resp(x.a)+'</div></details>').join('')}
-    }).catch(()=>{});
-    fetch('/api/portfolio').then(r=>r.ok?r.json():null).then(list=>{if(!list||!list.length)return;
+      if(tpl&&c.faq&&c.faq.length){const pm=tpl.querySelector('.pm').outerHTML;faq.innerHTML=c.faq.map(x=>'<details class="faq-i"><summary><span>'+esc(x.q)+'</span>'+pm+'</summary><div class="faq-a">'+resp(x.a)+'</div></details>').join('')}
+    },()=>{});
+    sb.from('portfolio').select('id,foto,estilo,local').order('ordem').then(({data:list})=>{if(!list||!list.length)return;
       const items=[...document.querySelectorAll('.pf-grid .pf-item')];
       items.forEach((a,i)=>{const t=list[i];if(!t){a.hidden=true;return}
         a.classList.remove('ph');a.querySelector('.ph-tag')?.remove();
-        const im=new Image();im.src='/api/portfolio/'+encodeURIComponent(t.id)+'/foto?v='+t.v;im.alt=[t.estilo,t.local].filter(Boolean).join(', ')||'Tatuagem do Vinny Silva';im.loading='lazy';im.decoding='async';im.className='pf-img';a.prepend(im);
+        const im=new Image();im.src=sb.storage.from('portfolio').getPublicUrl(t.foto).data.publicUrl;im.alt=[t.estilo,t.local].filter(Boolean).join(', ')||'Tatuagem do Vinny Silva';im.loading='lazy';im.decoding='async';im.className='pf-img';a.prepend(im);
         const m=a.querySelector('.pf-meta');if(m){m.querySelector('b').textContent=t.estilo||'Tatuagem';m.querySelector('span').textContent=t.local||''; if(!t.estilo&&!t.local)m.hidden=true}});
-    }).catch(()=>{});
-  }
+    },()=>{});
+  };
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();
 }
 </script>
 </body>

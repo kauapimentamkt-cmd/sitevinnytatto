@@ -65,11 +65,15 @@
 
   /* login */
   .login{min-height:100dvh;display:grid;place-items:center;padding:24px}
-  .login form{width:min(360px,100%);display:grid;gap:18px;text-align:center}
+  .auth{width:min(360px,100%);display:grid;gap:18px;text-align:center}
+  .auth form,#auth-box{display:grid;gap:16px}
+  .auth .field{text-align:left}
+  .link{color:var(--muted);font-size:14px;text-decoration:underline;text-underline-offset:3px;justify-self:center;padding:6px}
+  .link:hover{color:var(--ink)}
   .login svg.logo{height:92px;width:156px;margin:0 auto 6px;color:#f5f5f5}
   .login h1{font-size:20px;font-weight:500;letter-spacing:-.02em}
   .login p{color:var(--faint);font-size:14px}
-  .login .btn{height:46px;width:100%}
+  .auth .btn{height:46px;width:100%}
   .err{color:var(--bad);font-size:13.5px;min-height:20px}
 
   /* estrutura */
@@ -263,15 +267,10 @@
 -48 94 44 192 136 144z"/></symbol></svg>
 
 <section class="login" id="login" hidden>
-  <form id="login-form" novalidate>
+  <div class="auth">
     <svg class="logo" aria-label="Vinny Silva Tattoo" role="img"><use href="#vs-logo"/></svg>
-    <h1>Painel do estúdio</h1>
-    <p>Pedidos, agenda, portfólio e textos do site.</p>
-    <label class="field" style="text-align:left"><span>Senha</span>
-      <input class="in" type="password" id="senha" autocomplete="current-password" required></label>
-    <button class="btn pri" type="submit" id="entrar">Entrar</button>
-    <div class="err" id="login-err" role="alert"></div>
-  </form>
+    <div id="auth-box"></div>
+  </div>
 </section>
 
 <div id="app" hidden>
@@ -279,8 +278,8 @@
     <div class="top-in">
       <svg class="logo" aria-label="Vinny Silva Tattoo" role="img"><use href="#vs-logo"/></svg>
       <span class="sp"></span>
-      <span class="who">Painel do estúdio</span>
-      <a class="btn sm" href="/" target="_blank" rel="noopener">Ver site</a>
+      <span class="who" id="who">Painel do estúdio</span>
+      <a class="btn sm" href="../" target="_blank" rel="noopener">Ver site</a>
       <button class="btn sm" id="sair" type="button">Sair</button>
     </div>
     <nav class="tabs" role="tablist" aria-label="Seções do painel">
@@ -295,10 +294,13 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="../supabase-config.js"></script>
+<script src="../vendor/supabase.js"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
-  const WA = '5524981760209';
+  const CFG = window.VS_SUPABASE || {};
+  const sb = CFG.url && CFG.key && window.supabase ? window.supabase.createClient(CFG.url, CFG.key) : null;
 
   /* ---------- utilidades ---------- */
   function h(tag, attrs, ...kids) {
@@ -327,20 +329,34 @@
     clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), bad ? 4200 : 2400);
   }
 
-  async function api(path, opt = {}) {
-    const o = { method: opt.method || 'GET', headers: { 'x-vs-admin': '1' }, credentials: 'same-origin' };
-    if (opt.form) o.body = opt.form;
-    else if (opt.body !== undefined) { o.body = JSON.stringify(opt.body); o.headers['content-type'] = 'application/json'; }
-    let r;
-    try { r = await fetch(path, o); } catch { throw new Error('Sem conexão. Confira a internet e tente de novo.'); }
-    if (r.status === 401) { showLogin(); throw new Error('Sua sessão expirou. Entre de novo.'); }
-    const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(data.erro || 'Algo deu errado. Tente de novo.');
-    return data;
+  /* Traduz os erros do Supabase para algo que o Vinny entenda. */
+  function msgErro(e) {
+    const m = String(e?.message || e || '');
+    if (/fetch|network|Load failed/i.test(m)) return 'Sem conexão. Confira a internet e tente de novo.';
+    if (/JWT|session|expired|not authenticated/i.test(m)) return 'Sua sessão expirou. Entre de novo.';
+    if (/row-level security|permission denied/i.test(m)) return 'Esta conta não tem permissão para isso.';
+    if (/Invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos.';
+    if (/Email not confirmed/i.test(m)) return 'Confirme seu e-mail primeiro: abra o link que enviamos.';
+    if (/already registered|already been registered/i.test(m)) return 'Já existe uma conta com esse e-mail. Use “Entrar”.';
+    if (/Password should be at least|weak/i.test(m)) return 'A senha precisa ter pelo menos 8 caracteres, com letras e números.';
+    if (/rate limit|too many/i.test(m)) return 'Muitas tentativas seguidas. Espere um minuto e tente de novo.';
+    if (/mime|file size|Payload too large/i.test(m)) return 'Foto em formato ou tamanho inválido (JPG, PNG ou WebP até 5 MB).';
+    return 'Algo deu errado. Tente de novo.';
   }
-  const run = async (fn, okMsg) => { try { const v = await fn(); if (okMsg) toast(okMsg); return v; } catch (e) { toast(e.message, true); } };
+  /* Roda uma chamada ao Supabase e devolve os dados, ou mostra o erro e devolve null. */
+  async function q(promise, okMsg) {
+    try {
+      const r = await promise;
+      if (r && r.error) throw r.error;
+      if (okMsg) toast(okMsg);
+      return r && 'data' in r ? (r.data ?? true) : (r ?? true);
+    } catch (e) {
+      console.error(e);
+      toast(msgErro(e), true);
+      return null;
+    }
+  }
 
-  /* Botão de excluir em dois toques, sem janela de confirmação. */
   function dangerBtn(label, onConfirm, cls = 'btn sm danger') {
     let t;
     const b = h('button', { type: 'button', class: cls }, label);
@@ -363,40 +379,129 @@
   const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
   const dayLabel = iso => {
     const t = todayISO(), d = new Date(iso + 'T12:00:00');
-    const tm = new Date(t + 'T12:00:00'); const diff = Math.round((d - tm) / 864e5);
+    const diff = Math.round((d - new Date(t + 'T12:00:00')) / 864e5);
     const base = d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' });
     return diff === 0 ? 'Hoje · ' + base : diff === 1 ? 'Amanhã · ' + base : base;
   };
   const waLink = (tel, text) => { let n = (tel || '').replace(/\D/g, ''); if (n && n.length <= 11) n = '55' + n; return n ? 'https://wa.me/' + n + (text ? '?text=' + encodeURIComponent(text) : '') : ''; };
+  const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 
-  /* Reduz a foto no navegador antes de enviar (lado maior até 1800 px). */
   async function shrink(file, max = 1800) {
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type) && !/^image\//.test(file.type)) throw new Error('Escolha uma foto (JPG, PNG ou WebP).');
+    if (!/^image\//.test(file.type)) throw new Error('mime');
     const bmp = await createImageBitmap(file).catch(() => null);
-    if (!bmp) throw new Error('Não consegui abrir essa foto. Tente outra.');
+    if (!bmp) throw new Error('mime');
     const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
     const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
     c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
     const blob = await new Promise(r => c.toBlob(r, 'image/webp', .86)) || await new Promise(r => c.toBlob(r, 'image/jpeg', .86));
-    return new File([blob], 'foto.' + (blob.type === 'image/webp' ? 'webp' : 'jpg'), { type: blob.type });
+    return blob;
   }
 
-  /* ---------- login ---------- */
-  function showLogin() { $('#app').hidden = true; $('#login').hidden = false; setTimeout(() => $('#senha').focus(), 30); }
-  $('#login-form').addEventListener('submit', async e => {
-    e.preventDefault();
-    const b = $('#entrar'), err = $('#login-err'), senha = $('#senha').value;
-    if (!senha) { err.textContent = 'Digite a senha do painel.'; return; }
-    b.disabled = true; b.textContent = 'Entrando…'; err.textContent = '';
-    try {
-      const r = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ senha }) });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.erro || 'Não foi possível entrar.');
-      $('#senha').value = ''; start();
-    } catch (x) { err.textContent = x.message === 'Failed to fetch' ? 'Sem conexão. Tente de novo.' : x.message; $('#senha').select(); }
-    finally { b.disabled = false; b.textContent = 'Entrar'; }
-  });
-  $('#sair').addEventListener('click', async () => { await fetch('/api/logout', { method: 'POST' }).catch(() => {}); showLogin(); });
+  /* ---------- entrada: criar conta, entrar, recuperar senha ---------- */
+  const box = () => $('#auth-box');
+  function authScreen(kind, note) {
+    $('#app').hidden = true; $('#login').hidden = false;
+    const err = h('div', { class: 'err', role: 'alert' });
+    const field = (lab, input) => h('label', { class: 'field' }, h('span', {}, lab), input);
+    const email = h('input', { class: 'in', type: 'email', autocomplete: 'email', inputmode: 'email', required: true });
+    const senha = h('input', { class: 'in', type: 'password', autocomplete: kind === 'entrar' ? 'current-password' : 'new-password', minlength: 8, required: true });
+    const senha2 = h('input', { class: 'in', type: 'password', autocomplete: 'new-password', minlength: 8, required: true });
+    const btn = h('button', { class: 'btn pri', type: 'submit' });
+    const busy = (on, label) => { btn.disabled = on; btn.textContent = label; };
+    let form;
+
+    if (kind === 'config') {
+      box().replaceChildren(h('h1', {}, 'Painel ainda não ligado'), h('p', {}, 'Falta colocar os dados do Supabase no arquivo supabase-config.js. Depois disso, esta tela vira o login do Vinny.'));
+      return;
+    }
+    if (kind === 'sem-acesso') {
+      box().replaceChildren(h('h1', {}, 'Esta conta não tem acesso'), h('p', {}, 'O painel já tem um dono. Entre com a conta do Vinny Silva.'),
+        h('button', { class: 'btn', type: 'button', onclick: async () => { await sb.auth.signOut(); boot(); } }, 'Entrar com outra conta'));
+      return;
+    }
+    if (kind === 'confirme') {
+      box().replaceChildren(h('h1', {}, 'Confira seu e-mail'), h('p', {}, note || 'Enviamos um link de confirmação. Abra o e-mail, toque no link e volte para esta página.'),
+        h('button', { class: 'btn', type: 'button', onclick: () => authScreen('entrar') }, 'Já confirmei, quero entrar'));
+      return;
+    }
+    if (kind === 'criar') {
+      busy(false, 'Criar conta e entrar');
+      form = h('form', { novalidate: true }, h('h1', {}, 'Criar o login do painel'),
+        h('p', {}, 'Primeiro acesso. A conta criada aqui vira a dona do painel. Depois disso, ninguém mais consegue criar outra.'),
+        field('Seu e-mail', email), field('Crie uma senha', senha), field('Repita a senha', senha2), btn, err);
+      form.addEventListener('submit', async e => {
+        e.preventDefault(); err.textContent = '';
+        if (!email.value.includes('@')) { err.textContent = 'Digite um e-mail válido.'; email.focus(); return; }
+        if (senha.value.length < 8) { err.textContent = 'A senha precisa ter pelo menos 8 caracteres.'; senha.focus(); return; }
+        if (senha.value !== senha2.value) { err.textContent = 'As duas senhas não são iguais.'; senha2.focus(); return; }
+        busy(true, 'Criando…');
+        const { data, error } = await sb.auth.signUp({ email: email.value.trim(), password: senha.value, options: { emailRedirectTo: location.origin + location.pathname } });
+        busy(false, 'Criar conta e entrar');
+        if (error) { err.textContent = msgErro(error); return; }
+        if (!data.session) { authScreen('confirme'); return; }
+        boot();
+      });
+    } else if (kind === 'entrar') {
+      busy(false, 'Entrar');
+      form = h('form', { novalidate: true }, h('h1', {}, 'Painel do estúdio'), h('p', {}, note || 'Pedidos, agenda, portfólio e textos do site.'),
+        field('E-mail', email), field('Senha', senha), btn, err,
+        h('button', { type: 'button', class: 'link', onclick: () => authScreen('esqueci') }, 'Esqueci a senha'));
+      form.addEventListener('submit', async e => {
+        e.preventDefault(); err.textContent = '';
+        if (!email.value || !senha.value) { err.textContent = 'Digite o e-mail e a senha.'; return; }
+        busy(true, 'Entrando…');
+        const { error } = await sb.auth.signInWithPassword({ email: email.value.trim(), password: senha.value });
+        busy(false, 'Entrar');
+        if (error) { err.textContent = msgErro(error); senha.select(); return; }
+        boot();
+      });
+    } else if (kind === 'esqueci') {
+      busy(false, 'Enviar link');
+      form = h('form', { novalidate: true }, h('h1', {}, 'Recuperar a senha'), h('p', {}, 'Mandamos um link para o seu e-mail. Ele abre esta página para você criar uma senha nova.'),
+        field('E-mail da conta', email), btn, err, h('button', { type: 'button', class: 'link', onclick: () => authScreen('entrar') }, 'Voltar para entrar'));
+      form.addEventListener('submit', async e => {
+        e.preventDefault(); err.textContent = '';
+        if (!email.value.includes('@')) { err.textContent = 'Digite um e-mail válido.'; return; }
+        busy(true, 'Enviando…');
+        const { error } = await sb.auth.resetPasswordForEmail(email.value.trim(), { redirectTo: location.origin + location.pathname });
+        busy(false, 'Enviar link');
+        if (error) { err.textContent = msgErro(error); return; }
+        authScreen('confirme', 'Se esse e-mail for o da conta, chega um link em alguns minutos. Abra e crie a senha nova.');
+      });
+    } else if (kind === 'nova-senha') {
+      busy(false, 'Salvar senha nova');
+      form = h('form', { novalidate: true }, h('h1', {}, 'Crie uma senha nova'), field('Senha nova', senha), field('Repita a senha', senha2), btn, err);
+      form.addEventListener('submit', async e => {
+        e.preventDefault(); err.textContent = '';
+        if (senha.value.length < 8) { err.textContent = 'A senha precisa ter pelo menos 8 caracteres.'; return; }
+        if (senha.value !== senha2.value) { err.textContent = 'As duas senhas não são iguais.'; return; }
+        busy(true, 'Salvando…');
+        const { error } = await sb.auth.updateUser({ password: senha.value });
+        busy(false, 'Salvar senha nova');
+        if (error) { err.textContent = msgErro(error); return; }
+        toast('Senha trocada'); history.replaceState(null, '', location.pathname); boot();
+      });
+    }
+    box().replaceChildren(form);
+    setTimeout(() => form.querySelector('input')?.focus(), 30);
+  }
+
+  let recovering = /type=recovery/.test(location.hash);
+  async function boot() {
+    if (!sb) { authScreen('config'); return; }
+    if (recovering) { authScreen('nova-senha'); recovering = false; return; }
+    const { data: { session } } = await sb.auth.getSession();
+    if (session) {
+      const ok = await q(sb.rpc('e_admin'));
+      if (ok === true) { start(session.user); return; }
+      if (ok === false) { authScreen('sem-acesso'); return; }
+      authScreen('entrar', 'Não consegui confirmar o acesso. Entre de novo.'); return;
+    }
+    const aberto = await sb.rpc('cadastro_aberto');
+    authScreen(aberto.data === true ? 'criar' : 'entrar');
+  }
+  if (sb) sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') { recovering = false; authScreen('nova-senha'); } });
+  $('#sair').addEventListener('click', async () => { await sb.auth.signOut(); boot(); });
 
   /* ---------- navegação ---------- */
   const views = { pedidos: viewPedidos, agenda: viewAgenda, portfolio: viewPortfolio, textos: viewTextos };
@@ -410,23 +515,25 @@
     document.querySelector('.savebar')?.remove();
     views[tab](v);
   }
-  async function start() {
+  function start(user) {
     $('#login').hidden = true; $('#app').hidden = false;
+    $('#who').textContent = user.email || 'Painel do estúdio';
     const t = location.hash.slice(1); go(views[t] ? t : 'pedidos');
-    if (current !== 'pedidos') api('/api/orcamentos').then(setNovos).catch(() => {});
+    if (current !== 'pedidos') sb.from('orcamentos').select('status').then(r => r.data && setNovos(r.data));
   }
   const skeleton = (n = 3) => h('div', { class: 'list', 'aria-busy': 'true' }, Array.from({ length: n }, () => h('div', { class: 'sk' })));
   const setNovos = list => { const n = list.filter(o => o.status === 'novo').length, c = $('#cnt-novos'); c.hidden = !n; c.textContent = n; };
+  const failBox = (el, what) => el.replaceChildren(h('div', { class: 'empty' }, h('b', {}, 'Não deu para carregar ' + what + '.'), 'Confira a conexão e abra a aba de novo.'));
 
   /* ---------- pedidos ---------- */
   const ST = { novo: 'Novo', respondido: 'Respondido', agendado: 'Agendado', arquivado: 'Arquivado' };
   let filtro = 'abertos';
   async function viewPedidos(v) {
     v.append(h('div', { class: 'head' }, h('div', {}, h('h2', {}, 'Pedidos de orçamento'), h('p', {}, 'Cada pedido feito pelo formulário do site aparece aqui, com as fotos de referência.'))));
-    const bar = h('div', { class: 'bar' }), box = h('div', {}, skeleton());
-    v.append(bar, box);
-    const list = await run(() => api('/api/orcamentos'));
-    if (!list) { box.replaceChildren(h('div', { class: 'empty' }, h('b', {}, 'Não deu para carregar os pedidos.'), 'Confira a conexão e abra a aba de novo.')); return; }
+    const bar = h('div', { class: 'bar' }), wrap = h('div', {}, skeleton());
+    v.append(bar, wrap);
+    const list = await q(sb.from('orcamentos').select('*').order('criado_em', { ascending: false }));
+    if (!list) { failBox(wrap, 'os pedidos'); return; }
     setNovos(list);
     const F = { abertos: ['Em aberto', o => o.status === 'novo' || o.status === 'respondido'], novo: ['Novos', o => o.status === 'novo'], agendado: ['Agendados', o => o.status === 'agendado'], arquivado: ['Arquivados', o => o.status === 'arquivado'], todos: ['Todos', () => true] };
     const draw = () => {
@@ -434,50 +541,55 @@
         h('button', { type: 'button', 'aria-pressed': String(filtro === k), onclick: () => { filtro = k; draw(); } }, lab, h('span', { class: 'n num' }, list.filter(fn).length)))));
       const rows = list.filter(F[filtro][1]);
       if (!rows.length) {
-        box.replaceChildren(h('div', { class: 'empty' }, h('b', {}, list.length ? 'Nenhum pedido neste filtro.' : 'Ainda não chegou nenhum pedido.'),
+        wrap.replaceChildren(h('div', { class: 'empty' }, h('b', {}, list.length ? 'Nenhum pedido neste filtro.' : 'Ainda não chegou nenhum pedido.'),
           list.length ? 'Troque o filtro acima para ver os outros.' : 'Quando alguém mandar uma ideia pelo formulário do site, ela aparece aqui.'));
         return;
       }
-      box.replaceChildren(h('div', { class: 'list' }, rows.map(o => pedido(o, () => { setNovos(list); draw(); }, () => { list.splice(list.indexOf(o), 1); setNovos(list); draw(); }))));
+      wrap.replaceChildren(h('div', { class: 'list' }, rows.map(o => pedido(o, () => { setNovos(list); draw(); }, () => { list.splice(list.indexOf(o), 1); setNovos(list); draw(); }))));
     };
     draw();
   }
   function pedido(o, changed, removed) {
     const sub = [o.estilo, o.local, o.tamanho ? o.tamanho + ' cm' : '', o.cor, o.tipo].filter(Boolean).join(' · ');
     const d = h('details', { class: 'req card' });
-    const tag = h('span', { class: 'tag ' + o.status }, ST[o.status]);
-    d.append(h('summary', {}, h('span', { class: 'nm' }, h('b', {}, o.nome), tag), h('span', { class: 'sub' }, sub || 'Sem detalhes'), h('span', { class: 'when' }, ago(o.criadoEm))));
-    d.addEventListener('toggle', () => {
+    d.append(h('summary', {}, h('span', { class: 'nm' }, h('b', {}, o.nome), h('span', { class: 'tag ' + o.status }, ST[o.status])), h('span', { class: 'sub' }, sub || 'Sem detalhes'), h('span', { class: 'when' }, ago(o.criado_em))));
+    const paths = Array.from({ length: o.fotos }, (_, i) => o.id + '/' + i + '.jpg');
+    d.addEventListener('toggle', async () => {
       if (!d.open || d.querySelector('.body')) return;
       const notas = h('textarea', { class: 'in', rows: 2, placeholder: 'Ex.: passei R$ 800, aguardando o sinal', value: o.notas });
-      const setStatus = async s => {
-        const r = await run(() => api('/api/orcamentos/' + o.id, { method: 'PATCH', body: { status: s } }), 'Status: ' + ST[s].toLowerCase());
-        if (r) { o.status = s; changed(); }
-      };
-      notas.addEventListener('change', async () => { const r = await run(() => api('/api/orcamentos/' + o.id, { method: 'PATCH', body: { notas: notas.value } }), 'Anotação salva'); if (r) o.notas = r.notas; });
-      const facts = [['Estilo', o.estilo], ['Local', o.local], ['Tamanho', o.tamanho ? o.tamanho + ' cm' : ''], ['Cor', o.cor], ['Tipo', o.tipo], ['Recebido', fmtDate(o.criadoEm)]].filter(x => x[1]);
+      const upd = (body, msg) => q(sb.from('orcamentos').update(body).eq('id', o.id), msg);
+      const setStatus = async s => { if (await upd({ status: s }, 'Status: ' + ST[s].toLowerCase())) { o.status = s; changed(); } };
+      notas.addEventListener('change', async () => { if (await upd({ notas: notas.value.slice(0, 2000) }, 'Anotação salva')) o.notas = notas.value; });
+      const facts = [['Estilo', o.estilo], ['Local', o.local], ['Tamanho', o.tamanho ? o.tamanho + ' cm' : ''], ['Cor', o.cor], ['Tipo', o.tipo], ['WhatsApp', o.telefone], ['Recebido', fmtDate(o.criado_em)]].filter(x => x[1]);
       const tel = waLink(o.telefone, 'Olá, ' + o.nome.split(' ')[0] + '! Aqui é o Vinny Silva, sobre o seu orçamento de tatuagem.');
+      const refs = h('div', { class: 'refs' });
       d.append(h('div', { class: 'body' },
         h('dl', { class: 'facts' }, facts.map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v)))),
         o.ideia ? h('p', { class: 'idea' }, o.ideia) : null,
-        o.fotos ? h('div', { class: 'refs' }, Array.from({ length: o.fotos }, (_, i) => {
-          const src = '/api/orcamentos/' + o.id + '/foto/' + i;
-          return h('a', { href: src, target: '_blank', rel: 'noopener', 'aria-label': 'Abrir referência ' + (i + 1) }, h('img', { src, alt: 'Referência ' + (i + 1), loading: 'lazy' }));
-        })) : h('p', { class: 'idea' }, 'Sem fotos de referência. O cliente pode mandar pelo WhatsApp.'),
+        o.fotos ? refs : h('p', { class: 'idea' }, 'Sem fotos de referência. O cliente pode mandar pelo WhatsApp.'),
         h('div', { class: 'field' }, h('span', {}, 'Status'), h('div', { class: 'seg' }, Object.entries(ST).map(([k, lab]) =>
           h('button', { type: 'button', 'aria-pressed': String(o.status === k), onclick: () => setStatus(k) }, lab)))),
         h('label', { class: 'field' }, h('span', {}, 'Anotações (só você vê)'), notas),
         h('div', { class: 'acts' },
           tel ? h('a', { class: 'btn sm', href: tel, target: '_blank', rel: 'noopener' }, icon('wa'), 'Responder no WhatsApp') : null,
-          h('button', { type: 'button', class: 'btn sm', onclick: () => { pendingAgenda = { cliente: o.nome, telefone: o.telefone, descricao: sub + (o.ideia ? ' — ' + o.ideia.slice(0, 160) : ''), orcamentoId: o.id }; go('agenda'); } }, icon('cal'), 'Marcar sessão'),
+          h('button', { type: 'button', class: 'btn sm', onclick: () => { pendingAgenda = { cliente: o.nome, telefone: o.telefone, descricao: sub + (o.ideia ? ' — ' + o.ideia.slice(0, 160) : ''), orcamento_id: o.id }; go('agenda'); } }, icon('cal'), 'Marcar sessão'),
           h('span', { class: 'sp' }),
-          dangerBtn('Excluir pedido', async () => { if (await run(() => api('/api/orcamentos/' + o.id, { method: 'DELETE' }), 'Pedido excluído')) removed(); }))));
+          dangerBtn('Excluir pedido', async () => {
+            if (paths.length) await sb.storage.from('referencias').remove(paths);
+            if (await q(sb.from('orcamentos').delete().eq('id', o.id), 'Pedido excluído')) removed();
+          }))));
+      if (paths.length) {
+        const r = await sb.storage.from('referencias').createSignedUrls(paths, 3600);
+        (r.data || []).forEach((x, i) => { if (x.signedUrl) refs.append(h('a', { href: x.signedUrl, target: '_blank', rel: 'noopener', 'aria-label': 'Abrir referência ' + (i + 1) }, h('img', { src: x.signedUrl, alt: 'Referência ' + (i + 1), loading: 'lazy' }))); });
+        if (!refs.children.length) refs.append(h('p', { class: 'idea' }, 'As fotos não chegaram. Peça pelo WhatsApp.'));
+      }
     });
     return d;
   }
 
   /* ---------- agenda ---------- */
   let mostrarPassadas = false;
+  const hhmm = t => String(t || '').slice(0, 5);
   async function viewAgenda(v) {
     v.append(h('div', { class: 'head' }, h('div', {}, h('h2', {}, 'Agenda'), h('p', {}, 'Sessões marcadas, com horário, duração e se o sinal já foi pago.'))));
     const wrap = h('div', { class: 'two' }), listBox = h('div', {}, skeleton(2)), formBox = h('div', { class: 'card form sticky' });
@@ -489,18 +601,18 @@
     F.data = h('input', { class: 'in num', type: 'date', required: true });
     F.hora = h('input', { class: 'in num', type: 'time', required: true, step: 900 });
     F.duracao = h('select', { class: 'in' }, [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8].map(x => h('option', { value: x }, String(x).replace('.', ',') + ' h')));
-    F.cliente = h('input', { class: 'in', autocomplete: 'off', placeholder: 'Nome do cliente' });
-    F.telefone = h('input', { class: 'in num', type: 'tel', inputmode: 'tel', placeholder: '(24) 99999-9999' });
-    F.descricao = h('textarea', { class: 'in', rows: 2, placeholder: 'Ex.: blackwork no antebraço, 15 cm' });
-    F.valor = h('input', { class: 'in num', inputmode: 'decimal', placeholder: 'R$ 0' });
-    F.sinalPago = h('input', { type: 'checkbox' });
+    F.cliente = h('input', { class: 'in', autocomplete: 'off', placeholder: 'Nome do cliente', maxlength: 80 });
+    F.telefone = h('input', { class: 'in num', type: 'tel', inputmode: 'tel', placeholder: '(24) 99999-9999', maxlength: 30 });
+    F.descricao = h('textarea', { class: 'in', rows: 2, placeholder: 'Ex.: blackwork no antebraço, 15 cm', maxlength: 1000 });
+    F.valor = h('input', { class: 'in num', inputmode: 'decimal', placeholder: 'R$ 0', maxlength: 30 });
+    F.sinal = h('input', { type: 'checkbox' });
     const title = h('h3', {}), err = h('div', { class: 'err', role: 'alert' });
     const save = h('button', { class: 'btn pri', type: 'submit' }), cancel = h('button', { class: 'btn', type: 'button', onclick: () => fill(null) }, 'Cancelar');
     const form = h('form', { novalidate: true, style: 'display:grid;gap:14px' }, title,
       h('div', { class: 'row' }, field('Data', F.data), field('Horário', F.hora)),
       field('Cliente', F.cliente), h('div', { class: 'row' }, field('Duração', F.duracao), field('Valor', F.valor)),
       field('WhatsApp do cliente', F.telefone), field('O que vai tatuar', F.descricao),
-      h('label', { class: 'check' }, F.sinalPago, 'Sinal pago'), err, h('div', { class: 'acts' }, save, cancel));
+      h('label', { class: 'check' }, F.sinal, 'Sinal pago'), err, h('div', { class: 'acts' }, save, cancel));
     formBox.append(form);
 
     function fill(s) {
@@ -508,29 +620,29 @@
       title.textContent = editing ? 'Editar sessão' : 'Nova sessão';
       save.textContent = editing ? 'Salvar alterações' : 'Marcar sessão';
       cancel.hidden = !s;
-      F.data.value = s?.data || todayISO(); F.hora.value = s?.hora || '10:00'; F.duracao.value = String(s?.duracao || 2);
-      F.cliente.value = s?.cliente || ''; F.telefone.value = s?.telefone || ''; F.descricao.value = s?.descricao || '';
-      F.valor.value = s?.valor || ''; F.sinalPago.checked = !!s?.sinalPago; form.dataset.orc = s?.orcamentoId || ''; err.textContent = '';
+      F.data.value = s?.data || todayISO(); F.hora.value = hhmm(s?.hora) || '10:00'; F.duracao.value = String(Number(s?.duracao || 2));
+      F.cliente.value = s?.cliente || ''; F.telefone.value = s?.telefone || ''; F.descricao.value = (s?.descricao || '').slice(0, 1000);
+      F.valor.value = s?.valor || ''; F.sinal.checked = !!s?.sinal_pago; form.dataset.orc = s?.orcamento_id || ''; err.textContent = '';
     }
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (!F.cliente.value.trim()) { err.textContent = 'Escreva o nome do cliente.'; F.cliente.focus(); return; }
       if (!F.data.value || !F.hora.value) { err.textContent = 'Escolha a data e o horário.'; return; }
-      const body = { data: F.data.value, hora: F.hora.value, duracao: +F.duracao.value, cliente: F.cliente.value, telefone: F.telefone.value, descricao: F.descricao.value, valor: F.valor.value, sinalPago: F.sinalPago.checked, orcamentoId: form.dataset.orc };
+      const body = { data: F.data.value, hora: F.hora.value, duracao: +F.duracao.value, cliente: F.cliente.value.trim(), telefone: F.telefone.value.trim(), descricao: F.descricao.value.trim(), valor: F.valor.value.trim(), sinal_pago: F.sinal.checked, orcamento_id: form.dataset.orc || null };
       save.disabled = true;
-      const r = await run(() => editing ? api('/api/agenda/' + editing.id, { method: 'PATCH', body }) : api('/api/agenda', { method: 'POST', body }), editing ? 'Sessão atualizada' : 'Sessão marcada');
+      const r = await q(editing ? sb.from('agenda').update(body).eq('id', editing.id).select().single() : sb.from('agenda').insert(body).select().single(), editing ? 'Sessão atualizada' : 'Sessão marcada');
       save.disabled = false;
       if (!r) return;
       if (editing) list[list.findIndex(x => x.id === r.id)] = r; else list.push(r);
-      if (!editing && r.orcamentoId) api('/api/orcamentos/' + r.orcamentoId, { method: 'PATCH', body: { status: 'agendado' } }).catch(() => {});
+      if (!editing && r.orcamento_id) sb.from('orcamentos').update({ status: 'agendado' }).eq('id', r.orcamento_id).then(() => {});
       fill(null); draw();
     });
 
-    const patch = async (s, body, msg) => { const r = await run(() => api('/api/agenda/' + s.id, { method: 'PATCH', body }), msg); if (r) { Object.assign(s, r); draw(); } };
+    const patch = async (s, body, msg) => { const r = await q(sb.from('agenda').update(body).eq('id', s.id).select().single(), msg); if (r) { Object.assign(s, r); draw(); } };
     function draw() {
       list.sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
       const t = todayISO(), past = list.filter(s => s.data < t), next = list.filter(s => s.data >= t);
-      const show = mostrarPassadas ? past.slice().reverse().concat([]) : next;
+      const show = mostrarPassadas ? past.slice().reverse() : next;
       const bar = h('div', { class: 'bar' }, h('div', { class: 'seg' },
         h('button', { type: 'button', 'aria-pressed': String(!mostrarPassadas), onclick: () => { mostrarPassadas = false; draw(); } }, 'Próximas', h('span', { class: 'n num' }, next.length)),
         h('button', { type: 'button', 'aria-pressed': String(mostrarPassadas), onclick: () => { mostrarPassadas = true; draw(); } }, 'Passadas', h('span', { class: 'n num' }, past.length))));
@@ -544,52 +656,60 @@
       listBox.replaceChildren(bar, ...[...days].map(([d, ss]) => h('section', { class: 'day' + (d === t ? ' today' : '') },
         h('h3', {}, dayLabel(d)),
         h('div', { class: 'card' }, ss.map(s => {
-          const off = s.status !== 'marcada';
-          const tel = waLink(s.telefone, 'Olá, ' + s.cliente.split(' ')[0] + '! Confirmando sua sessão no dia ' + s.data.split('-').reverse().join('/') + ' às ' + s.hora + '.');
-          return h('div', { class: 'ses' + (off ? ' off' : '') },
-            h('div', { class: 't num' }, s.hora, h('small', {}, String(s.duracao).replace('.', ',') + ' h')),
+          const tel = waLink(s.telefone, 'Olá, ' + s.cliente.split(' ')[0] + '! Confirmando sua sessão no dia ' + s.data.split('-').reverse().join('/') + ' às ' + hhmm(s.hora) + '.');
+          return h('div', { class: 'ses' + (s.status !== 'marcada' ? ' off' : '') },
+            h('div', { class: 't num' }, hhmm(s.hora), h('small', {}, String(Number(s.duracao)).replace('.', ',') + ' h')),
             h('div', { class: 'c' }, h('b', {}, s.cliente), s.descricao ? h('span', {}, s.descricao) : null,
               h('div', { class: 'tags' },
                 s.status !== 'marcada' ? h('span', { class: 'tag ' + s.status }, s.status === 'concluida' ? 'Concluída' : 'Cancelada') : null,
-                h('span', { class: 'tag ' + (s.sinalPago ? 'pago' : 'marcada') }, s.sinalPago ? 'Sinal pago' : 'Sinal pendente'),
+                h('span', { class: 'tag ' + (s.sinal_pago ? 'pago' : 'marcada') }, s.sinal_pago ? 'Sinal pago' : 'Sinal pendente'),
                 s.valor ? h('span', { class: 'tag num' }, s.valor) : null)),
             h('div', { class: 'acts' },
               tel ? h('a', { class: 'btn sm ic', href: tel, target: '_blank', rel: 'noopener', 'aria-label': 'Mandar mensagem para ' + s.cliente, title: 'WhatsApp' }, icon('wa')) : null,
-              !s.sinalPago && s.status === 'marcada' ? h('button', { type: 'button', class: 'btn sm', onclick: () => patch(s, { sinalPago: true }, 'Sinal marcado como pago') }, 'Sinal pago') : null,
+              !s.sinal_pago && s.status === 'marcada' ? h('button', { type: 'button', class: 'btn sm', onclick: () => patch(s, { sinal_pago: true }, 'Sinal marcado como pago') }, 'Sinal pago') : null,
               s.status === 'marcada' ? h('button', { type: 'button', class: 'btn sm ic', 'aria-label': 'Marcar como concluída', title: 'Concluída', onclick: () => patch(s, { status: 'concluida' }, 'Sessão concluída') }, icon('check')) : h('button', { type: 'button', class: 'btn sm', onclick: () => patch(s, { status: 'marcada' }, 'Sessão reaberta') }, 'Reabrir'),
               h('button', { type: 'button', class: 'btn sm ic', 'aria-label': 'Editar sessão de ' + s.cliente, title: 'Editar', onclick: () => { fill(s); formBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); F.cliente.focus({ preventScroll: true }); } }, icon('edit')),
-              dangerBtn('Excluir', async () => { if (await run(() => api('/api/agenda/' + s.id, { method: 'DELETE' }), 'Sessão excluída')) { list = list.filter(x => x !== s); draw(); } })));
+              dangerBtn('Excluir', async () => { if (await q(sb.from('agenda').delete().eq('id', s.id), 'Sessão excluída')) { list = list.filter(x => x !== s); draw(); } })));
         })))));
     }
-    fill(pendingAgenda); if (pendingAgenda) { title.textContent = 'Nova sessão'; cancel.hidden = false; }
+    fill(pendingAgenda); if (pendingAgenda) cancel.hidden = false;
     pendingAgenda = null;
-    const r = await run(() => api('/api/agenda'));
-    if (!r) { listBox.replaceChildren(h('div', { class: 'empty' }, h('b', {}, 'Não deu para carregar a agenda.'), 'Confira a conexão e abra a aba de novo.')); return; }
+    const r = await q(sb.from('agenda').select('*').order('data').order('hora'));
+    if (!r) { failBox(listBox, 'a agenda'); return; }
     list = r; draw();
   }
 
   /* ---------- portfólio ---------- */
+  const pub = path => sb.storage.from('portfolio').getPublicUrl(path).data.publicUrl;
   async function viewPortfolio(v) {
     v.append(h('div', { class: 'head' }, h('div', {}, h('h2', {}, 'Portfólio'), h('p', {}, 'As fotos aparecem no site nesta ordem. As 5 primeiras vão para a vitrine do portfólio.'))));
     const input = h('input', { type: 'file', accept: 'image/*', multiple: true });
     const drop = h('label', { class: 'drop' }, input, icon('img'), h('b', {}, 'Adicionar fotos'), h('span', {}, 'Toque para escolher ou arraste as fotos aqui. Elas entram no começo da lista.'));
     const grid = h('div', {}, skeleton(2));
-    v.append(drop, grid);
-    let list = [];
     const ESTILOS = ['Blackwork', 'Realismo preto e cinza', 'Realismo colorido', 'Aquarela', 'Oriental', 'Fine line', 'Geek / anime'];
-    const dl = h('datalist', { id: 'estilos' }, ESTILOS.map(e => h('option', { value: e })));
-    v.append(dl);
+    v.append(drop, grid, h('datalist', { id: 'estilos' }, ESTILOS.map(e => h('option', { value: e }))));
+    let list = [];
 
+    const sendPhoto = async file => {
+      const blob = await shrink(file);
+      const path = uid() + (blob.type === 'image/webp' ? '.webp' : '.jpg');
+      const up = await sb.storage.from('portfolio').upload(path, blob, { contentType: blob.type, cacheControl: '31536000' });
+      if (up.error) throw up.error;
+      return path;
+    };
     async function upload(files) {
       const imgs = [...files].filter(f => f.type.startsWith('image/'));
-      if (!imgs.length) return;
       for (let i = 0; i < imgs.length; i++) {
         toast('Enviando foto ' + (i + 1) + ' de ' + imgs.length + '…');
-        const r = await run(async () => { const f = new FormData(); f.append('foto', await shrink(imgs[i])); return api('/api/portfolio', { method: 'POST', form: f }); });
+        const r = await q((async () => {
+          const foto = await sendPhoto(imgs[i]);
+          const ordem = list.length ? Math.min(...list.map(x => x.ordem)) - 1 : 0;
+          return sb.from('portfolio').insert({ foto, ordem }).select().single();
+        })());
         if (r) list.unshift(r);
         draw();
       }
-      toast(imgs.length > 1 ? imgs.length + ' fotos adicionadas' : 'Foto adicionada');
+      if (imgs.length) toast(imgs.length > 1 ? imgs.length + ' fotos adicionadas' : 'Foto adicionada');
     }
     input.addEventListener('change', () => { upload(input.files); input.value = ''; });
     ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
@@ -598,54 +718,60 @@
 
     async function move(i, d) {
       const j = i + d; if (j < 0 || j >= list.length) return;
-      [list[i], list[j]] = [list[j], list[i]]; draw();
-      await run(() => api('/api/portfolio', { method: 'PUT', body: { ids: list.map(x => x.id) } }), 'Ordem salva');
+      [list[i], list[j]] = [list[j], list[i]]; list.forEach((x, k) => (x.ordem = k)); draw();
+      const rs = await Promise.all(list.map(x => sb.from('portfolio').update({ ordem: x.ordem }).eq('id', x.id)));
+      const bad = rs.find(r => r.error);
+      if (bad) toast(msgErro(bad.error), true); else toast('Ordem salva');
     }
     function draw() {
-      if (!list.length) { grid.replaceChildren(h('div', { class: 'empty' }, h('b', {}, 'Nenhuma foto ainda.'), 'Enquanto estiver vazio, o site mostra os espaços de exemplo. Adicione as melhores tatuagens do Vinny acima.')); return; }
+      if (!list.length) { grid.replaceChildren(h('div', { class: 'empty' }, h('b', {}, 'Nenhuma foto ainda.'), 'Enquanto estiver vazio, o site mostra os espaços de exemplo. Adicione as melhores tatuagens acima.')); return; }
       grid.replaceChildren(h('div', { class: 'pf' }, list.map((t, i) => {
-        const estilo = h('input', { class: 'in', list: 'estilos', placeholder: 'Estilo', value: t.estilo, 'aria-label': 'Estilo' });
-        const local = h('input', { class: 'in', placeholder: 'Local do corpo', value: t.local, 'aria-label': 'Local do corpo' });
+        const estilo = h('input', { class: 'in', list: 'estilos', placeholder: 'Estilo', value: t.estilo, maxlength: 60, 'aria-label': 'Estilo' });
+        const local = h('input', { class: 'in', placeholder: 'Local do corpo', value: t.local, maxlength: 60, 'aria-label': 'Local do corpo' });
         const card = h('article', { class: 'card pfc' });
-        const saveMeta = async () => {
-          const f = new FormData(); f.append('estilo', estilo.value); f.append('local', local.value);
-          const r = await run(() => api('/api/portfolio/' + t.id, { method: 'PATCH', form: f }), 'Salvo'); if (r) Object.assign(t, r);
-        };
+        const saveMeta = async () => { if (await q(sb.from('portfolio').update({ estilo: estilo.value.trim(), local: local.value.trim() }).eq('id', t.id), 'Salvo')) { t.estilo = estilo.value.trim(); t.local = local.value.trim(); } };
         estilo.addEventListener('change', saveMeta); local.addEventListener('change', saveMeta);
         const swap = h('input', { type: 'file', accept: 'image/*', hidden: true });
         swap.addEventListener('change', async () => {
           if (!swap.files[0]) return; card.classList.add('busy');
-          const r = await run(async () => { const f = new FormData(); f.append('foto', await shrink(swap.files[0])); return api('/api/portfolio/' + t.id, { method: 'PATCH', form: f }); }, 'Foto trocada');
-          if (r) Object.assign(t, r); draw();
+          const old = t.foto;
+          const r = await q((async () => { const foto = await sendPhoto(swap.files[0]); const u = await sb.from('portfolio').update({ foto }).eq('id', t.id); if (u.error) throw u.error; t.foto = foto; return {}; })(), 'Foto trocada');
+          if (r) sb.storage.from('portfolio').remove([old]);
+          draw();
         });
         card.append(
-          h('div', { class: 'im' }, h('img', { src: '/api/portfolio/' + t.id + '/foto?v=' + t.v, alt: [t.estilo, t.local].filter(Boolean).join(', ') || 'Tatuagem do portfólio', loading: 'lazy' }), h('span', { class: 'pos num' }, i + 1)),
+          h('div', { class: 'im' }, h('img', { src: pub(t.foto), alt: [t.estilo, t.local].filter(Boolean).join(', ') || 'Tatuagem do portfólio', loading: 'lazy' }), h('span', { class: 'pos num' }, i + 1)),
           h('div', { class: 'meta' }, estilo, local,
             h('div', { class: 'acts' },
               h('button', { type: 'button', class: 'btn sm ic', 'aria-label': 'Mover para antes', title: 'Mover para antes', disabled: i === 0, onclick: () => move(i, -1) }, icon('up')),
               h('button', { type: 'button', class: 'btn sm ic', 'aria-label': 'Mover para depois', title: 'Mover para depois', disabled: i === list.length - 1, onclick: () => move(i, 1) }, icon('down')),
               h('button', { type: 'button', class: 'btn sm ic', 'aria-label': 'Trocar foto', title: 'Trocar foto', onclick: () => swap.click() }, icon('img')), swap,
               h('span', { class: 'sp' }),
-              dangerBtn('Excluir', async () => { card.classList.add('busy'); if (await run(() => api('/api/portfolio/' + t.id, { method: 'DELETE' }), 'Foto excluída')) { list = list.filter(x => x !== t); } draw(); }, 'btn sm danger'))));
+              dangerBtn('Excluir', async () => {
+                card.classList.add('busy');
+                if (await q(sb.from('portfolio').delete().eq('id', t.id), 'Foto excluída')) { sb.storage.from('portfolio').remove([t.foto]); list = list.filter(x => x !== t); }
+                draw();
+              }))));
         return card;
       })));
     }
-    const r = await run(() => api('/api/portfolio'));
-    if (!r) { grid.replaceChildren(h('div', { class: 'empty' }, h('b', {}, 'Não deu para carregar o portfólio.'), 'Confira a conexão e abra a aba de novo.')); return; }
+    const r = await q(sb.from('portfolio').select('*').order('ordem').order('criado_em', { ascending: false }));
+    if (!r) { failBox(grid, 'o portfólio'); return; }
     list = r; draw();
   }
 
   /* ---------- textos ---------- */
   async function viewTextos(v) {
     v.append(h('div', { class: 'head' }, h('div', {}, h('h2', {}, 'Textos e infos'), h('p', {}, 'O que você mudar aqui aparece no site assim que salvar.'))));
-    const box = h('div', {}, skeleton(3)); v.append(box);
-    const c = await run(() => api('/api/conteudo'));
-    if (!c) { box.replaceChildren(h('div', { class: 'empty' }, h('b', {}, 'Não deu para carregar os textos.'), 'Confira a conexão e abra a aba de novo.')); return; }
+    const wrap = h('div', {}, skeleton(3)); v.append(wrap);
+    const row = await q(sb.from('conteudo').select('dados').eq('id', 1).maybeSingle());
+    if (!row) { failBox(wrap, 'os textos'); return; }
+    const c = row.dados;
     let dirty = false;
     const status = h('span', {}, 'Tudo salvo');
     const saveBtn = h('button', { class: 'btn pri', type: 'button', disabled: true }, 'Salvar alterações');
     const mark = () => { dirty = true; status.textContent = 'Alterações não salvas'; saveBtn.disabled = false; };
-    const inp = (obj, key, attrs = {}) => { const e = h(attrs.multi ? 'textarea' : 'input', { class: 'in', rows: attrs.rows || 2, value: obj[key], placeholder: attrs.ph || '' }); e.addEventListener('input', () => { obj[key] = e.value; mark(); }); return e; };
+    const inp = (obj, key, attrs = {}) => { const e = h(attrs.multi ? 'textarea' : 'input', { class: 'in', rows: attrs.rows || 2, value: obj[key] ?? '', placeholder: attrs.ph || '' }); e.addEventListener('input', () => { obj[key] = e.value; mark(); }); return e; };
     const f = (lab, el) => h('label', { class: 'field' }, h('span', {}, lab), el);
     const bloco = (titulo, obj, hint, ph) => h('div', { class: 'card sec' }, h('h3', {}, titulo), hint ? h('p', {}, hint) : null,
       f('Texto principal', inp(obj, 'texto', { multi: true, ph })), f('Linha menor', inp(obj, 'nota')));
@@ -659,7 +785,7 @@
         dangerBtn('Remover', () => { c.faq.splice(i, 1); mark(); drawFaq(); })))));
     drawFaq();
 
-    box.replaceChildren(
+    wrap.replaceChildren(
       h('div', { class: 'card sec' }, h('h3', {}, 'Números do início'),
         h('div', { class: 'row' }, f('Tatuagens feitas', inp(c.numeros, 'tatuagens', { ph: '3.000+' })), f('Clientes que voltam', inp(c.numeros, 'clientes', { ph: '98%' })))),
       bloco('Horários', c.horarios, 'Cada linha do texto principal vira uma linha no site.', 'Segunda a sexta, 9h30 às 20h'),
@@ -672,17 +798,15 @@
         h('div', {}, h('button', { type: 'button', class: 'btn', onclick: () => { c.faq.push({ q: '', a: '' }); mark(); drawFaq(); faqBox.lastElementChild.querySelector('input').focus(); } }, icon('plus'), 'Nova pergunta'))));
 
     saveBtn.addEventListener('click', async () => {
-      c.faq = c.faq.filter(x => x.q.trim()); saveBtn.disabled = true; status.textContent = 'Salvando…';
-      const r = await run(() => api('/api/conteudo', { method: 'PUT', body: c }), 'Textos salvos. Já estão no site.');
+      c.faq = c.faq.filter(x => String(x.q).trim()); saveBtn.disabled = true; status.textContent = 'Salvando…';
+      const r = await q(sb.from('conteudo').update({ dados: c, atualizado_em: new Date().toISOString() }).eq('id', 1), 'Textos salvos. Já estão no site.');
       if (r) { dirty = false; status.textContent = 'Tudo salvo'; drawFaq(); } else { saveBtn.disabled = false; status.textContent = 'Alterações não salvas'; }
     });
-    const bar = h('div', { class: 'savebar' }, h('div', {}, status, saveBtn));
-    document.body.append(bar);
+    document.body.append(h('div', { class: 'savebar' }, h('div', {}, status, saveBtn)));
     addEventListener('beforeunload', e => { if (dirty && current === 'textos') { e.preventDefault(); e.returnValue = ''; } });
   }
 
-  /* ---------- início ---------- */
-  fetch('/api/me', { credentials: 'same-origin' }).then(r => r.json()).then(d => d.admin ? start() : showLogin()).catch(showLogin);
+  boot();
 })();
 </script>
 </body>
