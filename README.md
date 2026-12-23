@@ -2,8 +2,8 @@
 
 Site estático (GitHub Pages) com um painel de gestão em `/admin/`, ligado a um projeto Supabase.
 
-- Site: https://kauapimentamkt-cmd.github.io/sitevinnytatto/
-- Painel: https://kauapimentamkt-cmd.github.io/sitevinnytatto/admin/
+- Site: https://vinnysilva.com.br/
+- Painel: https://vinnysilva.com.br/admin/
 
 O painel cuida de quatro coisas:
 
@@ -19,8 +19,8 @@ Enquanto o Supabase não estiver configurado, o site mostra o conteúdo fixo da 
 1. Crie um projeto em supabase.com.
 2. Abra **SQL Editor**, cole todo o arquivo `supabase/setup.sql` e clique em **Run**. Isso cria as tabelas, as regras de acesso e as pastas de fotos. Pode rodar de novo sem perder nada.
 3. Em **Authentication → URL Configuration**:
-   - **Site URL**: `https://kauapimentamkt-cmd.github.io/sitevinnytatto/admin/`
-   - **Redirect URLs**: adicione o mesmo endereço.
+   - **Site URL**: `https://vinnysilva.com.br/admin/`
+   - **Redirect URLs**: adicione `https://vinnysilva.com.br/**`.
    - Em **Authentication → Sign In / Providers → Email**, deixe **"Confirm email" ligado**. É ele que garante que só o dono do e-mail cria a conta do painel.
 4. Em **Project Settings → API**, copie a **Project URL** e a chave **publishable** (ou **anon public**). Coloque as duas em `supabase-config.js`. Essas duas podem ficar públicas. Nunca coloque a chave `service_role` / `secret` no site.
 5. O Vinny abre `/admin/`, cria o login com o e-mail dele (vinny.ink.s23@gmail.com) e confirma pelo link que chega no e-mail. Só esse e-mail vira dono do painel; depois disso o cadastro fecha sozinho. Para trocar o e-mail do dono, edite a função `email_do_dono` em `supabase/setup.sql` e rode de novo.
